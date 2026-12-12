@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Case 03 · Profile Agent: Me View · Samantha</title>
   <meta name="description" content="A future-thinking exploration for the People agent in Microsoft 365 Copilot: a home for your work identity and your next step.">
+  <meta name="theme-color" content="#f7f1e6">
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/story.css">
-  <link rel="stylesheet" href="css/doodle.css">
-  <link rel="stylesheet" href="css/sketches.css">
-  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/proto.css">
   <link rel="stylesheet" href="css/listen.css">
+  <link rel="stylesheet" href="css/modern.css">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -21,37 +19,73 @@
 
 <div class="progress" aria-hidden="true"><i></i></div>
 
-<nav class="cloud-nav" aria-label="Quick links">
-  <a class="home-badge" href="read.html" aria-label="Samantha, home" data-cursor="home"><img src="assets/img/avatar.png" width="44" height="44" alt=""></a>
-  <a class="cloud cloud--go" href="read.html#work" data-cursor="go"><span>All work</span></a>
-  <a class="cloud" href="about.html" data-cursor="open"><span>About</span></a>
-  <a class="cloud" href="resume.html" data-cursor="open"><span>Resume</span></a>
-  <a class="cloud" href="https://www.linkedin.com/in/samanthamwenda" target="_blank" rel="noopener" data-cursor="open"><span>LinkedIn <i aria-hidden="true">↗</i></span></a>
-</nav>
+<header class="site-nav" data-nav>
+  <div class="site-nav__in">
+    <a class="site-nav__brand" href="read.html" aria-label="Samantha, home"><img src="assets/img/avatar.png" width="38" height="38" alt=""><span>Samantha</span></a>
+    <nav class="site-nav__links" id="site-links" aria-label="Main">
+      <a href="read.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
+      <a href="https://www.linkedin.com/in/samanthamwenda" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
+      <a class="site-nav__mail" href="mailto:samgatwirim@gmail.com">Say hello</a>
+    </nav>
+    <a class="site-nav__cta" href="mailto:samgatwirim@gmail.com">Say hello</a>
+    <button class="site-nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links"><span></span><span></span></button>
+  </div>
+</header>
 
 <main class="sk-host">
-    <div class="sk-layer sk-page" aria-hidden="true">
-      <img class="sk sk-wide" src="assets/doodles/pot.webp" alt="" loading="lazy" decoding="async" style="left:1%;top:84%;width:84px;transform:rotate(-15deg)">
-    </div>
 
   <section class="s-intro">
     <div class="wrap-s">
       <a class="s-back" href="read.html#work">← All work</a>
       <p class="s-eyebrow mono">Microsoft 365 Copilot · People agent · Future thinking</p>
-      <h1 class="s-title">Profile Agent: Me View</h1>
+      <div class="s-titlerow">
+        <h1 class="s-title">Profile Agent: Me View</h1>
+        <svg class="s-logo s-logo--flat" viewBox="0 0 23 23" role="img" aria-label="Microsoft logo"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
+      </div>
       <p class="s-sub">A home for your work identity and your next step. A future-thinking exploration for the People agent in Copilot.</p>
 
-      <figure class="s-hero" style="--frame:var(--pastel-lilac);--ar:16/10">
-        <div class="s-hero__in">
-          <img class="zoomable" src="assets/img/landing-profile.png" width="1600" height="982" alt="The Me view in Microsoft 365 Copilot with a weekly spotlight of suggested actions and a profile completion tracker." data-cap="The Me view landing page, strengthen profile tab">
+      <figure class="s-hero proto" data-proto-pa style="--frame:var(--pastel-lilac);--ar:1600/982">
+        <div class="s-hero__in proto__stage" data-cursor="play / pause" tabindex="0" role="button" aria-label="Walkthrough of the Me view in Microsoft 365 Copilot: two ways in, goals, strengthening a profile, and editing a photo and bio in chat. Press to play or pause.">
+          <div class="proto__cam">
+          <img class="pa-f" data-n="jbtd1" data-src="assets/pa/jbtd1.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="jbtd2" data-src="assets/pa/jbtd2.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="fav" data-src="assets/pa/fav.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="metab" data-src="assets/pa/metab.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="landA" data-src="assets/pa/landA.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="landB" data-src="assets/pa/landB.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="landC" data-src="assets/pa/landC.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="coach1" data-src="assets/pa/coach1.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="coach2" data-src="assets/pa/coach2.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="coach3" data-src="assets/pa/coach3.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="strength" data-src="assets/pa/strength.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="chatA" data-src="assets/pa/chatA.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="chatB" data-src="assets/pa/chatB.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="chatC" data-src="assets/pa/chatC.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt1" data-src="assets/pa/rt1.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt2" data-src="assets/pa/rt2.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt3" data-src="assets/pa/rt3.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt4" data-src="assets/pa/rt4.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt5" data-src="assets/pa/rt5.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt6" data-src="assets/pa/rt6.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt7" data-src="assets/pa/rt7.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="rt8" data-src="assets/pa/rt8.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="photo" data-src="assets/pa/photo.jpg" width="2400" height="1473" alt="" decoding="async">
+          <img class="pa-f" data-n="deep" data-src="assets/pa/deep.jpg" width="2268" height="1473" alt="" style="width:94.5%;left:2.75%" decoding="async">
+          <span class="proto__cursor" aria-hidden="true"><i class="proto__ring"></i><span class="proto__hand"><svg viewBox="0 0 30 34"><g class="rays" stroke="#e8694a" stroke-width="2" stroke-linecap="round"><path d="M5 5 L2.6 2.8"/><path d="M11 0.6 V-2"/><path d="M17 5 L19.4 2.8"/></g><path d="M8 5.5 C8 1.6 14 1.6 14 5.5 V13.2 C16.5 12.2 21 12.8 22.4 15.6 C23.4 17.6 23.2 20.5 22.4 23 C21.4 26.6 18.2 29.4 14.4 29.4 C10.6 29.4 8.2 27.2 6.6 24.4 L3.8 19.6 C3 17.8 5.4 16.6 6.6 18 L8 19.6 Z" fill="#fff" stroke="#1d1a24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="11" cy="23" rx="1.9" ry="1.2" fill="#ff9ec4" opacity=".85"/><ellipse cx="19" cy="23" rx="1.9" ry="1.2" fill="#ff9ec4" opacity=".85"/><circle cx="12.6" cy="20.4" r=".95" fill="#1d1a24"/><circle cx="17.4" cy="20.4" r=".95" fill="#1d1a24"/><path d="M13.6 22.6 Q15 24.2 16.4 22.6" fill="none" stroke="#1d1a24" stroke-width="1.1" stroke-linecap="round"/></svg></span></span>
+          </div>
+          <span class="proto__big" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5 L13.5 8 L4 13.5 Z"/></svg>Play</span>
+        </div>
+        <div class="proto__bar">
+          <button class="proto__btn" type="button" aria-label="Play the walkthrough"><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.5 L13.5 8 L4 13.5 Z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg></button>
+          <p class="proto__cap" data-step=""></p>
+          <div class="proto__dots" role="group" aria-label="Walkthrough steps"></div>
+          <button class="proto__fs" type="button" aria-label="View the walkthrough full screen" hidden><svg class="i-enter" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 16 16"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="proto__line" aria-hidden="true"><i class="proto__fill"></i></span>
         </div>
       </figure>
 
-      <div class="s-stats">
-        <div class="s-stat"><b>2 jobs</b><span>to be done: identity and career growth</span></div>
-        <div class="s-stat"><b>4 surfaces</b><span>entry points, landing page, goals and profile</span></div>
-        <div class="s-stat"><b>3–5</b><span>suggested actions each week</span></div>
-      </div>
     </div>
   </section>
 
@@ -59,93 +93,114 @@
     <nav class="story-nav" aria-label="The story">
       <span class="mono">The story</span>
       <ol>
-        <li><a href="#jobs"><i>01</i>Jobs to be done</a></li>
-        <li><a href="#entry"><i>02</i>Getting in</a></li>
-        <li><a href="#spotlight"><i>03</i>Weekly spotlight</a></li>
-        <li><a href="#goals"><i>04</i>Goals</a></li>
-        <li><a href="#profile"><i>05</i>Profile</a></li>
+        <li><a href="#problem"><i>01</i>Problem</a></li>
+        <li><a href="#research"><i>02</i>Research</a></li>
+        <li><a href="#explore"><i>03</i>Exploration</a></li>
+        <li><a href="#decision"><i>04</i>Decision</a></li>
+        <li><a href="#learnings"><i>05</i>Learnings</a></li>
       </ol>
     </nav>
 
     <div class="s-body">
 
-      <section class="s-sec" id="jobs">
-        <p class="s-kicker mono">01 / Brief</p>
+      <section class="s-sec" id="problem">
+        <p class="s-kicker mono">01 / Problem</p>
         <h2>Two jobs to be done.</h2>
         <p class="s-lead">The whole exploration hangs off two jobs people are trying to get done. Everything after this, from where Me lives to what the weekly spotlight suggests, is judged against them.</p>
         <div class="s-cards" style="--n:2">
           <div class="s-card s-card--job"><span class="mono">Job 01</span><p>When <b>shaping my work identity</b>, I want <b>my profile to authentically reflect the value of my work and my personality</b> so that <em>I can be recognized and discovered across the organization</em>.</p></div>
           <div class="s-card s-card--job"><span class="mono">Job 02</span><p>When <b>working towards my next personal or career goal</b>, I want <b>guidance on which skills to develop</b>, based on my expertise, background and goals, so that <em>I can position myself for the next step in my career</em>.</p></div>
         </div>
+        <h3 class="s-label mono">My role</h3>
+        <p>I <mark>led the design of the Me View and Profile Agent experiences</mark> in Microsoft 365, rethinking how people manage their professional identity and grow in their careers with the help of AI. From defining the problem to exploring and prototyping solutions, I helped shape an experience that makes it easier for people to keep their profiles relevant, showcase their expertise, get personalized career guidance and be discovered by others across their organization.</p>
+        <p>This was an incubation project that ran over a quarter. I owned the vision work, prototyping, visual design and stakeholder management, working closely with a cross-functional team of designers, product managers, engineers, researchers and content designers.</p>
       </section>
 
-      <section class="s-sec" id="entry">
-        <p class="s-kicker mono">02 / Entry points</p>
-        <h2>Getting in.</h2>
-        <p class="s-lead">Two ways into <mark>Me</mark>, both one click from where people already are.</p>
-        <ul class="s-list">
-          <li><b>Entry A:</b> a hardcoded Me avatar in the Favorites list.</li>
-          <li><b>Entry B:</b> a Me tab alongside Home, Organization and Skills.</li>
-          <li>A few alternative entry points were explored too.</li>
-        </ul>
+      <section class="s-sec" id="research">
+        <p class="s-kicker mono">02 / Research</p>
+        <h2>What research told us.</h2>
+        <p class="s-lead"><mark>A remote, unmoderated, mixed-methods concept test</mark> helped shape the direction.</p>
+        <h3 class="s-label mono">What we found</h3>
+        <p><mark>Profile enrichment had the strongest appeal.</mark> Participants valued being able to showcase their achievements, surface their expertise and discover colleagues. Career development was useful for tracking growth and spotting opportunities, but it needs to feel lightweight and relevant to the person using it.</p>
+        <p>When it came to AI, employees wanted it to suggest and organize information while they kept control over what ends up on their profile. They also valued personalization, from customizable goals and recommendations to fitting in with the workflows they already use.</p>
+      </section>
+
+      <section class="s-sec" id="explore">
+        <p class="s-kicker mono">03 / Exploration</p>
+        <h2>Exploring the shape.</h2>
+        <h3 class="s-label mono">Where it started</h3>
+        <p>I explored different ways to manage profiles through conversation, from chat-based editing with a live preview to a fully prompt-driven flow. Both made updates easier, but had their limitations. We kept chat as a way to make more in-depth changes, while shifting the landing page toward smaller, timely actions based on users’ goals.</p>
         <div class="s-pair" style="--n:2">
-          <figure><span class="cap-top mono">Via the Favorites list</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/me-favorites.png" width="1600" height="982" alt="Entry point to Me through the Favorites list in Microsoft 365 Copilot." data-cap="Entry point through Favorites"></div></figure>
-          <figure><span class="cap-top mono">Via the Me tab</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/me-tab.png" width="1600" height="982" alt="Entry point to Me through the Me tab in the People agent." data-cap="Entry point through the Me tab"></div></figure>
+          <figure><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/pa-start-chat.jpg" width="2000" height="1448" alt="The Me view with a profile card on the left, showing the bio and a Projects tab with a new entry, next to a Copilot chat confirming that the update was added to the profile." data-cap="Copilot chat editing with live preview (not technically feasible)."></div><figcaption>Copilot chat editing with live preview (not technically feasible).</figcaption></figure>
+          <figure><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/pa-start-ai.jpg" width="2000" height="1448" alt="A Copilot chat where the People agent suggests items for the profile from memory, like About me, Contact info and Topics and projects, each with Add all to profile and Skip." data-cap="Fully in-chat guided editing experience (context lost and risks being a one-off task)."></div><figcaption>Fully in-chat guided editing experience (context lost and risks being a one-off task).</figcaption></figure>
+          <figure><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/pa-start-suggest.jpg" width="2000" height="1448" alt="The Me landing page for Alex Bauer with a Strengthen profile tab of weekly profile suggestions, like using a LinkedIn profile pic, with Edit first and Add to profile buttons." data-cap="Actionable profile suggestions."></div><figcaption>Actionable profile suggestions.</figcaption></figure>
+          <figure><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/pa-start-landing.jpg" width="2000" height="1448" alt="The Me landing page with a Make your profile stronger section of six motivations, like Progress my career and Grow my network." data-cap="Landing page shaped around user goals."></div><figcaption>Landing page shaped around user goals.</figcaption></figure>
         </div>
-      </section>
-
-      <section class="s-sec" id="spotlight">
-        <p class="s-kicker mono">03 / Landing page</p>
-        <h2>A weekly spotlight.</h2>
-        <p class="s-lead">The landing page opens with <mark>three to five suggested actions</mark> each week, shaped by your career goals.</p>
-        <ul class="s-list">
-          <li>Some are <b>profile enrichment</b>: small things that raise completeness and give Copilot a more accurate picture of you.</li>
-          <li>People can set how Copilot auto-updates their profile, and see the pages and references behind it.</li>
-        </ul>
-        <p class="s-quote">Small, well-timed, <em>easy to say yes to.</em></p>
+        <h3 class="s-label mono">Inspiration</h3>
+        <p>We explored proactive feeds like ChatGPT Pulse and Gemini Daily Brief. User feedback suggested a “For You”-style page could encourage more frequent engagement.</p>
         <figure class="s-fig">
-          <div class="frame"><img class="zoomable" loading="lazy" src="assets/img/landing.png" width="1600" height="982" alt="Me landing page with the weekly spotlight carousel: career coach, update profile picture and more suggestions." data-cap="Landing page: the weekly spotlight"></div>
-          <figcaption>Cards you can act on, dismiss or ignore. No guilt.</figcaption>
+          <div class="frame"><img class="zoomable" loading="lazy" src="assets/img/pa-insp-pulse.jpg" width="2400" height="1350" alt="ChatGPT Pulse on mobile: a daily greeting, a feed of visual cards, and a short question to personalise tomorrow's picks." data-cap="Inspiration: ChatGPT Pulse"></div>
+          <figcaption>ChatGPT Pulse: a daily digest, visual cards and quick feedback prompts.</figcaption>
+        </figure>
+        <figure class="s-fig">
+          <div class="frame"><img class="zoomable" loading="lazy" src="assets/img/pa-insp-gemini.jpg" width="2400" height="1050" alt="Gemini Daily Brief: a Your daily rundown list with Gmail and Calendar tasks, a Looking Ahead card for The Big Race, and an Alumni Events card with a Draft Reply button." data-cap="Inspiration: Gemini Daily Brief"></div>
+          <figcaption>Gemini Daily Brief: a daily rundown, a look ahead and one-tap suggested actions.</figcaption>
         </figure>
       </section>
 
-      <section class="s-sec" id="goals">
-        <p class="s-kicker mono">04 / Goals</p>
-        <h2>Achieve goals.</h2>
-        <p class="s-lead">Say what you want to accomplish, or let Copilot <mark>suggest goals</mark> from your history and documents.</p>
-        <ul class="s-list">
-          <li>Once a goal is picked, <b>track the plan</b> and explore detailed breakdowns.</li>
-          <li>Go deeper into the roadmap <b>through chat</b>, with a side-by-side view for the deep dive.</li>
-        </ul>
-        <div class="s-pair" style="--n:2">
-          <figure><span class="cap-top mono">Curate your goals</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/goals-modal.png" width="700" height="637" alt="My goals dialog with tailored career growth and role growth suggestions to choose from." data-cap="Curating goals"></div></figure>
-          <figure><span class="cap-top mono">Deep dive in chat</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/chat-deep-dive.png" width="1512" height="982" alt="A deep-dive in Copilot chat laying out a leadership roadmap with quarterly coaching workshops." data-cap="Deep dive in chat"></div></figure>
+      <section class="s-sec" id="decision">
+        <p class="s-kicker mono">04 / Decision</p>
+        <h2>Bringing it all together</h2>
+        <p>The landing page opens with <mark>three to five suggested actions</mark> each week, shaped by your career goals. Small, well-timed, and easy to say yes to.</p>
+        <div class="s-car s-car--wide" data-carousel data-interval="2000" style="--car-ar: 1.6293" role="region" aria-roledescription="carousel" aria-label="The Me view, screen by screen">
+          <div class="s-car__stage">
+            <div class="s-car__track">
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="1 of 5" style="--ar:1600/982">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/landing.png" width="1600" height="982" alt="Me landing page with the weekly spotlight carousel: career coach, update profile picture and more suggestions." data-cap="Cards you can act on, dismiss or ignore. No guilt."></div>
+                <figcaption>Cards you can act on, dismiss or ignore. No guilt.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="2 of 5" style="--ar:1289/768">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/goals-screen.png" width="1289" height="768" alt="The My goals dialog with tailored career growth and role growth suggestions for a Product Designer, with three goals selected." data-cap="Curate your recommendations based on your goals."></div>
+                <figcaption>Curate your recommendations based on your goals.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="3 of 5" style="--ar:1600/982">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/strengthen.png" width="1600" height="982" alt="The Strengthen profile tab with a completion tracker and suggested tasks like updating your profile pic and refreshing your bio." data-cap="A completion tracker that celebrates progress."></div>
+                <figcaption>A completion tracker that celebrates progress.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="4 of 5" style="--ar:1600/982">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/side-by-side.jpg" width="2400" height="1491" alt="Chat on the left, where the user picks a profile photo and updates their bio, next to a Your profile panel on the right that shows the profile updating." data-cap="Edit in chat while your profile updates alongside."></div>
+                <figcaption>Edit in chat while your profile updates alongside.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="5 of 5" style="--ar:1600/982">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/edit-photo.png" width="1600" height="982" alt="In-chat photo editing with a Smart edit toolbar and an Add to profile button." data-cap="Edit a photo without leaving chat"></div>
+                <figcaption>Edit a photo without leaving chat</figcaption>
+              </figure>
+            </div>
+            <button type="button" class="s-car__btn s-car__nav s-car__nav--prev" data-prev aria-label="Previous image"></button>
+            <button type="button" class="s-car__btn s-car__nav s-car__nav--next" data-next aria-label="Next image"></button>
+          </div>
         </div>
+        <h3 class="s-label mono">Why this worked</h3>
+        <ul class="s-list">
+          <li><b>Profile enrichment in small steps.</b> Small things that raise completeness and give Copilot a more accurate picture of you.</li>
+          <li><b>The person confirms, never the machine.</b> Skills Copilot suggests are marked not yet confirmed until you say so.</li>
+          <li><b>Goals you can act on.</b> Say what you want to accomplish, or let Copilot suggest goals from your history and documents, then track the plan and go deeper through chat.</li>
+        </ul>
       </section>
 
-      <section class="s-sec" id="profile">
-        <p class="s-kicker mono">05 / Profile</p>
-        <h2>Strengthen your profile.</h2>
-        <p class="s-lead">Quick steps toward <mark>profile completeness</mark> and a more accurate Copilot representation, with a tracker to keep the momentum going.</p>
+      <section class="s-sec" id="learnings">
+        <p class="s-kicker mono">05 / Learnings</p>
+        <h2>What I learned</h2>
         <ul class="s-list">
-          <li>Edit <b>right where you are</b>: pick a photo that matches your style, adjust it in chat, and watch your profile update alongside.</li>
-          <li>Skills Copilot suggests are marked <b>not yet confirmed</b> until you say so. The person confirms, never the machine.</li>
+          <li class="s-todo">[Learning 1]</li>
+          <li class="s-todo">[Learning 2]</li>
         </ul>
-        <figure class="s-fig">
-          <div class="frame"><img class="zoomable" loading="lazy" src="assets/img/strengthen.png" width="1600" height="982" alt="The Strengthen profile tab with a completion tracker and suggested tasks like updating your profile pic and refreshing your bio." data-cap="Strengthen profile with a completion tracker"></div>
-          <figcaption>A completion tracker that celebrates progress.</figcaption>
-        </figure>
-        <div class="s-pair" style="--n:2">
-          <figure><span class="cap-top mono">Chat and profile, side by side</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/side-by-side.png" width="1600" height="982" alt="Side-by-side view: choosing a profile photo in chat next to the profile that updates." data-cap="Chat on the left, profile on the right"></div></figure>
-          <figure><span class="cap-top mono">Edit a photo without leaving chat</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/edit-photo.png" width="1600" height="982" alt="In-chat photo editing with a Smart edit toolbar and an Add to profile button." data-cap="Edit a suggested photo without leaving the chat"></div></figure>
-        </div>
       </section>
 
     </div>
   </div>
 
   <section class="s-end">
-      <img class="sk sk-end" src="assets/doodles/pot.webp" alt="" loading="lazy" decoding="async">
     <div class="wrap-s">
       <p class="mono">End of project</p>
       <h2>Explore more work.</h2>
@@ -160,5 +215,6 @@
 </main>
 <script src="js/main.js"></script>
 <script src="js/listen.js" defer></script>
+<script src="js/proto-pa.js" defer></script>
 </body>
 </html>

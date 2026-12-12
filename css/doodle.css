@@ -114,11 +114,11 @@ body.read .bt__cap em i { color: var(--accent-deep); font-weight: 700; }
 @media (max-width: 1000px) { body.read .bt__cap { position: static; margin: .7rem; border: 2px solid var(--ink); border-radius: 3px 3px 16px 3px; } body.read .bt::after { display: none; } }
 
 /* contact */
-body.read .rd-foot { position: relative; background: none; color: var(--ink); padding: clamp(3rem, 7vw, 5rem) 0 2rem; border-top: 3px dashed var(--ink); margin-top: clamp(1rem, 3vw, 2rem); }
+body.read .rd-foot { position: relative; background: none; color: var(--ink); padding: clamp(3rem, 7vw, 5rem) 0 2rem; margin-top: clamp(1rem, 3vw, 2rem); }
 body.read .rd-foot h2 { font-size: clamp(3rem, 8vw, 6rem); line-height: .95; }
 body.read .rd-foot h2 em { color: var(--accent-deep); }
 body.read .rd-foot .btn--solid { background: var(--accent); color: var(--ink); border-color: var(--ink); }
-body.read .rd-foot__row { border-top: 2px dashed rgba(29, 26, 36, .4); opacity: 1; margin-top: 2.4rem; }
+body.read .rd-foot__row { border-top: 0; opacity: 1; margin-top: 2.4rem; }
 body.read .rd-foot a { color: var(--ink); text-decoration-color: var(--accent); }
 body.read .rd-foot .pip-mini { display: none; }
 body.read .rd-foot .dd-guy { width: clamp(90px, 12vw, 150px); height: clamp(110px, 15vw, 190px); right: clamp(1rem, 7vw, 6rem); top: clamp(.6rem, 4vw, 3rem); }
@@ -567,3 +567,9 @@ body.story .s-sec p.s-car__cap b { font-family: var(--body); font-weight: 600; c
 body.story .s-sec .s-car--wide p.s-car__cap { margin: .6rem auto 0; }
 
 body.story .s-logo--clean { transform: none; }
+
+/* draft markers while a case study is being written: delete these once the copy is in */
+body.story .s-todo { color: #a8472c; background: repeating-linear-gradient(135deg, rgba(255,214,102,.28) 0 10px, rgba(255,214,102,.14) 10px 20px); border: 2px dashed rgba(168,71,44,.45); border-radius: 6px; padding: .5rem .8rem; }
+body.story li.s-todo { list-style: none; }
+
+body.story .s-logo--pula { transform: none; width: clamp(48px, 6.4vw, 82px); }

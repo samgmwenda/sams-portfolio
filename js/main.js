@@ -287,3 +287,30 @@
     go(0);
   });
 })();
+
+/* ── site navigation: mobile menu, a lifted bar once the page scrolls, and colour for tiles on touch screens ── */
+(() => {
+  const nav = document.querySelector('[data-nav]');
+  if (nav) {
+    const btn = nav.querySelector('.site-nav__toggle');
+    const set = (open) => { nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+    nav.querySelectorAll('.site-nav__links a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
+    const lift = () => nav.classList.toggle('is-stuck', scrollY > 12);
+    addEventListener('scroll', lift, { passive: true }); lift();
+  }
+  /* no hover on touch: the tile nearest the middle of the screen turns to colour instead */
+  if (!matchMedia('(hover: hover)').matches) {
+    const tiles = [...document.querySelectorAll('.bt')];
+    if (tiles.length) {
+      const pick = () => {
+        let best = null, bd = 1e9;
+        tiles.forEach((t) => { const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < bd) { bd = d; best = t; } });
+        tiles.forEach((t) => t.classList.toggle('is-live', t === best && bd < innerHeight * 0.38));
+      };
+      addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
+    }
+  }
+})();

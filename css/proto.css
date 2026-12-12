@@ -104,3 +104,11 @@
 .proto:fullscreen .s-hero__in { flex: none; width: var(--fw); }
 .proto:fullscreen .proto__bar { flex: none; width: var(--fw); }
 @media (max-width: 700px) { .proto:fullscreen .proto__dots { display: flex; } }
+
+/* Me View walkthrough: screens, in-design reveals, dialogs and the sticky header that stays put while a page scrolls */
+.proto__cam > img.pa-f { opacity: 0; }
+.proto__cam > .pa-fx { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; z-index: 2; pointer-events: none; will-change: opacity, clip-path; }
+.proto__cam > .pa-hdr { position: absolute; inset: 0; overflow: hidden; z-index: 2; opacity: 0; pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% 11.4%, 16.875% 11.4%, 16.875% 100%, 0 100%); }
+.proto__cam > .pa-hdr > img { display: block; width: 100%; height: auto; }
+.proto__cam > .pa-dim { position: absolute; inset: 0; z-index: 3; background: rgba(20, 20, 40, .32); opacity: 0; pointer-events: none; }
+.proto__cam > .pa-ov { position: absolute; z-index: 4; height: auto; opacity: 0; pointer-events: none; will-change: transform, opacity; }

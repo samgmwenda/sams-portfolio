@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Case 04 · Wakala: insurance distribution for agents and brokers · Samantha</title>
   <meta name="description" content="Wakala, an insurance distribution app and insurer portal built at Pula to make selling insurance seamless for agents and brokers in Africa.">
+  <meta name="theme-color" content="#f7f1e6">
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/story.css">
-  <link rel="stylesheet" href="css/doodle.css">
-  <link rel="stylesheet" href="css/sketches.css">
-  <link rel="stylesheet" href="css/about.css">
   <link rel="stylesheet" href="css/listen.css">
+  <link rel="stylesheet" href="css/modern.css">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -21,24 +18,31 @@
 
 <div class="progress" aria-hidden="true"><i></i></div>
 
-<nav class="cloud-nav" aria-label="Quick links">
-  <a class="home-badge" href="read.html" aria-label="Samantha, home" data-cursor="home"><img src="assets/img/avatar.png" width="44" height="44" alt=""></a>
-  <a class="cloud cloud--go" href="read.html#work" data-cursor="go"><span>All work</span></a>
-  <a class="cloud" href="about.html" data-cursor="open"><span>About</span></a>
-  <a class="cloud" href="resume.html" data-cursor="open"><span>Resume</span></a>
-  <a class="cloud" href="https://www.linkedin.com/in/samanthamwenda" target="_blank" rel="noopener" data-cursor="open"><span>LinkedIn <i aria-hidden="true">↗</i></span></a>
-</nav>
+<header class="site-nav" data-nav>
+  <div class="site-nav__in">
+    <a class="site-nav__brand" href="read.html" aria-label="Samantha, home"><img src="assets/img/avatar.png" width="38" height="38" alt=""><span>Samantha</span></a>
+    <nav class="site-nav__links" id="site-links" aria-label="Main">
+      <a href="read.html#work">Work</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
+      <a href="https://www.linkedin.com/in/samanthamwenda" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
+      <a class="site-nav__mail" href="mailto:samgatwirim@gmail.com">Say hello</a>
+    </nav>
+    <a class="site-nav__cta" href="mailto:samgatwirim@gmail.com">Say hello</a>
+    <button class="site-nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links"><span></span><span></span></button>
+  </div>
+</header>
 
 <main class="sk-host">
-    <div class="sk-layer sk-page" aria-hidden="true">
-      <img class="sk sk-wide" src="assets/doodles/pot.webp" alt="" loading="lazy" decoding="async" style="right:1%;top:40%;width:84px;transform:rotate(9deg)">
-    </div>
 
   <section class="s-intro">
     <div class="wrap-s">
       <a class="s-back" href="read.html#work">← All work</a>
       <p class="s-eyebrow mono">Pula · Insurance distribution · MVP</p>
-      <h1 class="s-title">Wakala</h1>
+      <div class="s-titlerow">
+        <h1 class="s-title">Wakala</h1>
+        <svg class="s-logo s-logo--pula" viewBox="-2 -2 132 197" role="img" aria-label="Pula logo"><path fill="#44a8df" d="M52.15 140.96c22.12-8.66 47.19-18.48 43.46-78.57l-.23-3.73C85.04 41.58 66.43 5.32 64.09 0c-5.9 11.9-21.7 44.5-34.92 64.43-7.4 11.15-14.96 22.23-20.77 34.24-6.77 14-10.08 28.5-7.55 43.95 2.18 13.35 9.57 25.39 19.38 34.14 1.31-23.23 15.99-29.56 31.92-35.8"/><path fill="#359d37" d="M116.46 96.52c7.22 12.74 10.6 25.88 10.02 39.08-.48 10.92-3.84 20.94-10.02 29.76-9.18 13.14-21.92 21.74-37.9 25.58-19.02 4.58-39.52.12-55.12-11.88l-.4-.48c2.74-22.14 15.84-28.7 30.38-34.38 22.4-8.78 47.68-18.68 45.96-75.54 6.2 9.64 11.84 18.64 17.08 27.86"/><path fill="#fff" d="M23.04 180.87c-.33 0-.65-.16-.84-.46a1 1 0 0 1 .31-1.37c1.24-.78 2.46-1.6 3.64-2.4 4.66-3.14 9.06-6.11 15.2-7.24 6.73-1.24 13.96-1.15 20.95-1.06 1.78.02 3.54.04 5.28.04 13.37 0 21.83-4.1 30.18-14.62.34-.43.96-.5 1.39-.16s.5.96.16 1.39c-8.78 11.06-17.68 15.38-31.74 15.38-1.75 0-3.52-.02-5.31-.05-6.9-.09-14.03-.18-20.56 1.03-5.73 1.06-9.97 3.91-14.45 6.93-1.19.8-2.42 1.63-3.69 2.43-.16.1-.35.15-.53.15Z"/></svg>
+      </div>
       <p class="s-sub">Seamless insurance for agents and brokers. An app for agents and a portal for insurers, built at Pula. <i>Wakala</i> is Swahili for agent.</p>
 
       <figure class="s-hero" style="--frame:var(--pastel-sage);--ar:10/7">
@@ -138,7 +142,6 @@
   </div>
 
   <section class="s-end">
-      <img class="sk sk-end" src="assets/doodles/pot.webp" alt="" loading="lazy" decoding="async">
     <div class="wrap-s">
       <p class="mono">End of project</p>
       <h2>Explore more work.</h2>
