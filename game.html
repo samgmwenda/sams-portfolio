@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samantha · A small world of Kenya, with my work inside</title>
+  <meta name="description" content="Samantha is a senior product designer. Explore a small floating world of Kenya to find her work: profile editing, the Me view, multi-model Critique and Wakala.">
+  <meta name="theme-color" content="#f6c98f">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/doodle.css">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+</head>
+<body class="game">
+
+<canvas id="world" tabindex="0" aria-label="A small floating isometric world of Kenya with every case study in view. Click or tap a building to walk there, or use the arrow keys to step and E to enter. The buttons for each place can also be reached with the Tab key. A text version of this portfolio is available through the Read mode link."></canvas>
+<div class="labels" id="labels"></div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<!-- ═════════ HUD ═════════ -->
+<div class="hud" id="hud">
+  <div class="hud__row">
+    <div class="hud__title mono"><i></i>Samantha<span class="dim"> / a small world</span></div>
+    <div class="hud__btns mono">
+      <button type="button" id="btn-journal" title="Journal (J)">Journal</button>
+      <button type="button" id="btn-mode" title="Change the time of day"><span>Golden hour</span></button>
+      <button type="button" id="btn-sound" aria-pressed="true"><span>Sound on</span></button>
+      <a href="read.html" class="read" data-cursor="read">Read mode →</a>
+    </div>
+  </div>
+  <nav class="stops" id="stops" aria-label="Places. Choose one to walk there."></nav>
+  <div class="hud__count mono" id="count" aria-live="off"></div>
+</div>
+
+<div class="prompt" id="prompt" role="button" tabindex="-1"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="hint mono" id="hint"><span><b>Click</b> a building to visit it</span><span><b>Click</b> the floor to walk</span><span><b>Arrows</b> step · <b>E</b> enter</span><span><b>J</b> journal</span><span class="touch">Tap a building to visit it</span></div>
+
+
+<!-- ═════════ PLACES ═════════ -->
+<dialog class="panel" id="p-about" aria-labelledby="t-about">
+  <div class="panel__bar mono"><span><span class="acc">Place 01</span> · The cottage</span><button type="button" data-close>Close ✕</button></div>
+  <div class="panel__body">
+    <div class="split">
+      <figure class="portrait"><img src="assets/img/samantha.jpg" width="687" height="964" alt="Portrait of Samantha, smiling, in a garden at golden hour." loading="lazy"><figcaption class="mono"><span class="acc">Fig. 00</span> The designer, golden hour</figcaption></figure>
+      <div>
+        <h2 id="t-about">Karibu. I'm <em>Samantha.</em></h2>
+        <p class="lead">A senior product designer who likes the messy middle between research and pixels.</p>
+        <p>Most of my work lives where identity, privacy and AI meet: the places where software gets to decide how people are seen. I care a lot about getting that part right, and about making serious enterprise software feel a little kinder while we're at it.</p>
+        <p>I'm happiest when a hard, human problem gets a design that's calm, clear and just a bit delightful. That usually means sitting close to research, sweating the small interaction details, and working shoulder to shoulder with PM, engineering and content until the thing ships.</p>
+        <dl class="guide mono">
+          <div><dt>Role</dt><dd>Senior product designer</dd></div>
+          <div><dt>Focus</dt><dd>Profiles and identity, AI-powered people experiences, inclusive design</dd></div>
+          <div><dt>Method</dt><dd>Research partnerships, systems thinking, careful details</dd></div>
+        </dl>
+        <p class="actions"><a class="btn" href="read.html">Read more about me</a><button class="btn btn--solid" type="button" data-travel="case-01">Go to Case 01</button></p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="panel" id="p-case1" aria-labelledby="t-case1">
+  <div class="panel__bar mono"><span><span class="acc">Place 02</span> · The Profile Tower · Case 01</span><button type="button" data-close>Close ✕</button></div>
+  <div class="panel__body">
+    <p class="why"><span class="hand">Why a tower?</span> Your profile is the one card that every Microsoft 365 app looks up to. One tower, one card, one place to edit it.</p>
+    <h2 id="t-case1">One place to edit <em>who you are</em> at work</h2>
+    <p class="lead">Taking Microsoft 365's Unified Profile Editor from early concepts to production, and replacing a patchwork of editing experiences along the way.</p>
+    <div class="ro">
+      <div><span class="mono acc">Launch</span><b>Dec 2024</b><span>SharePoint and Microsoft365.com</span></div>
+      <div><span class="mono acc">Replaced</span><b>1 editor</b><span>in place of fragmented workflows</span></div>
+      <div><span class="mono acc">Retired</span><b>Delve</b><span>a legacy dependency of about 3 engineers</span></div>
+      <div><span class="mono acc">Reach</span><b>~15K</b><span>LinkedIn impressions on launch posts</span></div>
+    </div>
+    <figure class="shot"><img src="assets/img/editor-cover.png" width="3000" height="1685" alt="The Edit your profile panel in Microsoft Teams, with three profile visuals, display name, external display name and name recording." loading="lazy"></figure>
+    <dl class="guide mono">
+      <div><dt>My role</dt><dd>Core product designer &amp; design co-owner</dd></div>
+      <div><dt>Worked with</dt><dd>Design, PM, engineering, content &amp; research</dd></div>
+      <div><dt>Owned</dt><dd>UX and interaction details, error states, UX copy, partner-team collaboration</dd></div>
+    </dl>
+    <p class="actions"><a class="btn btn--solid" href="profile-editing.html">Read the full case study
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <button class="btn" type="button" data-travel="case-02">Go to Case 02</button></p>
+  </div>
+</dialog>
+
+<dialog class="panel" id="p-case2" aria-labelledby="t-case2">
+  <div class="panel__bar mono"><span><span class="acc">Place 03</span> · The Dome · Case 02</span><button type="button" data-close>Close ✕</button></div>
+  <div class="panel__body">
+    <p class="why"><span class="hand">Why a dome?</span> An observatory is where you take in the whole sky at once. That's the Me view: your goals, your skills and your next step, at a glance.</p>
+    <h2 id="t-case2">Me view: a home for your <em>work identity</em> and your next step</h2>
+    <p class="lead">A future-thinking exploration for the People agent in Microsoft 365 Copilot, with a place to shape how you're represented and get help growing.</p>
+    <blockquote class="job"><span class="mono acc">Job 01</span>When <b>shaping my work identity</b>, I want <b>my profile to authentically reflect the value of my work and my personality</b> so that I can be recognized and discovered across the organization.</blockquote>
+    <blockquote class="job"><span class="mono acc">Job 02</span>When <b>working towards my next personal or career goal</b>, I want <b>guidance on which skills to develop</b> so that I can position myself for the next step in my career.</blockquote>
+    <figure class="shot"><img src="assets/img/landing.png" width="1600" height="982" alt="The Me view landing page in Microsoft 365 Copilot, showing a weekly spotlight of suggested actions." loading="lazy"></figure>
+    <dl class="guide mono">
+      <div><dt>Product</dt><dd>Microsoft 365 Copilot → People agent</dd></div>
+      <div><dt>Type</dt><dd>Future-thinking exploration</dd></div>
+      <div><dt>Focus</dt><dd>Profile completeness, career goals, agentic UX</dd></div>
+    </dl>
+    <p class="actions"><a class="btn btn--solid" href="people-agent.html">Read the full case study
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <button class="btn" type="button" data-travel="case-03">Go to Case 03</button></p>
+  </div>
+</dialog>
+
+<dialog class="panel" id="p-case3" aria-labelledby="t-case3">
+  <div class="panel__bar mono"><span><span class="acc">Place 04</span> · The Twin Towers · Case 03</span><button type="button" data-close>Close ✕</button></div>
+  <div class="panel__body">
+    <p class="why"><span class="hand">Why two towers?</span> Critique has two models at work: one drafts, another reviews, and the person can see both.</p>
+    <h2 id="t-case3">Designing Critique: <em>two models,</em> one report</h2>
+    <p class="lead">How Researcher in Microsoft 365 Copilot shows that more than one model is at work, from picking a model to reading a report that GPT generated and Claude refined.</p>
+    <div class="ro">
+      <div><span class="mono acc">Surface</span><b>Researcher</b><span>agent in Microsoft 365 Copilot</span></div>
+      <div><span class="mono acc">Models</span><b>GPT + Claude</b><span>one drafts, one refines</span></div>
+      <div><span class="mono acc">Decision</span><b>Auto ≠ Critique</b><span>creation and evaluation, kept apart</span></div>
+      <div><span class="mono acc">Status</span><b>Validated</b><span>core flows, direction and positioning</span></div>
+    </div>
+    <figure class="shot"><img src="assets/img/mm-gpt-banner.png" width="2880" height="1620" alt="Researcher report in Microsoft 365 Copilot showing a Generated by GPT badge, with the model picker set to Auto (GPT)." loading="lazy"></figure>
+    <dl class="guide mono">
+      <div><dt>Workstream</dt><dd>Critique, Multi-model Framework</dd></div>
+      <div><dt>Focus</dt><dd>Model picker, Auto vs Critique, trust in AI output</dd></div>
+      <div><dt>Note</dt><dd>Frontier experience. Screens are design explorations.</dd></div>
+    </dl>
+    <p class="actions"><a class="btn btn--solid" href="multi-model.html">Read the full case study
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <button class="btn" type="button" data-travel="case-04">Go to Case 04</button></p>
+  </div>
+</dialog>
+
+<dialog class="panel" id="p-case4" aria-labelledby="t-case4">
+  <div class="panel__bar mono"><span><span class="acc">Place 05</span> · The Agent's Office · Case 04</span><button type="button" data-close>Close ✕</button></div>
+  <div class="panel__body">
+    <p class="why"><span class="hand">Why an office?</span> <i>Wakala</i> is Swahili for agent. Insurance in Africa is sold by independent agents and brokers, and this product was built for them.</p>
+    <h2 id="t-case4">Wakala: insurance distribution that's <em>seamless</em> for agents and brokers</h2>
+    <p class="lead">A mobile app for agents and a portal for insurers, built at Pula to replace a mostly manual link between insurers, agents and customers.</p>
+    <div class="ro">
+      <div><span class="mono acc">My role</span><b>Lead</b><span>product designer and manager</span></div>
+      <div><span class="mono acc">Research</span><b>2 weeks</b><span>of remote user interviews</span></div>
+      <div><span class="mono acc">Surfaces</span><b>2</b><span>agent mobile app and insurer portal</span></div>
+      <div><span class="mono acc">Status</span><b>MVP</b><span>published to Play Store for testing</span></div>
+    </div>
+    <figure class="shot"><img src="assets/img/wakala-app.png" width="1430" height="1250" alt="Wakala mobile app screens: onboarding a client, viewing clients, and comparing insurance quotations." loading="lazy" style="max-width:520px;margin-inline:auto"></figure>
+    <dl class="guide mono">
+      <div><dt>My role</dt><dd>Lead Product Designer &amp; Manager</dd></div>
+      <div><dt>Covered</dt><dd>Visual design, UI, UX research, product management</dd></div>
+      <div><dt>Worked with</dt><dd>Tech and commercial teams, and the CEOs</dd></div>
+    </dl>
+    <p class="actions"><a class="btn btn--solid" href="wakala.html">Read the full case study
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <button class="btn" type="button" data-travel="contact">Go to the post box</button></p>
+  </div>
+</dialog>
+
+<dialog class="panel panel--small" id="p-contact" aria-labelledby="t-contact">
+  <div class="panel__bar mono"><span><span class="acc">Place 06</span> · The Post Box</span><button type="button" data-close>Close ✕</button></div>
+  <div class="panel__body">
+    <h2 id="t-contact">Say <em>hi.</em></h2>
+    <p class="lead">Asante for stopping by. I'd love to hear about the thing you're building, especially if it's about people, identity or making software kinder.</p>
+    <p class="actions"><a class="btn btn--solid" href="mailto:samgatwirim@gmail.com">Reach out
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    <p class="mono dim">Prefer to scroll? <a href="read.html">Open the written portfolio</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="panel panel--small" id="p-journal" aria-labelledby="t-journal">
+  <div class="panel__bar mono"><span><span class="acc">Journal</span></span><button type="button" data-close>Close ✕</button></div>
+  <div class="panel__body">
+    <h2 id="t-journal">Field notes</h2>
+    <div id="journal-body"></div>
+    <p class="mono dim">Tip: click a place to walk there. The yellow notes sit on the floor, so keep an eye out, and try the crank in the middle.</p>
+  </div>
+</dialog>
+
+<noscript>
+  <div class="noscript"><p>This portfolio is a small game, and it needs JavaScript. The written version works without it: <a href="read.html">open the portfolio</a>.</p></div>
+</noscript>
+
+<script src="js/iso-gfx.js"></script>
+<script src="js/iso-world.js"></script>
+<script src="js/iso-art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+@charset "utf-8";
+/* Profile editor prototype player: the real Figma screens, an animated cursor and a small control bar. */
+
+.proto .s-hero__in { cursor: pointer; background: #fff; }
+.proto__cam { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.proto__cam > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; z-index: 0; will-change: transform, opacity; backface-visibility: hidden; }
+.proto__cam > img.prev { opacity: 1; z-index: 1; }
+.proto__cam > img.on { opacity: 1; z-index: 2; animation: protoIn .3s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes protoIn { from { opacity: 0; } to { opacity: 1; } }
+.proto__tr { position: absolute; left: 0; top: 0; z-index: 4; width: clamp(8px, 1.1vw, 14px); height: clamp(8px, 1.1vw, 14px); border-radius: 50%; background: radial-gradient(circle, #ff9a7a, var(--accent)); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.proto__cap.is-new { animation: protoCap .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes protoCap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.proto__cursor { position: absolute; left: 0; top: 0; z-index: 5; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.proto__hand { position: absolute; left: 0; top: 0; width: clamp(18px, 2.1vw, 27px); transform-origin: 0 0; will-change: transform; }
+.proto__hand svg { display: block; width: 100%; height: auto; margin: -6.7% 0 0 -36.7%; overflow: visible; filter: drop-shadow(0 1.5px 1.5px rgba(29, 26, 36, .22)); }
+.proto__hand .rays { opacity: 0; transition: opacity .1s; }
+.proto__hand.is-down .rays { opacity: 1; }
+.proto__ring { position: absolute; left: 0; top: 0; width: clamp(26px, 3.2vw, 42px); height: clamp(26px, 3.2vw, 42px); border-radius: 50%; border: 2.5px solid var(--accent); background: rgba(232, 105, 74, .16); opacity: 0; transform: translate(-50%, -50%) scale(.35); }
+.proto__ring::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px dashed rgba(232, 105, 74, .7); }
+
+.proto__bar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .9rem; margin-top: clamp(.6rem, 1.4vw, .9rem); }
+.proto__btn { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); }
+.proto__btn:hover { background: var(--accent); }
+.proto__btn svg { width: 16px; height: 16px; fill: currentColor; }
+.proto__fs { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); }
+.proto__fs[hidden] { display: none; }
+.proto__fs:hover { background: var(--accent); }
+.proto__fs svg { width: 16px; height: 16px; }
+.proto__fs .i-exit, .proto:fullscreen .proto__fs .i-enter { display: none; }
+.proto:fullscreen .proto__fs .i-exit { display: block; }
+.proto__btn .i-pause { display: none; }
+.proto.is-playing .proto__btn .i-pause { display: block; }
+.proto.is-playing .proto__btn .i-play { display: none; }
+.proto__cap { flex: 1 1 14rem; min-width: 0; margin: 0 !important; max-width: none !important; font-family: var(--display); font-weight: 700; font-size: clamp(.95rem, 1.5vw, 1.15rem); line-height: 1.25; color: var(--ink) !important; }
+.proto__cap::before { content: attr(data-step); display: inline-block; margin-right: .7rem; padding: .05rem .55rem; border: 1.5px dashed rgba(29, 26, 36, .5); border-radius: 999px; background: #fff; font: 500 .78rem var(--body); letter-spacing: .02em; vertical-align: .1em; }
+.proto__dots { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.proto__dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; }
+.proto__dots button.is-done { background: rgba(29, 26, 36, .45); }
+.proto__dots button.is-on { background: var(--accent); transform: scale(1.35); }
+.proto__line { flex: 1 0 100%; display: block; height: 4px; border-radius: 4px; background: rgba(29, 26, 36, .15); overflow: hidden; }
+.proto__fill { display: block; height: 100%; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+
+.proto__big { position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.3rem .7rem 1.05rem; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-family: var(--display); font-weight: 700; font-size: clamp(.95rem, 1.8vw, 1.25rem); box-shadow: 0 6px 24px rgba(29, 26, 36, .22); pointer-events: none; }
+.proto__big svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+.proto.is-started .proto__big { display: none; }
+
+@media (max-width: 700px) {
+  .proto__dots { display: none; }
+}
+
+/* dialog frames: a fixed browser shell with the dialog body scrolling inside it */
+.proto__stage .pf { position: absolute; inset: 0; opacity: 0; z-index: 0; }
+.proto__stage .pf.prev { opacity: 1; z-index: 1; }
+.proto__stage .pf.on { opacity: 1; z-index: 2; animation: protoIn .28s cubic-bezier(.4, 0, .2, 1) both; }
+.pf-base { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+.pf-body { position: absolute; left: 36.97%; top: 13.15%; width: 41.07%; height: 72.27%; overflow: hidden; }
+.pf-body img { position: absolute; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+.pf-sb { position: absolute; left: 78.26%; top: 14.84%; width: .26%; height: 69.5%; }
+.pf-sb i { position: absolute; left: 0; width: 100%; border-radius: 3px; background: #6b6b6b; }
+
+.pf-over { position: absolute; left: 39.39%; top: 80.73%; width: 23.28%; height: auto; border-radius: 4px; box-shadow: 0 3px 12px rgba(0, 0, 0, .2); }
+
+/* About tab fill-in: sprites cut from the filled strip, revealed one after another */
+.pf-fx { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1122 / 2206; pointer-events: none; will-change: transform; }
+.pf-fx i { position: absolute; display: block; background-image: url(../assets/proto/m09-body.jpg); background-repeat: no-repeat; opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity, clip-path; }
+
+/* Researcher walkthrough: composed frames (typing prompt, scrolling report) share the frame fade */
+.proto__cam > .mmf { position: absolute; inset: 0; opacity: 0; z-index: 0; }
+.proto__cam > .mmf.prev { opacity: 1; z-index: 1; }
+.proto__cam > .mmf.on { opacity: 1; z-index: 2; animation: protoIn .3s cubic-bezier(.4, 0, .2, 1) both; }
+.mmf img { position: absolute; display: block; }
+.mmf .mmf-base { left: 0; top: 0; width: 100%; height: auto; }
+.mmf .mmf-p { max-width: none; }
+.mmf .mmf-clip { object-fit: cover; object-position: top; }
+.mmf-caret { position: absolute; display: block; background: #1d1d1d; }
+[data-proto-mm] .proto__cam > img.on, [data-proto-mm] .proto__cam > .mmf.on { animation-duration: .55s; }
+
+/* in-design animation layer for the Researcher walkthrough */
+.mm-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.mm-fx > i { position: absolute; display: block; }
+.mmx-cover, .mmx-edge { will-change: top, height, opacity; }
+.mmx-ring { border-radius: 50%; border: 2px solid #e0457b; background: rgba(224, 69, 123, .18); transform-origin: 50% 50%; will-change: transform, opacity; }
+.mmx-shim { overflow: hidden; }
+.mmx-shim > i { position: absolute; top: 0; bottom: 0; left: 0; width: 42%; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, 0) 100%); will-change: transform; }
+.mmf .mmx-spr { position: absolute; opacity: 0; max-width: none; will-change: transform, opacity, clip-path; }
+
+/* chain of thought: one box that only grows downward, so earlier rows never redraw */
+[data-proto-mm] .proto__cam > .tl-nofade.on { animation: none; }
+.mm-fx > .mmx-tl { overflow: hidden; background: #fff; border-radius: calc(var(--k, .5) * 10px); display: none; will-change: height, top; }
+.mmx-tl::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 max(1px, calc(var(--k, .5) * 1px)) #e0e0e0; pointer-events: none; }
+.mmx-tl > .mmx-in { position: absolute; left: 0; top: 0; width: 100%; }
+.mmx-tl img, .mm-fx > img { position: absolute; display: block; max-width: none; }
+.mmx-tl .mmx-row { opacity: 0; will-change: opacity, transform; }
+
+.pgw { position: absolute; overflow: hidden; pointer-events: none; }
+.pgw .pgi { position: absolute; left: 0; top: 0; display: block; max-width: none; height: auto; will-change: transform, opacity; backface-visibility: hidden; }
+.pgw .pgc { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform, height; }
+.pgw .pgc .pgi { transform: none; }
+
+/* full screen: the stage keeps its 16:9 shape and the control bar sits under it at the same width */
+.proto:fullscreen { --fw: min(100vw - 3rem, calc((100vh - 6.5rem) * 16 / 9)); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 1rem; border: 0; border-radius: 0; box-shadow: none; background: var(--frame, #cfe6f5); overflow: hidden; }
+.proto:fullscreen::before, .proto:fullscreen::after { display: none; }
+.proto:fullscreen .s-hero__in { flex: none; width: var(--fw); }
+.proto:fullscreen .proto__bar { flex: none; width: var(--fw); }
+@media (max-width: 700px) { .proto:fullscreen .proto__dots { display: flex; } }

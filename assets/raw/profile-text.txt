@@ -1,0 +1,101 @@
+FAST Design Team
+---
+Project Info
+---
+About
+---
+Tell us about this feature in a sentence or two
+---
+Profile Editing across Microsoft
+---
+Start Date
+---
+01.07.2022
+---
+Team
+---
+Designer(s)
+---
+Content
+---
+Research
+---
+PM
+---
+Engineering
+---
+Relevant Links
+---
+Notes
+---
+Additional notes (optional)
+---
+Enter text here
+---
+Research
+---
+Self Expression @ Microsoft 365
+---
+AKA
+---
+AKA
+---
+AKA
+---
+AKA
+---
+Microsoft has the opportunity to build a best-in-class self expression enviroment that is inclusive of diverse identities, offering customizability and contextual flexibility
+---
+Microsoft has the opportunity to build a best-in-class feature – trans and non-binary inclusive, which means customizable and contextually flexible
+---
+Responsible way of sharing pronouns
+---
+Identity is not static nor coherent
+---
+Inclusive pronoun sharing software should enable:
+---
+•
+---
+Ephemeral or disappearing options rather than requiring permanent data storage
+---
+•
+---
+Flexible and customizable profiles instead of pressure to complete and standardize profile fields
+---
+•
+---
+Informed individual user control rather than top-down data management
+---
+M365 profiles are currently built on an inaccurate assumption that a person has a single coherent identity they use in all times and social contexts, with years of engineering weight and investment in this model
+---
+Self-expression is, in fact, highly contextual, even at work – people express themselves differently with close colleagues versus in a large corporate seminar or in a meeting with their boss, for example
+---
+Options for contextual self-expression are particularly important for workers who face marginalization or discrimination on the basis of their identity as they navigate complex workplace hierarchies and make decisions about safety and job security
+---
+Inclusive software should enable contextual self-expression rather than continuing to operate on an assumption that software users have a single coherent identity that is safe and appropriate to express in all workplace contexts
+---
+Pronouns are one case of larger problems around personal data storage and lack of flexible options for self-expression that are also implicated in deadnaming, profile photo updates, and other major engineering challenges
+---
+MSR
+---
+What Microsoft 365 can do in the short term to release effective and inclusive pronoun sharing tools
+---
+Microsoft must address the following engineering fundamentals before releasing pronoun tools
+---
+Conversation-based pronoun sharing tools in Teams
+---
+LEARN MORE AT AKA.MS/PRONOUNS365
+---
+CREATORS: SONIA PERUNNEPARAMPIL AND BENJAMIN ALE EBRAHIM
+---
+V 2.0.15
+---
+Profile Editing 
+M365
+---
+WORK IN PROGRESS
+---
+Self-Expression
+---
+Research study 2023: 
+Profile Completeness Study - what motivates users to complete and update their work profiles? (microsoft.com)

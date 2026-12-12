@@ -1,0 +1,221 @@
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+Me
+---
+Entry Points
+---
+Entry point hardcoded “Me” avatar in Favorites list
+Me tab
+---
+M365 Copilot
+---
+People agent
+---
+Me
+---
+Landing page
+---
+Landing page
+Weekly spotlight: 3-5 suggested action items to be completed according to your career goals. These could also be profile enrichment items which would enable profile completeness and a more accurate Copilot representation
+---
+M365 Copilot
+---
+People agent
+---
+Copilot auto-update preferences
+---
+Pages and references
+---
+Me
+---
+Achieve Goals
+---
+Achieve Goals: Define what you want to accomplish, or let Copilot suggest goals based on your history and documents. Track your plan, explore detailed breakdowns, and dive deeper into the roadmap through chat.
+---
+M365 Copilot
+---
+People agent
+---
+SxS to visualize this roadmap deep dive better
+---
+Video Walkthrough
+---
+Me
+---
+Strengthen profile
+---
+Quick steps to enable profile completeness and a more accurate Copilot representation
+Profile completion tracker to motivate completion of profile related tasks
+---
+M365 Copilot
+---
+People agent
+---
+
+---
+
+---
+
+---
+Add topics to show what you’re good at
+---
+Add topics to show what you’re good at
+---
+These haven't been confirmed but are skills this person might have.
+---
+Add topics to show what you’re good at
+---
+Add topics to show what you’re good at
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+
+---
+https://m365.cloud.microsoft/chat/
+---
+
+---
+
+---
+
+---
+Limits apply to your current Copilot version.
+---
+When shaping my work identity, I want my profile to authentically reflect the value of my work and my personality so that 
+I can be recognized and discovered across the organization
+---
+https://m365.cloud.microsoft/chat/
+---
+
+---
+
+---
+
+---
+Limits apply to your current Copilot version.
+---
+When working towards my next personal/career goal, I want guidance on which skills to develop, based on my expertise, background and goals, so that I can position myself for the next step in my career.
+---
+View your long term plan to achieve this goal
+---
+Clarify expectations for a lead role and identify your growth areas
+---
+35% complete
+---
+*
+---
+Upcoming
+---
+*
+---
+1% complete
+---
+*
+---
+Deep dive in chat
+---
+Curate your goals
+---
+Profile completion
+---
+Pending
+---
+Pending
+---
+Pending
+---
+Complete
+---
+Profile completion
+---
+Updated
+---
+Pending
+---
+Pending
+---
+Complete

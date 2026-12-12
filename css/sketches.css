@@ -1,0 +1,24 @@
+@charset "utf-8";
+/* Doodles traced from my own ink drawings, with light pastel colour added inside the shapes. Decorative only. */
+
+.sk-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: clip; }
+.sk { position: absolute; display: block; height: auto; max-width: none; pointer-events: none; user-select: none; }
+
+body.read .rd-hero, body.read .rd-work, body.read .rd-foot { position: relative; }
+body.read .rd-work > .wrap, body.read .rd-foot > :not(.sk-layer), body.read .rd-hero__in { position: relative; z-index: 2; }
+
+/* case studies and about: doodles run down the side margins, so they never sit on text */
+.sk-host { position: relative; }
+.sk-page { z-index: 0; }
+.s-end { position: relative; }
+.s-end .wrap-s { position: relative; z-index: 1; }
+.sk-end { right: clamp(1rem, 7vw, 7rem); bottom: 1.2rem; width: clamp(90px, 11vw, 150px); transform: rotate(4deg); }
+
+@media (max-width: 1359px) { .sk-wide { display: none; } }
+@media (max-width: 900px) {
+  .sk:not(.sk-keep):not(.sk-end) { display: none; }
+  .rd-hero .sk-leafh { display: none; }
+  .rd-hero .sk-pot { right: 4% !important; top: 1.1rem !important; width: 74px !important; }
+  .rd-work .sk-keep:not(.sk-bottom) { top: -2.6rem !important; right: 4% !important; width: 64px !important; }
+}
+@media (max-width: 700px) { .sk-end { width: 84px; opacity: .95; } }

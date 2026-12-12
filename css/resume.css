@@ -1,0 +1,12 @@
+@charset "utf-8";
+/* Resume page: the PDF sits inside the site, so the nav and a back link are always there. */
+
+body.resume .s-intro { padding-bottom: clamp(3rem, 8vw, 5rem); }
+.rs-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.4rem; }
+body.resume .s-title { max-width: none; margin: 0; font-size: clamp(2.6rem, 6vw, 4.2rem); }
+.rs-frame { border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 4px 5px 0 rgba(29, 26, 36, .85); }
+.rs-frame object { display: block; width: 100%; height: min(86vh, 1100px); min-height: 560px; }
+.rs-frame p { padding: 1.4rem; margin: 0; }
+@media (max-width: 700px) {
+  .rs-frame object { height: 70vh; min-height: 420px; }
+}

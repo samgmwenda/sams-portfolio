@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume · Samantha Mwenda · Senior Product Designer</title>
+  <meta name="description" content="Resume of Samantha Mwenda, Senior Product Designer.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/story.css">
+  <link rel="stylesheet" href="css/doodle.css">
+  <link rel="stylesheet" href="css/sketches.css">
+  <link rel="stylesheet" href="css/resume.css">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+</head>
+<body class="story resume">
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter><filter id="rough-sm" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
+
+<nav class="cloud-nav" aria-label="Quick links">
+  <a class="home-badge" href="read.html" aria-label="Samantha, home" data-cursor="home"><img src="assets/img/avatar.png" width="44" height="44" alt=""></a>
+  <a class="cloud cloud--go" href="read.html#work" data-cursor="go"><span>All work</span></a>
+  <a class="cloud" href="about.html" data-cursor="open"><span>About</span></a>
+  <a class="cloud" href="resume.html" aria-current="page" data-cursor="open"><span>Resume</span></a>
+  <a class="cloud" href="https://www.linkedin.com/in/samanthamwenda" target="_blank" rel="noopener" data-cursor="open"><span>LinkedIn <i aria-hidden="true">↗</i></span></a>
+</nav>
+
+<main class="sk-host">
+  <section class="s-intro">
+    <div class="wrap-s">
+      <a class="s-back" href="read.html" data-back>← Back to portfolio</a>
+      <div class="rs-top">
+        <h1 class="s-title">Resume</h1>
+        <a class="btn btn--solid" href="assets/docs/Samantha-Mwenda-Resume-2026.pdf" download>Download PDF</a>
+      </div>
+      <div class="rs-frame">
+        <object data="assets/docs/Samantha-Mwenda-Resume-2026.pdf#view=FitH" type="application/pdf" aria-label="Samantha Mwenda's resume">
+          <p>Your browser can't show the PDF here. <a href="assets/docs/Samantha-Mwenda-Resume-2026.pdf" download>Download the resume</a> instead.</p>
+        </object>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+<script>
+  /* if the visitor arrived from another page of the portfolio, the back link behaves like the browser's back button */
+  document.querySelector('[data-back]').addEventListener('click', function (e) {
+    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+@charset "utf-8";
+/* About page: a doodled blob portrait on the left, a simple write-up on the right. */
+
+body.about .s-intro { padding-bottom: clamp(3rem, 8vw, 6rem); }
+body.about .s-intro .s-back { margin-bottom: clamp(1.4rem, 3vw, 2.4rem); }
+
+.ab-card { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+
+/* portrait: photo cut to a curvy blob, with loose double ink lines and a pastel shape behind it */
+.ab-photo { position: relative; margin: 0; width: 100%; aspect-ratio: 100 / 140; transform: rotate(-2deg); transition: transform .3s; }
+.ab-photo:hover { transform: rotate(0deg); }
+.ab-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: url(#ab-blob); }
+.ab-back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translate(4%, 3%) rotate(3deg); }
+.ab-back path { fill: #ffe6a8; }
+.ab-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ab-line path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ab-line .l1 { stroke-width: 3px; }
+.ab-line .l2 { stroke-width: 1.8px; stroke-opacity: .6; transform-origin: 50% 50%; transform: rotate(-1.5deg) scale(1.03); }
+.ab-defs { position: absolute; }
+
+.ab-write { max-width: 36rem; }
+body.about .s-title { max-width: none; font-size: clamp(2.6rem, 6.6vw, 4.8rem); margin-bottom: 1.2rem; }
+body.about .s-title::after { width: min(100%, 320px); }
+.ab-write p { color: #2e2a38; font-size: 1.15rem; line-height: 1.7; max-width: 34rem; margin: 0 0 1.1rem; }
+body.about .ab-write .ab-lead { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.35; color: var(--ink); margin-bottom: 1.4rem; }
+.ab-write mark { background: linear-gradient(transparent 46%, #ffe066 46% 94%, transparent 94%); padding: 0 .12em; border-radius: 3px; color: inherit; }
+
+@media (max-width: 760px) {
+  .ab-card { grid-template-columns: 1fr; }
+  .ab-photo { width: min(72%, 300px); margin-inline: .6rem auto; }
+}

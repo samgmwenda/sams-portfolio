@@ -1,0 +1,289 @@
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ── count-up readouts ── */
+  const countUp = (root) => {
+    $$('[data-count]', root).forEach((n) => {
+      const to = +n.dataset.count;
+      if (reduce) { n.textContent = to; return; }
+      const t0 = performance.now(), dur = 1500;
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      n.textContent = 0;
+      requestAnimationFrame(step);
+    });
+  };
+
+  /* ── scroll reveals ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.hasAttribute('data-count-root')) countUp(e.target);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv, .clip, .rainbow, [data-count-root]').forEach((el) => io.observe(el));
+
+  /* ── progress, scene counter, parallax ── */
+  const bar = $('.progress i');
+  const ind = $('.scene-ind');
+  const scenes = $$('[data-scene]');
+  const para = $$('[data-parallax]');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const de = document.documentElement;
+    const max = de.scrollHeight - de.clientHeight;
+    if (bar && max > 0) bar.style.setProperty('--p', Math.min(1, Math.max(0, de.scrollTop / max)).toFixed(4));
+
+    if (ind && scenes.length) {
+      let cur = null;
+      scenes.forEach((s) => { if (s.getBoundingClientRect().top <= innerHeight * 0.5) cur = s; });
+      if (cur) {
+        $('.n', ind).textContent = cur.dataset.scene;
+        $('.t', ind).textContent = cur.dataset.title || '';
+      } else {
+        $('.n', ind).textContent = '00';
+        $('.t', ind).textContent = 'Title';
+      }
+    }
+
+    if (!reduce) {
+      para.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > innerHeight + 100) return;
+        const off = (r.top + r.height / 2 - innerHeight / 2) * -0.06;
+        el.style.transform = `translateY(${off.toFixed(1)}px) scale(1.1)`;
+      });
+    }
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  onScroll();
+
+  /* ── multiplayer-style cursor flag ── */
+  if (fine && !reduce) {
+    const g = document.createElement('div');
+    g.className = 'ghost';
+    g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<svg viewBox="0 0 26 26"><path d="M3 2 L22 11 L13 13.5 L10.5 23 Z" fill="#ff5a36" stroke="#15121b" stroke-width="2" stroke-linejoin="round"/></svg><span>you</span>';
+    document.body.appendChild(g);
+    const label = $('span', g);
+    let tx = -100, ty = -100, x = tx, y = ty, shown = false;
+    addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (!shown) { shown = true; x = tx; y = ty; g.classList.add('on'); }
+      const t = e.target.closest('[data-cursor]');
+      const text = t ? t.dataset.cursor : 'you';
+      if (label.textContent !== text) label.textContent = text;
+      g.classList.toggle('big', !!t);
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { g.classList.remove('on'); shown = false; });
+    (function loop() {
+      x += (tx - x) * 0.16; y += (ty - y) * 0.16;
+      g.style.transform = `translate(${x}px, ${y}px)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ── Pip: eyes follow the pointer, click for a word ── */
+  const pip = $('.pip');
+  if (pip) {
+    const pupils = $$('.pupil', pip);
+    if (!reduce) {
+      addEventListener('pointermove', (e) => {
+        pupils.forEach((p) => {
+          const r = p.parentNode.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          const d = Math.hypot(dx, dy) || 1, k = Math.min(7, d / 28) / d;
+          p.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+        });
+      }, { passive: true });
+    }
+    const bubble = $('.bubble');
+    const lines = ['hi!', 'psst, scroll down', 'drag my friends around', 'read the letter', 'be yourself (contextually)', 'tiny wins!'];
+    let i = 0, timer;
+    const host = pip.closest('.sticker');
+    host.addEventListener('click', () => {
+      if (host.dataset.moved === '1') return;
+      bubble.textContent = lines[i++ % lines.length];
+      bubble.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => bubble.classList.remove('show'), 1800);
+    });
+  }
+
+  /* ── draggable stickers ── */
+  $$('.sticker').forEach((el) => {
+    let sx, sy, ox = 0, oy = 0, moved = false;
+    el.addEventListener('pointerdown', (e) => {
+      el.setPointerCapture(e.pointerId);
+      sx = e.clientX; sy = e.clientY; moved = false; el.dataset.moved = '0';
+      el.classList.add('is-dragging');
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!el.classList.contains('is-dragging')) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; el.dataset.moved = '1'; }
+      el.style.setProperty('--dx', ox + dx + 'px');
+      el.style.setProperty('--dy', oy + dy + 'px');
+    });
+    const end = (e) => {
+      if (!el.classList.contains('is-dragging')) return;
+      el.classList.remove('is-dragging');
+      if (moved) { ox += e.clientX - sx; oy += e.clientY - sy; }
+      setTimeout(() => { el.dataset.moved = '0'; }, 0);
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  });
+
+  /* ── lightbox ── */
+  const zoomables = $$('.zoomable');
+  if (zoomables.length) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lb';
+    dlg.innerHTML = '<div class="lb__bar"><p></p><button type="button">Close ✕</button></div><img class="lb__img" alt=""><div class="lb__scene"><div class="lb__win"><img alt=""></div><div class="lb__win lb__win--split"><img class="sp-head" alt=""><div class="sp-body"><img class="sp-left" alt=""><div class="sp-right"><img alt=""></div></div></div></div>';
+    document.body.appendChild(dlg);
+    const img = $('.lb__img', dlg), cap = $('p', dlg), scene = $('.lb__scene', dlg), win = $('.lb__win', dlg), winImg = $('img', win);
+    const split = $('.lb__win--split', dlg), spRight = $('.sp-right', dlg);
+    const open = (el) => {
+      const full = el.dataset.full || el.getAttribute('src');
+      cap.textContent = el.dataset.cap || el.alt || '';
+      if (el.dataset.scene) {
+        /* a tall screen shown inside its app window over a backdrop: only the window scrolls */
+        dlg.classList.add('is-scene');
+        scene.style.backgroundImage = `url(${el.dataset.scene})`;
+        dlg.classList.toggle('is-split', !!el.dataset.right);
+        if (el.dataset.right) {
+          /* left navigation and header stay put; only the right-hand content scrolls */
+          $('.sp-head', dlg).src = el.dataset.head;
+          $('.sp-left', dlg).src = el.dataset.left;
+          $('img', spRight).src = el.dataset.right;
+          $('img', spRight).alt = el.alt || '';
+          spRight.scrollTop = 0;
+        } else {
+          winImg.src = full;
+          winImg.alt = el.alt || '';
+          win.scrollTop = 0;
+        }
+      } else {
+        dlg.classList.remove('is-scene');
+        img.src = full;
+        img.alt = el.alt || '';
+      }
+      dlg.showModal();
+    };
+    zoomables.forEach((el) => {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.dataset.cursor = 'zoom';
+      el.addEventListener('click', () => open(el));
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+    });
+    $('button', dlg).addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+
+  /* ── in-page section nav: highlight the section being read ── */
+  const navLinks = $$('.c-nav a, .story-nav a');
+  if (navLinks.length) {
+    const map = navLinks.map((a) => ({ a, s: $(a.getAttribute('href')) })).filter((o) => o.s);
+    const mark = () => {
+      let cur = null;
+      map.forEach((o) => { if (o.s.getBoundingClientRect().top <= 170) cur = o; });
+      navLinks.forEach((a) => a.classList.toggle('is-on', !!cur && a === cur.a));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
+  /* ── dates ── */
+  const now = new Date();
+  $$('[data-year]').forEach((n) => { n.textContent = now.getFullYear(); });
+  $$('#today').forEach((n) => { n.textContent = now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); });
+})();
+
+/* image carousel: a centred card, neighbours behind it. Plays on its own; pause button, arrows, dots, click a side card.
+   Also pauses while hovered, focused or off-screen. */
+(() => {
+  const ICON = {
+    prev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4.5L3 8l4 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    next: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5L13 8l-4 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.8" height="10" rx="1" fill="currentColor"/><rect x="9.2" y="3" width="2.8" height="10" rx="1" fill="currentColor"/></svg>',
+    play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l8-5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  };
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const slides = [...root.querySelectorAll('.s-car__slide')];
+    const n = slides.length;
+    const ctl = root.querySelector('.s-car__ctl');
+    const dotsEl = root.querySelector('.s-car__dots');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DELAY = +root.dataset.interval || 4800;
+    let i = 0, timer = 0, hover = false, seen = false, userPaused = reduce;
+
+    const cap = document.createElement('p');
+    cap.className = 'mono s-car__cap';
+    root.querySelector('.s-car__stage').after(cap);
+    const prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
+    prev.innerHTML = ICON.prev; next.innerHTML = ICON.next;
+    const play = ctl ? document.createElement('button') : null;
+    if (play) { play.type = 'button'; play.className = 's-car__btn s-car__play'; ctl.append(play); }
+    const syncPlay = () => {
+      if (!play) return;
+      play.innerHTML = userPaused ? ICON.play : ICON.pause;
+      play.setAttribute('aria-label', userPaused ? 'Play the carousel' : 'Pause the carousel');
+    };
+
+    const dots = slides.map((_, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', `Show image ${k + 1}`);
+      b.addEventListener('click', () => go(k, true));
+      if (dotsEl) dotsEl.append(b);
+      return b;
+    });
+    const rel = (k) => { let o = (k - i) % n; if (o > n / 2) o -= n; if (o <= -n / 2) o += n; return o; };
+    const go = (k, user) => {
+      i = ((k % n) + n) % n;
+      slides.forEach((s, k2) => {
+        const o = rel(k2), was = +s.dataset.o;
+        if (s.dataset.o !== undefined && Math.abs(o - was) > 2) {   /* a card wrapping round: hop, do not fly across */
+          s.style.transition = 'none'; s.dataset.o = o; void s.offsetWidth; s.style.transition = '';
+        } else s.dataset.o = o;
+        s.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
+        s.querySelectorAll('img').forEach((im) => { im.tabIndex = o === 0 ? 0 : -1; });
+      });
+      dots.forEach((d, k2) => d.classList.toggle('is-on', k2 === i));
+      const fc = slides[i].querySelector('figcaption');
+      cap.innerHTML = fc ? fc.innerHTML : '';
+      if (user) restart();
+    };
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const restart = () => { stop(); if (!userPaused && !hover && seen) timer = setTimeout(() => { go(i + 1); restart(); }, DELAY); };
+    prev.addEventListener('click', () => go(i - 1, true));
+    next.addEventListener('click', () => go(i + 1, true));
+    if (play) play.addEventListener('click', () => { userPaused = !userPaused; syncPlay(); restart(); });
+    /* a side card brings itself to the centre instead of opening the lightbox */
+    root.addEventListener('click', (e) => {
+      const s = e.target.closest('.s-car__slide');
+      if (!s || s.dataset.o === '0') return;
+      e.preventDefault(); e.stopPropagation();
+      go(slides.indexOf(s), true);
+    }, true);
+    root.addEventListener('mouseenter', () => { hover = true; stop(); });
+    root.addEventListener('mouseleave', () => { hover = false; restart(); });
+    root.addEventListener('focusin', () => { hover = true; stop(); });
+    root.addEventListener('focusout', () => { hover = false; restart(); });
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; seen ? restart() : stop(); }, { threshold: 0.5 }).observe(root);
+    syncPlay();
+    go(0);
+  });
+})();
