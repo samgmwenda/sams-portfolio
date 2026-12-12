@@ -1,0 +1,5 @@
+.env
+.env*
+_voicetest
+.vercel
+.DS_Store
