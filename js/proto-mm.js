@@ -151,6 +151,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Step ${i + 1}: ${s.cap}`);
+    b.style.backgroundImage = `url(assets/mm/th/${String(i + 1).padStart(2, '0')}.jpg)`; b.title = s.cap; b.innerHTML = `<i>${i + 1}</i>`;
     /* jumping to a step shows it and leaves the video paused; only the play button resumes */
     b.addEventListener('click', () => { poster = false; pause(true); root.classList.add('is-started'); seek(s.show !== undefined ? s.show + (s.afterShow || 200) : s.start + Math.min(s.settle || SETTLE, Math.max(SETTLE, s.end - s.start - 120))); });
     dotsEl.appendChild(b);

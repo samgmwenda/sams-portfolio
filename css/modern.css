@@ -504,8 +504,6 @@ body.story li.s-todo { list-style: none; }
 .proto__btn:hover, .proto__fs:hover { background: var(--coral); color: #fff; transform: scale(1.08); }
 .proto__cap { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 .proto__cap::before { border: 0; background: var(--card); box-shadow: inset 0 0 0 1px var(--hair); font-family: var(--body); font-weight: 700; }
-.proto__dots button { border-color: var(--ink); }
-.proto__dots button.is-on { background: var(--coral); border-color: var(--coral); }
 .proto__line { background: rgba(20, 26, 51, .14); }
 .proto__fill { background: linear-gradient(90deg, var(--cobalt), var(--coral)); }
 .proto__big { border: 0; border-radius: 999px; background: var(--ink); color: var(--card); box-shadow: 0 16px 40px -14px rgba(20, 26, 51, .6); font-family: var(--display); font-weight: 700; }

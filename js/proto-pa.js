@@ -1,11 +1,12 @@
 /* Me View walkthrough: the real Figma prototype screens, an animated cursor and a small control bar.
    One clock (t) drives everything, so play, pause, replay and jumping to a step stay in sync.
+   Screens change the way a real app does: straight cuts, real scrolls, and live typing. Nothing fades.
    All positions are in design pixels of the 1600 x 982 Figma frames. */
 (() => {
   const root = document.querySelector('[data-proto-pa]');
   if (!root) return;
 
-  const W = 1600, H = 982, HDR = 112, SIDE = 270;
+  const W = 1600, H = 982, HDR = 112, SIDE = 288;
   const stage = root.querySelector('.proto__stage');
   const cam = root.querySelector('.proto__cam');
   const cursor = root.querySelector('.proto__cursor');
@@ -18,68 +19,107 @@
 
   const F = {};
   cam.querySelectorAll('img[data-n]').forEach((el) => { F[el.dataset.n] = { el, src: el.dataset.src }; });
-  const OVS = { goals: 'assets/pa/goals.png', updated: 'assets/pa/updated.png', menu: 'assets/pa/menu.png' };
+  const OVS = { goals_a: 'assets/pa/goals_a.png', goals_h: 'assets/pa/goals_h.png', goals: 'assets/pa/goals.png', updated: 'assets/pa/updated.png' };
 
   const ease = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
   const easeOut = (p) => 1 - Math.pow(1 - p, 3);
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const C = (x, y, o) => Object.assign({ x, y }, o);
 
-  /* tr: how the screen arrives (fade, push, scroll with dy, cut). z0 / z1: camera at the start / end of a step. */
+  /* The chat panel is one tall thread that scrolls. Its pieces sit at their place in the thread (y, in design pixels, height h). */
+  const THREAD = { x: 3, y: 96, w: 630, h: 649 };
+  const PIECES = { a: [96, 374], b: [480, 626], c: [1134.7, 46], d: [1180, 36], e: [1187.3, 363], f: [1275.3, 275], g1: [1550, 480], g2: [1550, 480] };
+  const PITCH = 340;
+  const TYPED = 'Also update my bio';
+  const TYPE_AT = [0, 0.0705, 0.0983, 0.1521, 0.2189, 0.2486, 0.3173, 0.3859, 0.4545, 0.5158, 0.5547, 0.6178, 0.6475, 0.7514, 0.8071, 0.8367, 0.9054, 0.9332, 1];
+  const TYPE_MS = 95;
+  const BASE = ['a', 'b', 'c'];
+
+  /* tr: how the screen arrives: a real scroll (with dy) or, by default, a straight cut.
+     go: where the cursor goes; pre waits on the spot before the click, click:false only moves. */
   const STEPS = [
-    { f: 'jbtd1', cap: 'Two jobs to be done. First, shaping my work identity', nocur: true, hold: 3200 },
-    { f: 'jbtd2', cap: 'Second, working towards my next career goal', nocur: true, tr: 'fade', trd: 1000, hold: 2600, z1: { x: 800, y: 500, s: 1.6 }, z1d: 800 },
-    { f: 'fav', cap: 'Entry A: your own avatar in the Favorites list', tr: 'fade', trd: 800, z0: { x: 800, y: 500, s: 1.6 }, zd: 1300, go: [C(590, 542, { click: false, wait: 1000 })], hold: 500 },
-    { f: 'metab', cap: 'Entry B: the Me tab, right beside Home and Organization', tr: 'push', trd: 900, go: [C(1330, 160)], z1: { x: 1330, y: 160, s: 2.4 }, z1d: 700 },
-    { f: 'landA', cap: 'Me opens on a weekly spotlight of suggestions shaped around Alice and her goals', tr: 'fade', trd: 600, z0: { x: 1330, y: 160, s: 2.4 }, zd: 1200, poster: true,
-      go: [C(620, 610, { click: false, wait: 500 }), C(1010, 430, { click: false, wait: 700 }), C(1400, 540, { click: false, wait: 600 })], hold: 700 },
-    { f: 'landA', cap: 'Curate your goals to steer what Copilot recommends', tr: 'cut',
-      go: [C(1255, 866), C(776, 620, { click: false, wait: 900 }), C(1071, 711)], ov: { src: 'goals', x: 427, y: 117, w: 734, h: 669, on: 0, off: 1, dim: true }, hold: 200 },
-    { f: 'landC', cap: 'Each goal tracks its progress, and a deep dive opens the roadmap', tr: 'scroll', dy: 544, trd: 1000, go: [C(1203, 454)], z1: { x: 1203, y: 454, s: 1.9 }, z1d: 650, hold: 120 },
-    { f: 'deep', cap: 'The deep dive continues in chat, with a full roadmap for the goal', nocur: true, tr: 'fade', trd: 800, z0: { x: 800, y: 491, s: 1.3 }, zd: 1400, hold: 3200 },
-    { f: 'landC', cap: 'Back on Me, switch to Strengthen profile', tr: 'fade', trd: 800, go: [C(728, 316)], hold: 120 },
-    { f: 'landB', cap: 'A tracker keeps profile completion in view', tr: 'scroll', dy: -544, trd: 1000, go: [C(640, 914)], hold: 160 },
-    { f: 'strength', cap: 'Open it for suggested steps, with quick wins one click away', tr: 'scroll', dy: 344, trd: 900, go: [C(1064, 380)], hold: 120 },
-    { f: 'coach1', cap: 'One click adds her photo from LinkedIn', tr: 'fade', trd: 500,
-      fx: [{ k: 'coach2', r: [519, 126, 122, 115], t0: 800, d: 600, m: 'pop' }, { k: 'coach2', r: [880, 370, 490, 400], t0: 1000, d: 900, m: 'wipe' }, { k: 'coach2', r: [684, 898, 96, 32], t0: 1300, d: 500, m: 'fade' }], hold: 2500 },
-    { f: 'coach2', cap: 'Her tracker moves on, and the next recommendation takes its place', tr: 'cut', hold: 1800 },
-    { f: 'strength', cap: 'Want to adjust it? Open the menu on the suggestion', tr: 'scroll', dy: 344, trd: 800,
-      go: [C(1308, 650), C(1272, 696)], ov: { src: 'menu', x: 1201, y: 656, w: 143, h: 80, on: 0, off: 1 }, hold: 140 },
-    { f: 'chatB', cap: 'Copilot opens a chat beside the profile to edit the photo', tr: 'fade', trd: 900, z0: { x: 800, y: 491, s: 1.12 }, zd: 1300, go: [C(500, 778)], hold: 120 },
-    { f: 'photo', cap: 'Smart edit tools refine the photo right in chat', tr: 'fade', trd: 600, go: [C(760, 470, { click: false, wait: 1500 })], hold: 1300 },
-    { f: 'chatB', cap: 'Or ask for different styles', tr: 'fade', trd: 600, go: [C(356, 778)], hold: 120 },
-    { f: 'chatC', tr: 'fade', trd: 400, hold: 900 },
-    { f: 'chatA', tr: 'fade', trd: 400, hold: 1100 },
-    { f: 'rt1', cap: 'Three styles to choose from: studio, professional or artistic', tr: 'fade', trd: 500, go: [C(513, 592)], hold: 120 },
-    { f: 'rt2', cap: 'She picks artistic and adds it to her profile', tr: 'fade', trd: 300, go: [C(541, 704)], hold: 120 },
-    { f: 'rt3', tr: 'fade', trd: 300, fx: [{ k: 'rt4', r: [671, 94, 122, 123], t0: 900, d: 600, m: 'pop' }], hold: 1800 },
-    { f: 'rt4', cap: 'The photo updates in real time. Next, the bio', tr: 'fade', trd: 500, go: [C(320, 860)], hold: 120 },
-    { f: 'rt5', cap: 'Copilot drafts a new bio, and one click adds it', tr: 'fade', trd: 500, go: [C(140, 603)], hold: 120 },
-    { f: 'rt6', tr: 'fade', trd: 300, hold: 1100 },
-    { f: 'rt7', cap: 'The bio updates alongside the chat', tr: 'fade', trd: 600, go: [C(326, 778)], hold: 120 },
-    { f: 'rt8', cap: 'Then it suggests what to showcase next, like her recent promotion', tr: 'fade', trd: 600, go: [C(199, 74)], hold: 120 },
-    { f: 'coach3', cap: 'Back on Me, her profile is at 80%. View profile shows what colleagues see', tr: 'fade', trd: 800, go: [C(1289, 222)],
-      ov: { src: 'updated', x: 324, y: 28, w: 952, h: 926, on: 0, off: 'end', dim: true }, hold: 3400 },
+    { f: 'metab', cap: 'Start from the Me tab, right beside Home and Organization', go: [C(1330, 160)], hold: 200 },
+    { f: 'landA', cap: 'Me opens on a weekly spotlight of suggestions shaped around Alice and her goals', poster: true,
+      go: [C(1332, 583), C(533, 583)], car: [{ c: 0, d: 650, dir: 1 }, { c: 1, d: 650, dir: -1 }], hold: 700 },
+    { f: 'landA', cap: 'Curate your goals to steer what Copilot recommends',
+      go: [C(1255, 866), C(771, 600, { pre: 800 }), C(1071, 702)],
+      ov: { x: 427, y: 117, w: 734, dim: true, st: [['goals_a', 'c', 0], ['goals_h', 'a', 1], ['goals', 'c', 1]], off: ['c', 2] }, hold: 1800 },
+    { f: 'landC', cap: 'Each goal tracks its progress, with a next step to match', tr: 'scroll', dy: 544, trd: 1000, go: [C(1225, 682, { click: false, wait: 900 })], hold: 200 },
+    { f: 'landC', cap: 'Back on Me, switch to Strengthen profile', go: [C(728, 310)], hold: 120 },
+    { f: 'landD', cap: 'A tracker keeps profile completion in view', hold: 1800 },
+    { f: 'strength', cap: 'Suggested steps, with quick wins one click away', tr: 'scroll', dy: -200, trd: 800, go: [C(1064, 375)], hold: 120 },
+    { f: 'coach1', cap: 'One click adds her photo from LinkedIn', tr: 'scroll', dy: -344, trd: 900,
+      fx: [{ k: 'coach2', r: [519, 126, 122, 115], t0: 800 }, { k: 'coach2', r: [880, 370, 490, 400], t0: 1000 }, { k: 'coach2', r: [684, 898, 96, 32], t0: 1300 }], hold: 2500 },
+    { f: 'coach2', cap: 'Her tracker moves on, and the next recommendation takes its place', hold: 1800 },
+    { f: 'strengthU', cap: 'Want to adjust it? Edit the photo from the suggestion', tr: 'scroll', dy: 344, trd: 800, go: [C(1283, 650)], hold: 140 },
+    { f: 'chatB', cap: 'Copilot opens a chat beside the profile to edit the photo', th: { L: ['a'], S: [0, 0] }, go: [C(335, 770)], hold: 120 },
+    { f: 'photo', cap: 'Smart edit tools refine the photo right in chat', th: { L: ['a', 'b'], S: [0, 384], d: 800 }, go: [C(456, 345, { click: false, wait: 1100 }), C(335, 770)], hold: 120 },
+    { f: 'chatC', cap: 'Or ask for different styles', th: { L: BASE, S: [384, 644.7], d: 650 }, hold: 800 },
+    { f: 'chatA', th: { L: [...BASE, 'd'], S: [644.7, 650], d: 300 }, hold: 1100 },
+    { f: 'rt1', cap: 'Three styles to choose from: studio, professional or artistic', th: { L: [...BASE, 'e'], S: [650, 815.3], d: 750 }, go: [C(513, 585)], hold: 120 },
+    { f: 'rt2', cap: 'She picks artistic and adds it to her profile', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, go: [C(540, 697)], hold: 120 },
+    { f: 'rt3', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, fx: [{ k: 'rt4', r: [671, 94, 122, 123], t0: 900 }], hold: 1800 },
+    { f: 'rt4', cap: 'The photo updates in real time. Next, the bio', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, go: [C(320, 826)], type: { c: 0, delay: 350 }, hold: 3100 },
+    { f: 'rt5', cap: 'Copilot drafts a new bio, and one click adds it', th: { L: [...BASE, 'e', 'f', 'g2'], S: [815.3, 1360], d: 800 }, go: [C(140, 603)], hold: 120 },
+    { f: 'rt6', th: { L: [...BASE, 'e', 'f', 'g1'], S: [1360, 1360] }, hold: 1100 },
+    { f: 'rt7', cap: 'The bio updates alongside the chat', th: { L: [...BASE, 'e', 'f', 'g2'], S: [1360, 1360] }, go: [C(326, 772)], hold: 120 },
+    { f: 'rt8', cap: 'Then it suggests what to showcase next, like her recent promotion', th: { L: [...BASE, 'e', 'f', 'g2'], S: [1360, 1360] }, go: [C(199, 74)], hold: 120 },
+    { f: 'coach3', cap: 'Back on Me, her profile is at 80%. View profile shows what colleagues see', go: [C(1289, 222)],
+      ov: { x: 324, y: 28, w: 952, dim: true, st: [['updated', 'c', 0]], off: 'end' }, hold: 3400 },
   ];
   const POSTER = Math.max(0, STEPS.findIndex((s) => s.poster));
 
-  /* overlays, dimming and the in-design reveals live inside the camera, above the screens */
-  const mk = (cls, src) => { const i = document.createElement(src ? 'img' : 'div'); i.className = cls; if (src) { i.dataset.src = src; i.alt = ''; i.decoding = 'async'; } cam.insertBefore(i, cursor); return i; };
-  const dim = mk('pa-dim');
+  /* layers that live inside the camera, above the screens */
   const pct = (v, d) => `${(v / d) * 100}%`;
+  const el = (cls, parent) => { const d = document.createElement('div'); d.className = cls; (parent || cam).insertBefore(d, parent ? null : cursor); return d; };
+  const mk = (cls, src, parent) => {
+    const i = document.createElement(src ? 'img' : 'div'); i.className = cls;
+    if (src) { i.dataset.src = src; i.alt = ''; i.decoding = 'async'; }
+    if (parent) parent.appendChild(i); else cam.insertBefore(i, cursor);
+    return i;
+  };
+  const box = (e, x, y, w, h) => { e.style.cssText += `;left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}`; };
+
+  const dim = mk('pa-dim');
   STEPS.forEach((s) => {
     (s.fx || []).forEach((f) => { f.el = mk('pa-fx', F[f.k].src); });
     if (s.ov) {
-      const o = s.ov; o.el = mk('pa-ov', OVS[o.src]);
-      o.el.style.cssText += `;left:${pct(o.x, W)};top:${pct(o.y, H)};width:${pct(o.w, W)}`;
+      const o = s.ov;
+      o.imgs = {};
+      o.st.forEach(([src]) => {
+        if (o.imgs[src]) return;
+        const i = mk('pa-ov', OVS[src]); i.style.cssText += `;left:${pct(o.x, W)};top:${pct(o.y, H)};width:${pct(o.w, W)}`; o.imgs[src] = i;
+      });
     }
-    if (s.tr === 'scroll') {
-      s.hp = mk('pa-hdr', null); s.hc = mk('pa-hdr', null);
-    }
+    if (s.tr === 'scroll') s.hc = mk('pa-hdr', null);
   });
-  /* the window chrome stays put while the page scrolls: copies of the old and new chrome sit on top, so it never moves */
-  const hdrImg = (div, key) => { if (!div.firstChild) { const i = document.createElement('img'); i.alt = ''; i.dataset.src = F[key].src; div.appendChild(i); } };
-  STEPS.forEach((s, i) => { if (s.hp) { hdrImg(s.hp, STEPS[i - 1].f); hdrImg(s.hc, s.f); } });
+  /* the window chrome stays put while the page scrolls: a copy of the new chrome sits on top, so it never moves */
+  STEPS.forEach((s) => { if (s.hc) { const i = document.createElement('img'); i.alt = ''; i.dataset.src = F[s.f].src; s.hc.appendChild(i); } });
+
+  /* the carousel on Me: one long strip that slides under a window, with its own arrows and dots */
+  const strip = el('pa-strip'); box(strip, 520, 380, 825, 382);
+  const stripImg = mk('pa-strip__img', 'assets/pa/strip.jpg', strip);
+  el('pa-strip__fade', strip);
+  const arrowR = mk('pa-arrow', 'assets/pa/arrow_r.png'); box(arrowR, 1310, 560, 44, 46);
+  const arrowL = mk('pa-arrow', 'assets/pa/arrow_l.png'); box(arrowL, 511, 560, 44, 46);
+  const dots2 = mk('pa-arrow', 'assets/pa/dots2.png'); box(dots2, 912, 768, 62, 22);
+
+  /* the chat thread */
+  const thBox = el('pa-th'); box(thBox, THREAD.x, THREAD.y, THREAD.w, THREAD.h);
+  const thIn = el('pa-th__in', thBox);
+  const thImg = {};
+  Object.keys(PIECES).forEach((n) => {
+    const [y, h] = PIECES[n];
+    const i = mk('pa-th__p', `assets/pa/th_${n}.jpg`, thIn);
+    i.style.cssText += `;top:${pct(y - THREAD.y, THREAD.h)};height:${pct(h, THREAD.h)}`;
+    thImg[n] = i;
+  });
+
+  /* live typing in the chat box, and the Enter key */
+  const ty = el('pa-ty'); box(ty, 44, 810, 240, 26);
+  const tyImg = mk('pa-ty__img', 'assets/pa/type_bio.png', ty);
+  const caret = el('pa-ty__caret', ty);
+  const key = el('pa-key'); box(key, 436, 846, 84, 30); key.innerHTML = '<b>Enter</b><i>↵</i>';
 
   /* compile the steps into one timeline */
   const START = { x: 1380, y: 640 };
@@ -88,8 +128,8 @@
   let T = 0, cx = START.x, cy = START.y;
   STEPS.forEach((s, i) => {
     s.start = T;
-    s.trd = i === 0 || s.tr === 'cut' ? 0 : s.trd || 700;
-    s.clickTs = [];
+    s.trd = i === 0 || s.tr !== 'scroll' ? 0 : s.trd || 700;
+    s.clickTs = []; s.arr = [];
     keys.push({ t: T, x: cx, y: cy });
     T += s.trd + (s.go ? LEAD : 0);
     (s.go || []).forEach((g) => {
@@ -99,7 +139,8 @@
       T += d;
       keys.push({ t: T, x: g.x, y: g.y, arc: dist });
       cx = g.x; cy = g.y;
-      T += PAUSE;
+      s.arr.push(T);
+      T += PAUSE + (g.pre || 0);
       if (g.click !== false) { clicks.push({ t: T }); s.clickTs.push(T); T += AFTER; } else T += g.wait || 350;
     });
     T += s.hold || 0;
@@ -122,6 +163,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Step ${n + 1}: ${STEPS[si].cap}`);
+    b.style.backgroundImage = `url(assets/pa/th/${String(n + 1).padStart(2, '0')}.jpg)`; b.title = STEPS[si].cap; b.innerHTML = `<i>${n + 1}</i>`;
     b.addEventListener('click', () => { poster = false; pause(true); root.classList.add('is-started'); const s = STEPS[si]; seek(Math.min(s.end - 80, s.start + s.trd + 700)); });
     dotsEl.appendChild(b);
   });
@@ -145,56 +187,40 @@
     return [x, y];
   };
 
-  const fxState = (f, q) => {
+  /* an in-design change: this piece of the next screen appears at once, like a real update */
+  const fxShow = (f, on) => {
     const e = f.el.style;
+    if (!on) { e.opacity = '0'; return; }
     const [x, y, w, h] = f.r;
-    const top = (y / H) * 100, left = (x / W) * 100, bottom = 100 - ((y + h) / H) * 100;
-    if (q <= 0) { e.opacity = '0'; return; }
-    if (f.m === 'wipe') {
-      const right = 100 - ((x + w * ease(q)) / W) * 100;
-      e.clipPath = `inset(${top}% ${right}% ${bottom}% ${left}%)`; e.opacity = '1'; e.transform = '';
-    } else {
-      const rr = 100 - ((x + w) / W) * 100;
-      e.clipPath = `inset(${top}% ${rr}% ${bottom}% ${left}%)`;
-      e.opacity = String(f.m === 'pop' ? Math.min(1, q * 2) : ease(q));
-      e.transform = '';
-    }
+    e.clipPath = `inset(${(y / H) * 100}% ${100 - ((x + w) / W) * 100}% ${100 - ((y + h) / H) * 100}% ${(x / W) * 100}%)`;
+    e.opacity = '1';
   };
+  const when = (s, kind, idx) => (kind === 'c' ? s.clickTs[idx] + 100 : s.arr[idx]);
 
   const render = () => {
     const k = stage.clientWidth / W;
     root.style.setProperty('--k', k);
     const si = stepAt(t), s = STEPS[si], p = t - s.start, prv = STEPS[si - 1];
-    const inTr = !!prv && p < s.trd && prv.f !== s.f;
+    const inTr = !!prv && s.tr === 'scroll' && p < s.trd && prv.f !== s.f;
     Object.values(F).forEach((o) => { o.el.style.opacity = '0'; o.el.style.transform = ''; o.el.style.zIndex = '0'; o.el.style.clipPath = ''; });
     const cur = F[s.f].el;
     cur.style.opacity = '1'; cur.style.zIndex = '1';
-    STEPS.forEach((q) => { if (q.hp) { q.hp.style.opacity = '0'; q.hc.style.opacity = '0'; } });
+    STEPS.forEach((q) => { if (q.hc) q.hc.style.opacity = '0'; });
     if (inTr) {
-      const e = ease(clamp01(p / s.trd)), pv = F[prv.f].el;
-      pv.style.opacity = '1';
-      if (s.tr === 'push') {
-        pv.style.transform = `translate3d(${-e * 100}%,0,0)`;
-        cur.style.transform = `translate3d(${(1 - e) * 100}%,0,0)`;
-      } else if (s.tr === 'scroll') {
-        const dy = s.dy / H * 100;
-        pv.style.transform = `translate3d(0,${-dy * e}%,0)`;
-        cur.style.transform = `translate3d(0,${dy * (1 - e)}%,0)`;
-        /* the window chrome (title bar, header and the left nav) stays put; only the page content scrolls */
-        const cut = `inset(${(HDR / H) * 100}% 0 0 ${(SIDE / W) * 100}%)`;
-        pv.style.clipPath = cut; cur.style.clipPath = cut;
-        cur.style.opacity = String(Math.min(1, e * 1.6)); cur.style.zIndex = '1';
-        s.hp.style.opacity = '1'; s.hc.style.opacity = String(e);
-      } else {
-        cur.style.opacity = String(e);
-      }
-      pv.style.zIndex = '0';
+      /* a real scroll: both screens are the same page at two scroll positions, so they meet seamlessly. The window chrome and left nav stay put. */
+      const e = ease(clamp01(p / s.trd)), pv = F[prv.f].el, dy = s.dy / H * 100;
+      pv.style.opacity = '1'; pv.style.zIndex = '0';
+      pv.style.transform = `translate3d(0,${-dy * e}%,0)`;
+      cur.style.transform = `translate3d(0,${dy * (1 - e)}%,0)`;
+      const cut = `inset(${(HDR / H) * 100}% 0 0 ${(SIDE / W) * 100}%)`;
+      pv.style.clipPath = cut; cur.style.clipPath = cut;
+      s.hc.style.opacity = '1';
     }
-    /* in-design reveals: this step's own, plus the last step's at their final state while the new screen fades in */
+    /* in-design changes: this step's own, plus the last step's, still in place while the next screen scrolls in */
     STEPS.forEach((q, n) => {
       (q.fx || []).forEach((f) => {
-        if (n === si) fxState(f, (p - f.t0) / f.d);
-        else if (n === si - 1 && inTr) fxState(f, 1);
+        if (n === si) fxShow(f, p >= f.t0);
+        else if (n === si - 1 && inTr) fxShow(f, true);
         else f.el.style.opacity = '0';
       });
     });
@@ -208,28 +234,57 @@
     }
     const zs = z ? z.s : 1;
     cam.style.transform = z ? `translate(${z.x * (1 - zs) * k}px, ${z.y * (1 - zs) * k}px) scale(${zs})` : 'none';
-    /* dialog and menu overlays */
+    /* dialogs: each state switches on at once */
     let dimA = 0;
     STEPS.forEach((q) => {
       if (!q.ov) return;
       const o = q.ov;
-      let a = 0;
-      if (q === s) {
-        const on = q.clickTs[o.on] + 100;
-        const off = o.off === 'end' ? Infinity : q.clickTs[o.off];
-        a = easeOut(clamp01((t - on) / 380)) * (1 - clamp01((t - off) / 260));
-      }
-      o.el.style.opacity = String(a);
-      o.el.style.transform = `translate3d(0,${(1 - a) * 14}px,0) scale(${0.96 + 0.04 * a})`;
-      if (o.dim) dimA = Math.max(dimA, a);
+      const on = q === s && t >= when(s, o.st[0][1], o.st[0][2]) && (o.off === 'end' || t < s.clickTs[o.off[1]]);
+      let shown = null;
+      if (on) o.st.forEach(([src, kind, idx]) => { if (t >= when(s, kind, idx)) shown = src; });
+      Object.keys(o.imgs).forEach((src) => { o.imgs[src].style.opacity = on && src === shown ? '1' : '0'; });
+      if (on && o.dim) dimA = 1;
     });
     dim.style.opacity = String(dimA);
+    /* the carousel on Me slides one card at a time */
+    let off = 0;
+    if (s.car) s.car.forEach((c) => { const t0 = s.clickTs[c.c] + 80; if (t >= t0) { const q = ease(clamp01((t - t0) / c.d)); off = PITCH * (c.dir > 0 ? q : 1 - q); } });
+    strip.style.opacity = off > 0.5 ? '1' : '0';
+    arrowR.style.opacity = off > 0.5 ? '1' : '0';
+    arrowL.style.opacity = off > 0.5 ? '1' : '0';
+    dots2.style.opacity = off >= PITCH / 2 ? '1' : '0';
+    stripImg.style.transform = `translate3d(${-off * k}px,0,0)`;
+    /* the chat thread, scrolled to where this step has it */
+    if (s.th) {
+      const th = s.th, a = th.S[0], b = th.S[1];
+      const S = a + (b - a) * ease(clamp01((t - s.start - s.trd - (th.at || 0)) / (th.d || 1)));
+      thBox.style.opacity = '1';
+      thIn.style.transform = `translate3d(0,${-S * k}px,0)`;
+      Object.keys(thImg).forEach((n) => { thImg[n].style.opacity = th.L.includes(n) ? '1' : '0'; });
+    } else thBox.style.opacity = '0';
+    /* typing into the chat box, then Enter */
+    let tyOn = 0, keyOn = 0;
+    if (s.type) {
+      const t0 = s.clickTs[s.type.c] + s.type.delay;
+      const n = Math.min(TYPED.length, Math.max(0, Math.floor((t - t0) / TYPE_MS)));
+      const endT = t0 + TYPED.length * TYPE_MS;
+      if (t >= t0) {
+        tyOn = 1;
+        tyImg.style.clipPath = `inset(0 ${(1 - TYPE_AT[n]) * 100}% 0 0)`;
+        const inkL = 4.7, inkW = 134.6;
+        caret.style.left = pct(inkL + TYPE_AT[n] * inkW - 0.5, 240);
+        caret.style.opacity = t < endT + 900 ? (t < endT || Math.floor((t - endT) / 450) % 2 === 0 ? '1' : '0') : '0';
+      }
+      if (t >= endT + 380 && t < endT + 380 + 520) keyOn = 1;
+    }
+    ty.style.opacity = String(tyOn);
+    key.style.opacity = String(keyOn);
+    key.classList.toggle('is-down', !!(keyOn && s.type && t >= s.clickTs[s.type.c] + s.type.delay + TYPED.length * TYPE_MS + 380 + 120));
     /* caption and chapter dots */
     const dI = dotOf[si];
     if (dI !== curDot && dI >= 0) {
       curDot = dI;
       capEl.textContent = STEPS[capped[dI]].cap;
-      capEl.classList.remove('is-new'); void capEl.offsetWidth; capEl.classList.add('is-new');
       capEl.dataset.step = `${dI + 1} / ${totalDots}`;
       dots.forEach((d, i) => { d.classList.toggle('is-on', i === dI); d.classList.toggle('is-done', i < dI); });
     }

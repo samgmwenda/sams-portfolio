@@ -33,6 +33,9 @@
     '06': { top: 28, bot: 867, cuts: [], h: 736.0 },
     '09': { top: 49, bot: 1498, cuts: [[331, 369]], h: 1103.0 },
     '10': { top: 49, bot: 985, cuts: [[262, 296]], h: 743.0 },
+    'c1': { top: 32, bot: 1863, cuts: [], h: 1762.0 },
+    'c1b': { top: 32, bot: 2053, cuts: [], h: 1952.0 },
+    'c1c': { top: 32, bot: 1863, cuts: [], h: 1762.0 },
   };
   /* About tab: the fields fill in one by one. Rects are in strip pixels (2x) of the filled strip. */
   const FXK = 0.8;
@@ -140,10 +143,12 @@
     { n: '03', cap: 'Add your pronouns, or pick an example', go: [{ x: 716, y: 520, z: 'b', swap: '03b' }], dwell: 700 },
     { n: '04', cap: 'Add pronunciation to your profile: record it in one click', pre: { scroll: 'max', dur: 1500 }, go: [{ x: 581, y: 699, z: 'b', swap: '05r' }, { at: 'recEnd' }] },
     { n: '05', cap: 'Say your name, up to 10 seconds. Stop when you are done', scroll0: 'max', go: [], dwell: 700 },
-    { n: '06', cap: 'Saved. Play it back, retake it or delete it any time', scroll0: 'max', go: [{ x: 364, y: 226, z: 's' }] },
+    { n: '06', cap: 'Saved. Play it back, retake it or delete it any time', scroll0: 'max', go: [{ x: 364, y: 194, z: 's' }] },
     { n: '09', cap: 'About: bio, skills, interests and more', go: [{ x: 800, y: 246, z: 's' }], dwell: 300 },
-    { n: '09', cap: 'Fill in as much or as little as you like', pre: { dur: 8600, pans: [[3500, 4500, 460], [5600, 6500, 'max']], fill: true }, go: [{ x: 397, y: 259, z: 's' }] },
-    { n: '10', cap: 'Data and privacy, in plain language', go: [{ x: 620, y: 520, z: 'b', click: false }, { x: 1031, y: 696, z: 's' }] },
+    { n: '09', cap: 'Fill in as much or as little as you like', pre: { dur: 8600, pans: [[3500, 4500, 460], [5600, 6500, 'max']], fill: true }, go: [{ x: 397, y: 227, z: 's' }] },
+    { n: '10', cap: 'Data and privacy, in plain language', go: [{ x: 620, y: 520, z: 'b', click: false }, { x: 370, y: 162, z: 's', swap: 'c1' }] },
+    { n: 'c1', cap: 'Contact: email, phone, assistants and work info', go: [], dwell: 1600 },
+    { n: 'c1', cap: 'Pick an assistant from your directory', pre: { scroll: 480, dur: 1500 }, go: [{ x: 760, y: 780, z: 'b', swap: 'c1b' }, { x: 640, y: 911, z: 'b', swap: 'c1c' }, { x: 1031, y: 696, z: 's' }] },
     { n: '21', cap: 'Saved. Your profile is updated everywhere', go: [], dwell: 2600 },
   ];
 
@@ -239,6 +244,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Step ${i + 1}: ${s.cap}`);
+    b.style.backgroundImage = `url(assets/proto/th/${String(i + 1).padStart(2, '0')}.jpg)`; b.title = s.cap; b.innerHTML = `<i>${i + 1}</i>`;
     /* jumping to a step shows it and leaves the video paused; only the play button resumes */
     b.addEventListener('click', () => { poster = false; pause(true); root.classList.add('is-started'); seek(s.start + SETTLE); });
     dotsEl.appendChild(b);
@@ -376,6 +382,20 @@
   stage.addEventListener('click', () => (playing ? pause(true) : play()));
   stage.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? pause(true) : play(); } });
   window.addEventListener('resize', render);
+  const fsBtn = root.querySelector('.proto__fs');
+  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root;
+  if (fsBtn && (root.requestFullscreen || root.webkitRequestFullscreen)) {
+    fsBtn.hidden = false;
+    const toggleFs = () => {
+      if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    };
+    fsBtn.addEventListener('click', toggleFs);
+    stage.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') toggleFs(); });
+    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+  }
 
   /* load and decode every frame up front, so nothing hitches when a frame first appears */
   let loaded = null;

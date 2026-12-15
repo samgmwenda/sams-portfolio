@@ -314,3 +314,177 @@
     }
   }
 })();
+
+/* gentle drift: shapes ease against the scroll */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('[data-drift]'));
+  if (!els.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var queued = false;
+  function frame() {
+    queued = false;
+    var h = window.innerHeight;
+    els.forEach(function (el) {
+      var r = el.parentElement.getBoundingClientRect();
+      var c = r.top + r.height / 2 - h / 2;
+      el.style.translate = '0 ' + (c * parseFloat(el.getAttribute('data-drift'))).toFixed(1) + 'px';
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  frame();
+})();
+
+/* sketchbook cover: scroll, swipe, click or Enter turns the page and unlocks the site */
+(function () {
+  var cover = document.querySelector('[data-cover]');
+  if (!cover) return;
+  var root = document.documentElement;
+  if (!root.classList.contains('sb-on')) { cover.remove(); return; }
+  var btn = cover.querySelector('[data-cover-open]');
+  var done = false, y0 = null, pendingHash = '';
+  function open() {
+    if (done) return;
+    done = true;
+    try { cover.dispatchEvent(new CustomEvent('sb:open')); } catch (e) {}
+    cover.classList.add('is-leaving');
+    document.body.classList.add('sb-reveal');
+    setTimeout(function () { document.body.classList.remove('sb-reveal'); }, 2400);
+    cover.setAttribute('aria-hidden', 'true');
+    root.classList.remove('sb-on');
+    /* park the page at the top of the bio while the cover clears, so leftover wheel or swipe momentum can't carry it down to the case studies */
+    var top = function () { root.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); root.style.scrollBehavior = ''; };
+    top();
+    root.classList.add('sb-lock');
+    var lastW = performance.now(), swallow = function (e) { lastW = performance.now(); e.preventDefault(); };
+    addEventListener('wheel', swallow, { passive: false });
+    var release = function () {
+      if (performance.now() - lastW < 250) { setTimeout(release, 100); return; }   /* the flick is still going: keep holding */
+      top(); root.classList.remove('sb-lock'); removeEventListener('wheel', swallow);
+      if (pendingHash) { var tg = document.querySelector(pendingHash); if (tg) tg.scrollIntoView(); }
+    };
+    setTimeout(release, 2300);
+    removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey); removeEventListener('touchstart', onTs); removeEventListener('touchmove', onTm);
+    var gone = function () { cover.remove(); };
+    cover.addEventListener('animationend', function (e) { if (e.target === cover) gone(); });
+    setTimeout(gone, 2400);
+    var h1 = document.querySelector('.wh-hero h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+  }
+  function onWheel(e) { if (Math.abs(e.deltaY) > 4) open(); }
+  function onKey(e) { if (e.target.closest && e.target.closest('[data-cover-sound]')) return; if (['Enter', ' ', 'ArrowDown', 'PageDown', 'Escape'].indexOf(e.key) > -1) { e.preventDefault(); open(); } }
+  function onTs(e) { y0 = e.touches[0].clientY; }
+  function onTm(e) { if (y0 !== null && Math.abs(e.touches[0].clientY - y0) > 14) open(); }
+  addEventListener('wheel', onWheel, { passive: true });
+  addEventListener('keydown', onKey);
+  addEventListener('touchstart', onTs, { passive: true });
+  addEventListener('touchmove', onTm, { passive: true });
+  cover.addEventListener('click', function (e) { if (e.target.closest('[data-cover-sound]')) return; open(); });
+  /* the nav sits above the intro: a link to this page's own sections turns the page first, then goes there */
+  document.querySelectorAll('.site-nav a[href]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (done || !a.hash || a.pathname !== location.pathname) return;
+      e.preventDefault(); e.stopPropagation(); pendingHash = a.hash; open();
+    });
+  });
+  if (btn) btn.focus({ preventScroll: true }); else { cover.setAttribute('tabindex', '-1'); cover.focus({ preventScroll: true }); }
+})();
+
+/* video filmstrips: arrows, wheel, drag and keys, and the current frame always kept in view */
+(function () {
+  var L = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var R = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.querySelectorAll('.proto__dots').forEach(function (strip) {
+    var film = document.createElement('div');
+    film.className = 'proto__film';
+    strip.parentNode.insertBefore(film, strip);
+    function btn(cls, label, svg, dir) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'proto__film-btn ' + cls; b.setAttribute('aria-label', label); b.innerHTML = svg;
+      b.addEventListener('click', function (e) { e.stopPropagation(); strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: 'smooth' }); });
+      return b;
+    }
+    film.appendChild(btn('proto__film-btn--prev', 'Scroll frames back', L, -1));
+    film.appendChild(strip);
+    film.appendChild(btn('proto__film-btn--next', 'Scroll frames forward', R, 1));
+    strip.setAttribute('tabindex', '-1');
+    function edges() {
+      film.classList.toggle('at-start', strip.scrollLeft < 4);
+      film.classList.toggle('at-end', strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4);
+    }
+    strip.addEventListener('scroll', edges, { passive: true });
+    addEventListener('resize', edges);
+    new MutationObserver(edges).observe(strip, { childList: true });
+    edges();
+    /* a vertical wheel scrolls the strip sideways, but never traps the page when the strip has nowhere left to go */
+    strip.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      var max = strip.scrollWidth - strip.clientWidth;
+      if ((e.deltaY > 0 && strip.scrollLeft >= max - 1) || (e.deltaY < 0 && strip.scrollLeft <= 0)) return;
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY;
+    }, { passive: false });
+    /* drag with the mouse; a real click still jumps to the step */
+    var down = null, moved = false;
+    strip.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = { x: e.clientX, left: strip.scrollLeft }; moved = false;
+    });
+    addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; strip.classList.add('is-drag'); }
+      if (moved) strip.scrollLeft = down.left - dx;
+    });
+    addEventListener('pointerup', function () {
+      if (!down) return;
+      down = null;
+      if (moved) setTimeout(function () { strip.classList.remove('is-drag'); }, 0);
+    });
+    /* keyboard: arrows move between frames */
+    strip.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var bs = [].slice.call(strip.children), i = bs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = bs[i + (e.key === 'ArrowRight' ? 1 : -1)];
+      if (n) { e.preventDefault(); n.focus(); }
+    });
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        var b = m.target;
+        if (b.classList && b.classList.contains('is-on') && b.parentNode === strip && !strip.classList.contains('is-drag') && !down) {
+          var to = b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
+          strip.scrollTo({ left: Math.max(0, to), behavior: 'smooth' });
+        }
+      });
+    }).observe(strip, { attributes: true, attributeFilter: ['class'], subtree: true });
+  });
+})();
+
+/* work tiles: play the preview clip while a card is lit up (hover, keyboard focus or scrolled to) */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.bt'), function (tile) {
+    var v = tile.querySelector('.bt__vid');
+    if (!v) return;
+    var on = false, off = 0;
+    function lit() { return tile.matches(':hover') || tile.matches(':focus-visible') || (!reduce && tile.classList.contains('is-live')); }
+    function sync() {
+      var want = lit();
+      if (want === on) return;
+      on = want;
+      clearTimeout(off);
+      if (on) {
+        if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+        var p = v.play();
+        if (p && p.then) p.then(function () { if (on) v.classList.add('is-on'); }).catch(function () {});
+        else v.classList.add('is-on');
+      } else {
+        v.classList.remove('is-on');
+        off = setTimeout(function () { v.pause(); try { v.currentTime = 0; } catch (e) {} }, 400);
+      }
+    }
+    ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(function (ev) { tile.addEventListener(ev, function () { setTimeout(sync, 0); }); });
+    new MutationObserver(sync).observe(tile, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  });
+})();

@@ -1,0 +1,40 @@
+/* Kenya's Big 5: animals slide out of the right side of the intro card, one after another on click */
+.wh-intro-wrap { position: relative; max-width: calc(34 * clamp(1.1rem, 1.5vw, 1.25rem)); margin: 0 0 1.9rem; }
+.wh-intro-wrap > .wh-intro { position: relative; z-index: 1; margin: 0; max-width: none; }
+
+.big5 { position: absolute; z-index: 0; left: calc(100% - 2px); bottom: 2.6rem; width: 250px; height: 168px; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.big5, .big5 * { cursor: pointer !important; }
+.big5:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6px; border-radius: 12px; }
+.big5__stage { position: absolute; inset: 0; display: block; }
+
+.big5__a { position: absolute; left: 0; bottom: 0; display: block; transform: translateX(-112%); transition: transform .34s cubic-bezier(.5, 0, .8, .4); pointer-events: none; }
+.big5__a::after { content: ""; position: absolute; z-index: -1; left: 4%; right: -6%; bottom: -7px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, rgba(166, 201, 143, .75) 0, rgba(166, 201, 143, .38) 55%, rgba(166, 201, 143, 0) 72%); }
+.big5__a svg { display: block; width: auto; height: calc(var(--h, 100) * 1px); overflow: visible; transform-origin: 30% 100%; }
+.big5__a.is-on { transform: translateX(-26%); transition: transform .7s cubic-bezier(.2, 1.6, .45, 1) .1s; }
+.big5__a.is-on svg { animation: big5Bob 3.2s ease-in-out 1s infinite; }
+.big5:hover .big5__a.is-on svg { animation: none; transform: rotate(2deg) scale(1.03); transition: transform .3s ease; }
+.big5:not(.is-ready) .big5__a { transition: none; transform: translateX(-112%); }
+@keyframes big5Bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(.8deg); } }
+.b5-lion { --h: 118; } .b5-leopard { --h: 98; } .b5-elephant { --h: 150; } .b5-buffalo { --h: 128; } .b5-rhino { --h: 122; }
+
+/* the little handwritten label and its arrow, in the white space above the animal */
+.big5__tag { position: absolute; left: 1.6rem; bottom: calc(100% - 4px); display: flex; flex-direction: column; align-items: flex-start; gap: 0; white-space: nowrap; width: max-content; transform: rotate(-3deg); opacity: 0; transition: opacity .5s ease .5s; }
+.big5.is-ready .big5__tag { opacity: 1; }
+.big5__txt { display: block; text-align: left; font-family: var(--note, var(--hand)); font-size: 1.45rem; line-height: 1; color: var(--ink-2); }
+.big5__txt i { display: block; margin-top: .28rem; font-style: normal; font-family: var(--body); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #cf8f7c; }
+.big5__arrow { flex: none; width: 46px; height: 29px; margin: .1rem 0 0 3.2rem; fill: none; stroke: #d98f78; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.big5__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* narrow screens have no white space beside the card, so the animals pop up over its top-right corner instead */
+@media (max-width: 1000px) {
+  .big5 { left: auto; right: 1.4rem; bottom: calc(100% - 3px); width: 170px; height: 96px; }
+  .big5__a { left: auto; right: 0; transform: translateY(118%); }
+  .big5__a.is-on, .big5:not(.is-ready) .big5__a.is-on { transform: translateY(4px); transition: transform .62s cubic-bezier(.2, 1.7, .45, 1) .12s; }
+  .big5:not(.is-ready) .big5__a { transform: translateY(118%); }
+  .big5__a svg { height: calc(var(--h, 100) * .62px); transform-origin: 50% 100%; }
+  .big5__a::after { display: none; }
+  .big5__tag { left: auto; right: 0; transform: rotate(-2deg); }
+  .big5__txt { font-size: 1.05rem; text-align: right; }
+  .big5__arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .big5__a, .big5__a.is-on { transition-duration: .01s; transition-delay: 0s; } .big5__a.is-on svg { animation: none; } }

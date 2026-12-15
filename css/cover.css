@@ -1,0 +1,169 @@
+/* ═══════════ Opening cover: a soft pastel savanna at sunset ═══════════ */
+.sb-cover { --hz: 42vh; --mud: 0px; background: radial-gradient(ellipse 46% 34% at 14% 58%, rgba(255, 213, 140, .7) 0, rgba(255, 213, 140, 0) 100%), linear-gradient(#c9bddf 0%, #dfbfd9 15%, #f1bccb 31%, #f8c0b0 46%, #fbcfa2 60%, #fddfb0 74%, #fdecc8 100%); cursor: pointer; }
+.sb-cover::after { background: radial-gradient(ellipse at 50% 46%, rgba(255, 246, 222, .5) 0, rgba(255, 246, 222, .2) 36%, rgba(255, 250, 235, 0) 66%); }
+.sb-scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+
+/* sky */
+.sb-sky { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.sb-sun { position: absolute; left: 7vw; bottom: calc(var(--hz) - 3vh); width: clamp(110px, 13vw, 220px); aspect-ratio: 1; transform: translateY(18%); }
+.sb-sun::before { content: ""; position: absolute; inset: -90%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 222, 150, .6) 0, rgba(255, 208, 140, .26) 38%, rgba(255, 220, 170, 0) 66%); animation: sbGlow 9s ease-in-out infinite; }
+.sb-sun i { position: absolute; inset: 4%; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #ffe9b0 0, #fdd98c 60%, #f9c77c 100%); opacity: .95; box-shadow: 0 0 40px 8px rgba(255, 214, 150, .4); }
+@keyframes sbGlow { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes sbSpin { to { transform: rotate(360deg); } }
+.sb-cl { position: absolute; left: 0; width: var(--w); aspect-ratio: var(--ar, 260 / 140); background: var(--img) center / contain no-repeat; opacity: calc(var(--o, 1) * .6); animation: sbDrift var(--t) linear infinite; animation-delay: var(--d); will-change: transform; }
+.sb-cl.k1 { top: 7vh; --w: clamp(170px, 24vw, 380px); --img: url(../assets/shapes/dusk-cloud1.svg); --t: 260s; --d: -60s; }
+.sb-cl.k2 { top: 20vh; --w: clamp(220px, 32vw, 520px); --ar: 440 / 120; --img: url(../assets/shapes/dusk-streak1.svg); --t: 320s; --d: -190s; --o: .9; }
+.sb-cl.k3 { top: 3vh; --w: clamp(150px, 20vw, 320px); --ar: 240 / 140; --img: url(../assets/shapes/dusk-cloud2.svg); --t: 300s; --d: -230s; --o: .85; }
+.sb-cl.k4 { top: 31vh; --w: clamp(200px, 27vw, 440px); --ar: 380 / 120; --img: url(../assets/shapes/dusk-streak2.svg); --t: 360s; --d: -120s; --o: .85; }
+.sb-cl.k5 { top: 13vh; --w: clamp(120px, 16vw, 260px); --img: url(../assets/shapes/dusk-cloud2.svg); --ar: 240 / 140; --t: 240s; --d: -20s; --o: .8; }
+.sb-cl.k6 { top: 26vh; --w: clamp(140px, 18vw, 290px); --img: url(../assets/shapes/dusk-cloud1.svg); --t: 280s; --d: -150s; --o: .75; }
+@keyframes sbDrift { from { transform: translateX(-34vw); } to { transform: translateX(110vw); } }
+.sb-bird { position: absolute; left: 0; top: calc(var(--y) * 1vh); width: calc(var(--s) * 1px); animation: sbBird var(--t) linear infinite; animation-delay: var(--d); }
+.sb-bird path { transform-box: fill-box; transform-origin: 50% 100%; animation: sbFlap 1.1s ease-in-out infinite alternate; }
+@keyframes sbBird { from { transform: translate(-6vw, 0); } 50% { transform: translate(50vw, -3vh); } to { transform: translate(108vw, 2vh); } }
+@keyframes sbFlap { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
+
+/* land */
+.sb-hills { position: absolute; left: 0; right: 0; bottom: calc(var(--hz) - 3vh); width: 100%; height: 12vh; z-index: 3; }
+.sb-sil { position: absolute; bottom: calc(var(--b) * 1vh - 1vh); height: calc(var(--hv) * 1vh); width: calc(var(--hv) * .75vh); opacity: .8; }
+.sb-land { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: var(--hz); z-index: 5; }
+.sb-tuft { position: absolute; bottom: calc(var(--b) * 1vh); width: calc(var(--h) * 1.3vh); height: calc(var(--h) * 1vh); overflow: visible; }
+
+/* the Nairobi skyline, hazy on the horizon behind the park */
+.sb-skyline { position: absolute; z-index: 2; left: 40vw; bottom: calc(var(--hz) + 0.6vh); width: 56vw; height: 21vh; opacity: .55; }
+
+/* watering hole: a container, so the animals at its shore scale with it */
+.sb-pond { position: absolute; left: 4vw; bottom: 10vh; width: 26vw; aspect-ratio: 520 / 150; container-type: inline-size; }
+.sb-pond .an { left: calc(var(--x) * 1%); bottom: calc(var(--b) * 1%); }
+.sb-pond .an-svg { height: calc(var(--h) * 1cqw); }
+.sb-pond > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sb-pond .rp { position: absolute; left: var(--x); top: var(--y); width: 11%; aspect-ratio: 3 / 1; margin: -1.5% 0 0 -5.5%; border: 1.5px solid rgba(255, 255, 255, .95); border-radius: 50%; opacity: 0; animation: sbRipple 7s ease-out infinite; animation-delay: var(--d); }
+.sb-pond .r1 { --x: 38%; --y: 44%; --d: 0s; } .sb-pond .r2 { --x: 62%; --y: 58%; --d: -2.4s; } .sb-pond .r3 { --x: 50%; --y: 36%; --d: -4.6s; }
+@keyframes sbRipple { 0% { transform: scale(.3); opacity: 0; } 12% { opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+
+
+/* animals: a four-beat walk, with the pace tied to how far the animal travels */
+.an { position: absolute; left: 0; bottom: calc(var(--b) * 1vh); will-change: transform; animation: sbTrekR var(--dur) linear infinite; animation-delay: var(--dl); }
+.an--l { animation-name: sbTrekL; }
+.an--l .an-svg { transform: scaleX(-1); }
+.an-svg { height: calc(var(--h) * 1vh); width: auto; display: block; overflow: visible; }
+@keyframes sbTrekR { from { transform: translateX(-28vw); } to { transform: translateX(112vw); } }
+@keyframes sbTrekL { from { transform: translateX(112vw); } to { transform: translateX(-28vw); } }
+.an .lg { transform-box: fill-box; transform-origin: 50% 0; animation: sbStep calc(var(--st) * 1s) linear infinite; animation-delay: calc(var(--st) * -1s * var(--ph, 0)); }
+.an .lgA.lgP1 { --ph: 0; } .an .lgA.lgP2 { --ph: .25; } .an .lgB.lgP1 { --ph: .5; } .an .lgB.lgP2 { --ph: .75; }
+@keyframes sbStep {
+  0% { transform: rotate(calc(var(--amp) * 1deg)); animation-timing-function: ease-in-out; }
+  18% { transform: rotate(calc(var(--amp) * .15deg)) translateY(calc(var(--lift) * -1px)); animation-timing-function: ease-in-out; }
+  35% { transform: rotate(calc(var(--amp) * -1deg)); animation-timing-function: linear; }
+  100% { transform: rotate(calc(var(--amp) * 1deg)); }
+}
+.an .bd { animation: sbBob calc(var(--st) * .5s) ease-in-out infinite; }
+@keyframes sbBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+.an--still { animation: none; left: calc(var(--x) * 1vw); }
+.an--still .lg, .an--still .bd { animation: none; }
+.an--zebra-graze .nh { transform-box: view-box; transform-origin: 134px 76px; }
+.an--zebra-graze .nh.graze { animation: sbGraze 14s ease-in-out infinite; animation-delay: calc(var(--dl) * 1.3s); }
+/* drinking: the lion laps with its head down, the elephant dips its trunk in the water */
+.an--lion.an--drink .nh { transform-box: view-box; transform-origin: 140px 80px; animation: sbLap 11s ease-in-out infinite; animation-delay: calc(var(--dl) * 1.3s); }
+.an--elephant.an--drink .tk { transform-box: view-box; transform-origin: 244px 116px; animation: sbTrunk 8s ease-in-out infinite; animation-delay: calc(var(--dl) * 1.1s); }
+@keyframes sbLap { 0%, 12% { transform: rotate(4deg); } 26%, 56% { transform: rotate(34deg); } 60% { transform: rotate(30deg); } 66%, 80% { transform: rotate(35deg); } 92%, 100% { transform: rotate(4deg); } }
+@keyframes sbTrunk { 0%, 100% { transform: rotate(0deg); } 35%, 60% { transform: rotate(-9deg); } 48% { transform: rotate(-5deg); } }
+@keyframes sbGraze { 0%, 10% { transform: rotate(6deg); } 22%, 60% { transform: rotate(64deg); } 64%, 68% { transform: rotate(60deg); } 72%, 82% { transform: rotate(65deg); } 94%, 100% { transform: rotate(6deg); } }
+
+/* title card: small, tucked into the top-right corner */
+.sb-cover::after { display: none; }
+.sb-page { position: absolute; z-index: 90; top: clamp(1rem, 3.2vh, 1.7rem); left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: .45rem; padding: 0; text-align: center; white-space: nowrap; }
+.sb-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 1.9vw, 1.7rem); line-height: 1.1; letter-spacing: -.01em; color: #62443c; text-shadow: 0 0 14px rgba(255, 244, 220, .95), 0 0 26px rgba(255, 244, 220, .8); }
+.sb-title span { color: #e07a5c; }
+.sb-open { margin: 0; padding: .45rem 1.5rem; font-size: .95rem; font-weight: 600; letter-spacing: .03em; background: #f7c4ae; color: #5a3e37; border: 1.5px solid rgba(98, 68, 60, .32); box-shadow: 0 6px 14px -10px rgba(150, 100, 80, .6); }
+.sb-open:hover { background: #f3b59d; transform: translateY(1px); box-shadow: 0 3px 8px -6px rgba(150, 100, 80, .6); }
+.sb-hint { margin: 0; color: #7d5f55; font-size: 1.05rem; text-shadow: 0 0 10px rgba(255, 244, 220, .95); }
+.sb-open:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 0 0 5px rgba(230, 150, 125, .55); }
+
+@media (max-width: 700px) {
+  .sb-cover { --hz: 38vh; }
+  .sb-title { font-size: 1.15rem; }
+  .sb-sun { left: 4vw; width: 88px; }
+  .sb-cl.k5, .sb-cl.k6 { display: none; }
+  .an-svg { height: calc(var(--h) * .85vh); }
+  .an--leopard, .sb-tree--e, .sb-scene > .an--still { display: none; }
+  .sb-pond { left: 2vw; width: 50vw; bottom: 8vh; }
+  .sb-skyline { left: 14vw; width: 96vw; height: 13vh; }
+  .sb-tree--a { left: 8vw !important; --hv: 24 !important; }
+  .sb-tree--c { left: 90vw !important; --hv: 34 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .an .lg { animation-duration: calc(var(--st) * 1.4s); } }
+.sb-open:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 0 0 5px rgba(230, 150, 125, .55); }
+
+/* trees: slim umbrella acacias, one shared drawing in different greens */
+.sb-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+#sbT .cf { fill: var(--cf); } #sbT .cu { fill: var(--cu); } #sbT .ch { stroke: var(--ch); }
+.sb-sil { color: #e8b9a3; position: absolute; bottom: calc(var(--b) * 1vh - 1vh); height: calc(var(--hv) * 1vh); width: calc(var(--hv) * 1.1vh); opacity: .8; }
+.sb-tree { position: absolute; margin-left: calc(var(--hv) * -.55vh); bottom: calc(var(--b) * 1vh); height: calc(var(--hv) * 1vh); width: calc(var(--hv) * 1.1vh); overflow: visible; transform-origin: 50% 100%; animation: sbSway 9s ease-in-out infinite; }
+.sb-tree.is-flip { scale: -1 1; }
+.sb-tree--b, .sb-tree--d, .sb-tree--f { animation-delay: -4s; }
+@keyframes sbSway { 0%, 100% { transform: rotate(-.5deg); } 50% { transform: rotate(.6deg); } }
+
+/* sky doodles: a few drift along with the clouds */
+.sb-fl { position: absolute; left: 0; top: calc(var(--y) * 1vh); width: calc(var(--s) * 1px); aspect-ratio: 1; background: var(--img) center / contain no-repeat; opacity: var(--o); animation: sbFloat var(--t) linear infinite, sbBobFl 9s ease-in-out infinite; animation-delay: var(--d), calc(var(--d) * .13); will-change: translate, rotate; }
+/* translate, not transform: it is applied after rotate, so the tilt can't swing the doodle up and down */
+@keyframes sbFloat { from { translate: -34vw 0; } to { translate: 110vw 0; } }
+@keyframes sbBobFl { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+
+/* game drive jeeps on the winding road (positions set by js/cover-jeeps.js) */
+.jp { position: absolute; left: 0; top: 0; z-index: 27; height: 0; will-change: transform; visibility: hidden; }
+.jp.is-on { visibility: visible; }
+.jp-svg { position: absolute; left: 0; top: 0; width: 100%; height: auto; transform-origin: 50% 100%; overflow: visible; }
+.jp .jw { transform-box: fill-box; transform-origin: 50% 50%; animation: sbSpinW .5s linear infinite; }
+@keyframes sbSpinW { to { transform: rotate(360deg); } }
+@media (max-width: 700px) { .sb-fl:nth-of-type(n+7) { display: none; } .sb-tree { width: calc(var(--hv) * 1.1vh * .9); } }
+
+/* leaving: the cover clears through red-earth dust kicked up by the jeeps */
+.sb-cover.is-leaving { pointer-events: none; -webkit-mask-image: none; mask-image: none; animation: sbDustOut .4s ease-out 1.55s forwards; }
+@keyframes sbDustOut { from { opacity: 1; } to { opacity: 0; } }
+body.sb-reveal > main, body.sb-reveal > .site-nav { animation: sbRise .95s cubic-bezier(.22, .7, .25, 1) 1s both; }
+/* small trail puffs behind the jeeps while they drive */
+.sb-trail { position: absolute; z-index: 26; pointer-events: none; width: var(--s); aspect-ratio: 1.3; margin: calc(var(--s) * -.35) 0 0 calc(var(--s) * -.5); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(250, 230, 198, .9) 0, rgba(246, 218, 182, .5) 45%, rgba(244, 214, 176, 0) 72%); filter: blur(2.5px); opacity: 0; animation: sbTrail 2.6s ease-out forwards; }
+@keyframes sbTrail { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 20% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--dx), -18px) scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .sb-cover.is-leaving { animation-duration: 1s; animation-delay: .1s; } }
+
+.sb-cover.is-running .sb-title, .sb-cover.is-running .sb-open, .sb-cover.is-running .sb-hint { opacity: 0; transition: opacity .3s ease; }
+
+/* page is held still at the top while the cover clears */
+html.sb-lock, html.sb-lock body { overflow: hidden; overscroll-behavior: none; }
+
+.sb-sub { margin: -.15rem 0 .2rem; font-size: clamp(.9rem, 1.15vw, 1.05rem); font-weight: 500; line-height: 1.3; color: #7d5f55; text-shadow: 0 0 12px rgba(255, 244, 220, .95), 0 0 22px rgba(255, 244, 220, .8); }
+.sb-cover.is-running .sb-sub { opacity: 0; transition: opacity .3s ease; }
+
+/* the welcome is a hero: big, but not shouting */
+.sb-page { top: clamp(1.2rem, 4.5vh, 2.6rem); gap: .6rem; }
+.sb-title { font-weight: 800; font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1; letter-spacing: -.03em; }
+.sb-sub { margin: 0 0 .5rem; max-width: 90vw; white-space: normal; font-size: clamp(1.1rem, 1.9vw, 1.55rem); font-weight: 500; line-height: 1.25; }
+.sb-open { padding: .55rem 1.9rem; font-size: 1.05rem; }
+@media (max-width: 700px) { .sb-title { font-size: clamp(2.2rem, 10vw, 2.8rem); } .sb-sub { font-size: 1.05rem; } }
+
+/* the landscape melts into the warm cream of the homepage as the camera nears the horizon */
+.sb-cover::after { display: block; content: ""; position: absolute; inset: 0; z-index: 95; background: var(--paper, #fbf5ea); opacity: 0; pointer-events: none; }
+.sb-cover.is-running::after { animation: sbWash .8s ease-in-out .85s forwards; }
+@keyframes sbWash { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sbRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.sb-tree.is-flip { scale: none; }
+.sb-tree.is-flip use { transform: translateX(300px) scaleX(-1); }
+.sb-cover.is-running .sb-title, .sb-cover.is-running .sb-sub, .sb-cover.is-running .sb-open, .sb-cover.is-running .sb-hint { opacity: 0; transition: opacity .35s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .sb-cover.is-running::after { animation-duration: 1s; animation-delay: .2s; }
+  .sb-cover.is-leaving { animation: sbDustOut .5s ease-out 1.15s forwards; }
+  body.sb-reveal > main, body.sb-reveal > .site-nav { animation: sbFade .8s ease .55s both; }
+  @keyframes sbFade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* the site nav rides above the intro, quiet and see-through, and settles into its normal look as the page arrives */
+.site-nav__in { transition: background .7s ease, box-shadow .7s ease, border-color .7s ease, backdrop-filter .7s ease; }
+html.sb-on .site-nav, body.sb-reveal > .site-nav { z-index: 450; }
+body.sb-reveal > .site-nav { animation: none; }
+html.sb-on .site-nav__in { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.sb-on .site-nav__brand, html.sb-on .site-nav__links a { color: rgba(74, 58, 54, .72); text-shadow: 0 0 10px rgba(255, 246, 228, .9); }
+html.sb-on .site-nav__links a[aria-current] { background: transparent; border-color: transparent; box-shadow: none; color: rgba(74, 58, 54, .9); }
+html.sb-on .site-nav__links a:hover { background: rgba(255, 255, 255, .28); }
+html.sb-on .site-nav__cta { background: transparent; color: rgba(74, 58, 54, .8); border: 1.5px solid rgba(98, 68, 60, .22); box-shadow: none; text-shadow: 0 0 10px rgba(255, 246, 228, .9); }
+html.sb-on .site-nav__toggle { background: rgba(74, 58, 54, .55); }

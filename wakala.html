@@ -8,8 +8,10 @@
   <meta name="theme-color" content="#f7f1e6">
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/proto.css">
   <link rel="stylesheet" href="css/listen.css">
   <link rel="stylesheet" href="css/modern.css">
+  <link rel="stylesheet" href="css/whimsy.css">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -45,17 +47,41 @@
       </div>
       <p class="s-sub">Seamless insurance for agents and brokers. An app for agents and a portal for insurers, built at Pula. <i>Wakala</i> is Swahili for agent.</p>
 
-      <figure class="s-hero" style="--frame:var(--pastel-sage);--ar:10/7">
-        <div class="s-hero__in">
-          <img class="zoomable" src="assets/img/wakala-combined.png" width="2000" height="1400" alt="Wakala on desktop and mobile: the insurer portal dashboard and policies table, with the agent app screens for onboarding a client, viewing clients and quotations." data-cap="Wakala: the insurer portal and the agent app">
+      <figure class="s-hero proto" data-proto-wk style="--frame:var(--pastel-sage);--ar:1600/1000;--arn:1.6">
+        <div class="s-hero__in proto__stage" data-cursor="play / pause" tabindex="0" role="button" aria-label="Walkthrough of Wakala: the agent app, from the intro and client list to onboarding a client, comparing quotations and paying, then the insurer portal with its dashboard, claims and policies. Press to play or pause.">
+          <div class="proto__cam">
+          <div class="wk-back"></div>
+          <div class="wk-phone"><div class="wk-scr">
+            <img data-n="s1" data-src="assets/wk/s1.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="s2" data-src="assets/wk/s2.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="s3" data-src="assets/wk/s3.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="clients" data-src="assets/wk/clients.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="form" data-src="assets/wk/form.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="qa" data-src="assets/wk/qa.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="qb" data-src="assets/wk/qb.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="pay" data-src="assets/wk/pay.jpg" width="720" height="1368" alt="" decoding="async">
+            <img data-n="docs" data-src="assets/wk/docs.jpg" width="720" height="1368" alt="" decoding="async">
+            <i class="wk-dim"></i>
+            <img class="wk-dlg" data-src="assets/wk/dialog.png" width="660" height="706" alt="" decoding="async">
+          </div></div>
+          <div class="wk-win">
+            <img data-n="dash" data-src="assets/wk/dash.jpg" width="1920" height="1128" alt="" decoding="async">
+            <img data-n="claims" data-src="assets/wk/claims.jpg" width="1920" height="1128" alt="" decoding="async">
+            <img data-n="policies" data-src="assets/wk/policies.jpg" width="1920" height="1128" alt="" decoding="async">
+          </div>
+          <span class="proto__cursor" aria-hidden="true"><i class="proto__ring"></i><span class="proto__hand"><svg viewBox="0 0 30 34"><g class="rays" stroke="#e8694a" stroke-width="2" stroke-linecap="round"><path d="M5 5 L2.6 2.8"/><path d="M11 0.6 V-2"/><path d="M17 5 L19.4 2.8"/></g><path d="M8 5.5 C8 1.6 14 1.6 14 5.5 V13.2 C16.5 12.2 21 12.8 22.4 15.6 C23.4 17.6 23.2 20.5 22.4 23 C21.4 26.6 18.2 29.4 14.4 29.4 C10.6 29.4 8.2 27.2 6.6 24.4 L3.8 19.6 C3 17.8 5.4 16.6 6.6 18 L8 19.6 Z" fill="#fff" stroke="#1d1a24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="11" cy="23" rx="1.9" ry="1.2" fill="#ff9ec4" opacity=".85"/><ellipse cx="19" cy="23" rx="1.9" ry="1.2" fill="#ff9ec4" opacity=".85"/><circle cx="12.6" cy="20.4" r=".95" fill="#1d1a24"/><circle cx="17.4" cy="20.4" r=".95" fill="#1d1a24"/><path d="M13.6 22.6 Q15 24.2 16.4 22.6" fill="none" stroke="#1d1a24" stroke-width="1.1" stroke-linecap="round"/></svg></span></span>
+          </div>
+          <span class="proto__big" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5 L13.5 8 L4 13.5 Z"/></svg>Play</span>
+        </div>
+        <div class="proto__bar">
+          <button class="proto__btn" type="button" aria-label="Play the walkthrough"><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.5 L13.5 8 L4 13.5 Z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg></button>
+          <p class="proto__cap" data-step=""></p>
+          <div class="proto__dots" role="group" aria-label="Walkthrough steps"></div>
+          <button class="proto__fs" type="button" aria-label="View the walkthrough full screen" hidden><svg class="i-enter" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 16 16"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="proto__line" aria-hidden="true"><i class="proto__fill"></i></span>
         </div>
       </figure>
 
-      <div class="s-stats">
-        <div class="s-stat"><b>2 weeks</b><span>of user interviews before designing anything</span></div>
-        <div class="s-stat"><b>2 surfaces</b><span>a mobile app for agents and a portal for insurers</span></div>
-        <div class="s-stat"><b>2021</b><span>shipped to the Google Play Store</span></div>
-      </div>
     </div>
   </section>
 
@@ -63,55 +89,52 @@
     <nav class="story-nav" aria-label="The story">
       <span class="mono">The story</span>
       <ol>
-        <li><a href="#background"><i>01</i>Background</a></li>
-        <li><a href="#role"><i>02</i>My role</a></li>
-        <li><a href="#research"><i>03</i>Research</a></li>
-        <li><a href="#build"><i>04</i>Build &amp; test</a></li>
-        <li><a href="#product"><i>05</i>The product</a></li>
+        <li><a href="#background"><i>01</i>Problem</a></li>
+        <li><a href="#research"><i>02</i>Research</a></li>
+        <li><a href="#build"><i>03</i>Exploration</a></li>
+        <li><a href="#product"><i>04</i>Decision</a></li>
+        <li><a href="#learnings"><i>05</i>Learnings</a></li>
       </ol>
     </nav>
 
     <div class="s-body">
 
       <section class="s-sec" id="background">
-        <p class="s-kicker mono">01 / Background</p>
+        <p class="s-kicker mono">01 / Problem</p>
         <h2>A manual link in the middle.</h2>
         <p class="s-lead">The distribution of insurance in Africa is dominated by <mark>independent agents and brokers.</mark></p>
-        <p>The link between insurers and agents is mostly manual, and it often leads to a poor experience for the agents and for the final insurance consumer. The goal at Pula was a product that enables <b>seamless and efficient distribution of insurance</b> for agents and brokers.</p>
+        <p>Our goal as Pula was to create a product that enables <b>seamless and efficient distribution of insurance</b> for agents &amp; brokers.</p>
         <div class="s-cards">
           <div class="s-card"><span class="mono">Agents &amp; brokers</span><p>Sell insurance, and need a fast way to onboard clients and compare quotations.</p></div>
           <div class="s-card"><span class="mono">Insurers</span><p>Need to see policies, premiums and agent activity as they sell through partners.</p></div>
           <div class="s-card"><span class="mono">Consumers</span><p>Feel the result in how quickly and clearly they are covered.</p></div>
         </div>
-      </section>
-
-      <section class="s-sec" id="role">
-        <p class="s-kicker mono">02 / My role</p>
-        <h2>Design, research and product.</h2>
-        <p class="s-lead">I was the <mark>Lead Product Designer and Manager,</mark> across visual design, UI, UX research and product management.</p>
-        <ul class="s-list">
-          <li>Worked with the <b>tech and commercial teams</b> to take the product through to the MVP launch.</li>
-          <li>The tech team developed the mockups into live products, while the sales team made sure partnerships with the right stakeholders were secured.</li>
-          <li>Spoke in depth with the <b>CEOs</b> to understand their expectations and the needs of the business.</li>
-        </ul>
+        <h3 class="s-label mono">My role</h3>
+        <p>I was the <mark>Lead Product Designer and Manager,</mark> across visual design, UI, UX research and product management. I worked with the <b>tech and commercial teams</b> to take the product through to the MVP launch.</p>
+        <p>The tech team developed the mockups into live products, while the sales team made sure partnerships with the right stakeholders were secured. I also spoke in depth with the <b>CEOs</b> to understand their expectations and the needs of the business.</p>
       </section>
 
       <section class="s-sec" id="research">
-        <p class="s-kicker mono">03 / Research</p>
+        <p class="s-kicker mono">02 / Research</p>
         <h2>Learning the sales process first.</h2>
-        <p class="s-lead">I spent <mark>two weeks</mark> interviewing users before designing anything. I had little knowledge of the insurance sales process and was keen to discover as much as I could.</p>
+        <p>Before designing anything, I first took <mark>2 weeks</mark> to conduct user interviews to understand the user group. The insurance sales process was something that I had little knowledge of and I was keen to discover as much as I could. Due to COVID, I did the interviews remotely via phone calls rather than in-person.</p>
+        <p>The insights I got from this research led to production of artifacts such as personas, user stories, and user journeys that helped guide the strategy of the product. Finally, in order to understand how to differentiate, we created an in-depth competitor analysis with other players in the local and global market. All this served as <em>a foundation</em> for the product.</p>
+        <h3 class="s-label mono">Findings that shaped the work</h3>
         <ul class="s-list">
-          <li><b>Method:</b> user interviews, run remotely by phone call because of COVID.</li>
-          <li><b>Artifacts:</b> personas, user stories and user journeys that guided the product strategy.</li>
-          <li><b>Market:</b> an in-depth competitor analysis of local and global players, to understand how to differentiate.</li>
+          <li><b>Comparing policies wasn’t just about price.</b> Agents said clients also needed to understand what each policy covered and the benefits it offered.</li>
+          <li><b>KYC was the hardest part of onboarding.</b> Agents found collecting and verifying client details to be the most challenging step.</li>
+          <li><b>Insurers had limited visibility into agent activity.</b> Insurer agents said there was no easy way for insurers to track their sales and performance.</li>
         </ul>
-        <p class="s-quote">All of this became <em>the foundation</em> for the product.</p>
       </section>
 
       <section class="s-sec" id="build">
-        <p class="s-kicker mono">04 / Build and test</p>
-        <h2>From low-fi to a usable MVP.</h2>
-        <p class="s-lead">I started with <mark>low-fidelity mockups</mark> and tested them with insurance brokers before anything was built.</p>
+        <p class="s-kicker mono">03 / Exploration</p>
+        <h2>Exploring the shape</h2>
+        <p class="s-lead">I started with <mark>low-fidelity mockups</mark> and tested them with insurance brokers before anything was built. The main goal for this phase was to test for desirability of the user-facing app before developing any part of the product.</p>
+        <div class="s-pair" style="--n:2;max-width:430px;align-items:start">
+          <figure><span class="cap-top mono">Home</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/wakala-lowfi-home-v2.jpg" data-full="assets/img/wakala-lowfi-home-v2.jpg" width="900" height="1800" alt="Low-fidelity home screen of the Wakala agent app: tiles for Clients, Products, Account, Business Tracker and Contact Us, and a New Customer button." data-cap="Low-fi home screen"></div></figure>
+          <figure><span class="cap-top mono">Add new client</span><div class="frame"><img class="zoomable" loading="lazy" src="assets/img/wakala-lowfi-add-v2.jpg" data-full="assets/img/wakala-lowfi-add-v2.jpg" width="900" height="1800" alt="Low-fidelity Add New Client screen: full name, phone number, email and product checkboxes, with Save as Prospect and Proceed to Onboard buttons." data-cap="Low-fi add new client screen"></div></figure>
+        </div>
         <ul class="s-list">
           <li><b>Test first:</b> the main goal was to test the desirability of the user-facing app before developing any part of the product.</li>
           <li><b>Pitch:</b> with the commercial team, I used the mockup demos to pitch the insurer portal and the user-facing app to insurance companies, and to start commercial contracts with partners.</li>
@@ -121,21 +144,67 @@
       </section>
 
       <section class="s-sec" id="product">
-        <p class="s-kicker mono">05 / The product</p>
+        <p class="s-kicker mono">04 / Decision</p>
         <h2>One for agents, one for insurers.</h2>
         <p class="s-lead">Two surfaces, built together: a <mark>mobile app for agents</mark> and a <mark>portal for insurance companies.</mark></p>
-        <div class="s-pair" style="--n:2">
-          <figure>
-            <span class="cap-top mono">Mobile app, for agents</span>
-            <div class="frame"><img class="zoomable" loading="lazy" src="assets/img/wakala-app.png" width="1430" height="1250" alt="Wakala mobile app: onboard a client, view clients, and compare quotations." data-cap="The agent app"></div>
-            <figcaption>Pick a product (motor, health, life or home), onboard a client, track active and prospect clients, and compare quotations from several insurers side by side.</figcaption>
-          </figure>
-          <figure>
-            <span class="cap-top mono">Portal, for insurers</span>
-            <div class="frame"><img class="zoomable" loading="lazy" src="assets/img/wakala-portal.png" width="1425" height="1400" alt="Wakala insurer portal: a dashboard with policies, premiums, conversion rate and active agents, above a policies overview table." data-cap="The insurer portal"></div>
-            <figcaption>A dashboard of policies sold, premiums, conversion rate and active agents, plus a policies overview to track and act on.</figcaption>
-          </figure>
+        <p>After the demo and testing rounds, we then collaborated with the tech team in their sprints to create hi-fidelity mockups ready to be developed into a usable MVP. We used <b>Figma</b> and <b>Zeplin</b> for design and handoff respectively. Thorough user acceptance testing was done to ensure the app was functioning as intended. The MVP was published to the Google Playstore in 2021.</p>
+        <h3 class="s-label mono">Mobile app, for agents</h3>
+        <p>Pick a product (motor, health, life or home), onboard a client, track active and prospect clients, and compare quotations from several insurers side by side.</p>
+        <div class="s-car s-car--wide" data-carousel data-interval="2000" style="--car-ar: 1.7778" role="region" aria-roledescription="carousel" aria-label="The agent app, step by step">
+          <div class="s-car__stage">
+            <div class="s-car__track">
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="1 of 4" style="--ar:16/9">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/wakala-car-app-1.jpg" width="1600" height="900" alt="Three intro screens of the Wakala agent app: Sell more policies, Automate your process and Earn higher commissions." data-cap="A short intro: sell more policies, automate the process and earn higher commissions."></div>
+                <figcaption>A short intro: sell more policies, automate the process and earn higher commissions.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="2 of 4" style="--ar:16/9">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/wakala-car-app-2.jpg" width="1600" height="900" alt="The View Clients list with active and prospect clients, next to the required documents list for onboarding a client." data-cap="Track active and prospect clients, and see the documents each one still needs."></div>
+                <figcaption>Track active and prospect clients, and see the documents each one still needs.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="3 of 4" style="--ar:16/9">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/wakala-car-app-3.jpg" width="1600" height="900" alt="The Add New Client form filled in for Jane Gatimu with Motor selected, next to the quotations screen." data-cap="Onboard a client with a few details and a choice of product, then get quotations."></div>
+                <figcaption>Onboard a client with a few details and a choice of product, then get quotations.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="4 of 4" style="--ar:16/9">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/wakala-car-app-4.jpg" width="1600" height="900" alt="The quotations screen with Mayfair selected, next to the payment screen with installments and M-pesa." data-cap="Compare quotations from several insurers side by side, then choose how the client pays."></div>
+                <figcaption>Compare quotations from several insurers side by side, then choose how the client pays.</figcaption>
+              </figure>
+            </div>
+            <button type="button" class="s-car__btn s-car__nav s-car__nav--prev" data-prev aria-label="Previous image"></button>
+            <button type="button" class="s-car__btn s-car__nav s-car__nav--next" data-next aria-label="Next image"></button>
+          </div>
         </div>
+        <h3 class="s-label mono">Portal, for insurers</h3>
+        <p>A dashboard of policies sold, premiums, conversion rate and active agents, plus a policies overview to track and act on.</p>
+        <div class="s-car s-car--wide" data-carousel data-interval="2000" style="--car-ar: 1.7778" role="region" aria-roledescription="carousel" aria-label="The insurer portal, step by step">
+          <div class="s-car__stage">
+            <div class="s-car__track">
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="1 of 3" style="--ar:16/9">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/wakala-car-portal-1.jpg" width="1600" height="900" alt="The Wakala insurer portal dashboard with policies sold, premiums, conversion rate, active agents, a pie chart and a weekly policies chart." data-cap="A dashboard of policies sold, premiums, conversion rate and active agents."></div>
+                <figcaption>A dashboard of policies sold, premiums, conversion rate and active agents.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="2 of 3" style="--ar:16/9">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/wakala-car-portal-2.jpg" width="1600" height="900" alt="The Claims Overview screen with 43 open and 47 closed claims above a claims table." data-cap="Claims Overview: track open and closed claims."></div>
+                <figcaption>Claims Overview: track open and closed claims.</figcaption>
+              </figure>
+              <figure class="s-car__slide" role="group" aria-roledescription="slide" aria-label="3 of 3" style="--ar:16/9">
+                <div class="s-car__fig"><img class="zoomable" loading="lazy" src="assets/img/wakala-car-portal-3.jpg" width="1600" height="900" alt="The Policies Overview screen: a table of policies with their cover, product type, date, premium and status." data-cap="Policies Overview: track and issue policy documents."></div>
+                <figcaption>Policies Overview: track and issue policy documents.</figcaption>
+              </figure>
+            </div>
+            <button type="button" class="s-car__btn s-car__nav s-car__nav--prev" data-prev aria-label="Previous image"></button>
+            <button type="button" class="s-car__btn s-car__nav s-car__nav--next" data-next aria-label="Next image"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="s-sec" id="learnings">
+        <p class="s-kicker mono">05 / Learnings</p>
+        <h2>What I learned</h2>
+        <ul class="s-list">
+          <li><b>Understanding the full ecosystem matters.</b> Designing for agents meant considering the needs of clients and insurers too. There are so many nuances in this industry which if missed, can make the product useless for the agents.</li>
+          <li><b>There’s more to simplifying a workflow than reducing steps.</b> I had to make sure the experience was easier without losing the details that mattered. If I decided to shorten parts of the process, it could essentially miss some key parts for the sale.</li>
+        </ul>
       </section>
 
     </div>
@@ -155,6 +224,7 @@
   </section>
 </main>
 <script src="js/main.js"></script>
-<script src="js/listen.js" defer></script>
+<!-- Listen button paused: <script src="js/listen.js" defer></script> -->
+<script src="js/proto-wk.js" defer></script>
 </body>
 </html>
