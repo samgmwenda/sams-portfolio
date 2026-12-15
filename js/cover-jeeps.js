@@ -25,7 +25,7 @@
      On Enter or scroll the camera glides forward along the road. Nothing is redrawn: every layer of the scene (sky, skyline, hills,
      ground, pond, animals, trees, grass, jeeps) scales about the road's vanishing point by how near it is, so the near layers rush
      past while the far ones barely move, and the whole scene sways with the road's bends. */
-  var DUR = 1850, KAPPA = .88, U_END = .72, running = false, runT = 0, cam = null;
+  var DUR = 2800, KAPPA = .88, U_END = .72, running = false, runT = 0, cam = null;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(p) { return p * p * (3 - 2 * p); }                         /* gentle in, gentle out */
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }

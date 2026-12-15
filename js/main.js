@@ -349,7 +349,7 @@
     try { cover.dispatchEvent(new CustomEvent('sb:open')); } catch (e) {}
     cover.classList.add('is-leaving');
     document.body.classList.add('sb-reveal');
-    setTimeout(function () { document.body.classList.remove('sb-reveal'); }, 2400);
+    setTimeout(function () { document.body.classList.remove('sb-reveal'); }, 3300);
     cover.setAttribute('aria-hidden', 'true');
     root.classList.remove('sb-on');
     /* park the page at the top of the bio while the cover clears, so leftover wheel or swipe momentum can't carry it down to the case studies */
@@ -363,11 +363,11 @@
       top(); root.classList.remove('sb-lock'); removeEventListener('wheel', swallow);
       if (pendingHash) { var tg = document.querySelector(pendingHash); if (tg) tg.scrollIntoView(); }
     };
-    setTimeout(release, 2300);
+    setTimeout(release, 3300);
     removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey); removeEventListener('touchstart', onTs); removeEventListener('touchmove', onTm);
     var gone = function () { cover.remove(); };
     cover.addEventListener('animationend', function (e) { if (e.target === cover) gone(); });
-    setTimeout(gone, 2400);
+    setTimeout(gone, 3000);
     var h1 = document.querySelector('.wh-hero h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
   }
   function onWheel(e) { if (Math.abs(e.deltaY) > 4) open(); }
