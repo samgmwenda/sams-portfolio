@@ -526,3 +526,19 @@ body.story .s-title { font-size: clamp(2.6rem, 5.6vw, 4.6rem); font-weight: 700;
 .wh-hero h1 .wh-name::after, .rd-head h2::after, .s-sec h2::after, .s-sec:not(:last-child)::after { content: none; display: none; }
 .wh-hero h1 .wh-name, .rd-head h2, .s-sec h2 { padding-bottom: 0; }
 mark, .s-sec mark, .case mark, .ab-write mark, body.story .s-sec mark { background: none; padding: 0; margin: 0; border-radius: 0; color: inherit; }
+
+/* resume: phones can't scroll an embedded PDF, so they get the pages as pictures */
+.rs-pages { display: none; }
+@media (max-width: 700px) {
+  .rs-frame { display: none; }
+  .rs-pages { display: grid; gap: .9rem; }
+  .rs-pages a { display: block; border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 10px 26px -16px var(--shade); }
+  .rs-pages img { display: block; width: 100%; height: auto; }
+  .rs-hint { margin: .2rem 0 0; text-align: center; font-size: .9rem; color: #9a8a83; }
+}
+
+/* phones: comfortable tap targets and no tiny labels */
+@media (max-width: 700px) {
+  .story-nav a { min-height: 40px; display: inline-flex; align-items: center; }
+  .bt__co { font-size: .75rem; }
+}
