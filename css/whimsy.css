@@ -559,3 +559,6 @@ a, a *, button, button *, summary, label, select, [role="button"], .btn, .btn *,
   .story-nav { top: 68px; z-index: 40; padding: .55rem 0; background: var(--card); }
   .story-nav ol { padding: 0 1.2rem; scroll-padding: 0 1.2rem; }
 }
+
+/* footer sign-off: small, sentence case */
+.rd-foot__row { font-size: .8rem; letter-spacing: 0; text-transform: none; }
