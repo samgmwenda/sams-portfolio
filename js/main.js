@@ -460,31 +460,41 @@
   });
 })();
 
-/* work tiles: play the preview clip while a card is lit up (hover, keyboard focus or scrolled to) */
+/* work tiles: play the preview clip while a card is lit up (hover, keyboard focus, or on touch screens the card nearest the middle of the screen) */
 (function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = !(window.matchMedia && matchMedia('(hover: hover)').matches);
+  var blocked = [];                                                   /* clips the phone refused to autoplay (Low Power Mode, data saver): retried on the next touch */
   Array.prototype.forEach.call(document.querySelectorAll('.bt'), function (tile) {
     var v = tile.querySelector('.bt__vid');
     if (!v) return;
     var on = false, off = 0;
-    function lit() { return tile.matches(':hover') || tile.matches(':focus-visible') || (!reduce && tile.classList.contains('is-live')); }
+    function load() { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.getAttribute('data-src'); } }
+    function lit() { return tile.matches(':hover') || tile.matches(':focus-visible') || (touch && tile.classList.contains('is-live')); }
+    function play() {
+      load();
+      var p = v.play();
+      if (p && p.then) p.then(function () { if (on) v.classList.add('is-on'); }).catch(function () { if (blocked.indexOf(play) < 0) blocked.push(play); });
+      else v.classList.add('is-on');
+    }
     function sync() {
       var want = lit();
       if (want === on) return;
       on = want;
       clearTimeout(off);
-      if (on) {
-        if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
-        var p = v.play();
-        if (p && p.then) p.then(function () { if (on) v.classList.add('is-on'); }).catch(function () {});
-        else v.classList.add('is-on');
-      } else {
+      if (on) play();
+      else {
         v.classList.remove('is-on');
         off = setTimeout(function () { v.pause(); try { v.currentTime = 0; } catch (e) {} }, 400);
       }
     }
     ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(function (ev) { tile.addEventListener(ev, function () { setTimeout(sync, 0); }); });
     new MutationObserver(sync).observe(tile, { attributes: true, attributeFilter: ['class'] });
+    tile._retry = function () { if (on && v.paused) play(); };
+    if (touch && 'IntersectionObserver' in window) {                 /* fetch each clip shortly before it scrolls into view, so it starts the moment the card lights up */
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(); io.disconnect(); } }); }, { rootMargin: '700px 0px' });
+      io.observe(tile);
+    }
     sync();
   });
+  if (touch) addEventListener('touchstart', function () { Array.prototype.forEach.call(document.querySelectorAll('.bt'), function (t) { if (t._retry) t._retry(); }); }, { passive: true });
 })();
