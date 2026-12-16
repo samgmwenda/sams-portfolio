@@ -25,16 +25,17 @@
 .big5__arrow { flex: none; order: -1; width: 82px; height: 41px; margin: 0 .4rem 0 0; fill: none; stroke: #d98f78; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .big5__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-/* narrow screens have no white space beside the card, so the animals pop up over its top-right corner instead */
+/* narrow screens have no white space beside the card, so the animal and its label sit just below it */
 @media (max-width: 1000px) {
-  .big5 { left: auto; right: 1.4rem; bottom: calc(100% - 3px); width: 170px; height: 96px; }
-  .big5__a { left: auto; right: 0; transform: translateY(118%); }
-  .big5__a.is-on, .big5:not(.is-ready) .big5__a.is-on { transform: translateY(4px); transition: transform .62s cubic-bezier(.2, 1.7, .45, 1) .12s; }
-  .big5:not(.is-ready) .big5__a { transform: translateY(118%); }
-  .big5__a svg { height: calc(var(--h, 100) * .62px); transform-origin: 50% 100%; }
-  .big5__a::after { display: none; }
-  .big5__tag { left: auto; right: 0; bottom: calc(100% - 4px); flex-direction: column; align-items: flex-start; transform: rotate(-2deg); }
-  .big5__txt { font-size: 1.05rem; text-align: right; }
-  .big5__arrow { display: none; }
+  .wh-intro-wrap { display: flex; flex-direction: column; }
+  .big5 { order: 2; position: relative; left: auto; right: auto; bottom: auto; display: block; width: 100%; max-width: 360px; height: 132px; margin: .35rem 0 0; }
+  .big5__a { left: 0; right: auto; transform: translateX(-130%); }
+  .big5__a.is-on, .big5:not(.is-ready) .big5__a.is-on { transform: translateX(3%); transition: transform .7s cubic-bezier(.2, 1.6, .45, 1) .1s; }
+  .big5:not(.is-ready) .big5__a { transform: translateX(-130%); }
+  .big5__a svg { height: calc(var(--h, 100) * .8px); transform-origin: 30% 100%; }
+  .big5__tag { left: 9.6rem; bottom: 2.4rem; transform: rotate(-3deg); }
+  .big5__txt { font-size: 1.3rem; text-align: left; }
+  .big5__arrow { width: 60px; height: 30px; margin-right: .3rem; }
 }
+@media (max-width: 360px) { .big5__tag { left: 8.8rem; } .big5__txt { font-size: 1.15rem; } .big5__arrow { width: 46px; height: 23px; } }
 @media (prefers-reduced-motion: reduce) { .big5__a, .big5__a.is-on { transition-duration: .01s; transition-delay: 0s; } .big5__a.is-on svg { animation: none; } }
