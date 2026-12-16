@@ -18,11 +18,11 @@
 .b5-lion { --h: 118; } .b5-leopard { --h: 98; } .b5-elephant { --h: 150; } .b5-buffalo { --h: 128; } .b5-rhino { --h: 122; }
 
 /* the little handwritten label and its arrow, in the white space above the animal */
-.big5__tag { position: absolute; left: 4.8rem; bottom: calc(100% - 4px); display: flex; flex-direction: column; align-items: flex-start; gap: 0; white-space: nowrap; width: max-content; transform: rotate(-3deg); opacity: 0; transition: opacity .5s ease .5s; }
+.big5__tag { position: absolute; left: 10.6rem; bottom: 3.8rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0; white-space: nowrap; width: max-content; transform: rotate(-3deg); opacity: 0; transition: opacity .5s ease .5s; }
 .big5.is-ready .big5__tag { opacity: 1; }
 .big5__txt { display: block; text-align: left; font-family: var(--note, var(--hand)); font-size: 1.45rem; line-height: 1; color: var(--ink-2); }
 .big5__txt i { display: block; margin-top: .28rem; font-style: normal; font-family: var(--body); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #cf8f7c; }
-.big5__arrow { flex: none; width: 46px; height: 29px; margin: .1rem 0 0 1.4rem; fill: none; stroke: #d98f78; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.big5__arrow { flex: none; width: 46px; height: 29px; margin: .15rem 0 0 .2rem; transform: scaleX(-1); fill: none; stroke: #d98f78; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .big5__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* narrow screens have no white space beside the card, so the animals pop up over its top-right corner instead */
@@ -33,7 +33,7 @@
   .big5:not(.is-ready) .big5__a { transform: translateY(118%); }
   .big5__a svg { height: calc(var(--h, 100) * .62px); transform-origin: 50% 100%; }
   .big5__a::after { display: none; }
-  .big5__tag { left: auto; right: 0; transform: rotate(-2deg); }
+  .big5__tag { left: auto; right: 0; bottom: calc(100% - 4px); transform: rotate(-2deg); }
   .big5__txt { font-size: 1.05rem; text-align: right; }
   .big5__arrow { display: none; }
 }
