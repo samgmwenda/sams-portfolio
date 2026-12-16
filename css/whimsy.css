@@ -542,3 +542,20 @@ mark, .s-sec mark, .case mark, .ab-write mark, body.story .s-sec mark { backgrou
   .story-nav a { min-height: 40px; display: inline-flex; align-items: center; }
   .bt__co { font-size: .75rem; }
 }
+
+/* a paw print for a cursor, a coral one over anything you can press */
+:root {
+  --paw: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g fill='%234a3a36' stroke='%23fffaf0' stroke-width='1.6' stroke-linejoin='round'><ellipse cx='6.5' cy='13.5' rx='2.9' ry='3.6' transform='rotate(-22 6.5 13.5)'/><ellipse cx='12.6' cy='7.6' rx='3.1' ry='3.9' transform='rotate(-7 12.6 7.6)'/><ellipse cx='19.4' cy='7.6' rx='3.1' ry='3.9' transform='rotate(7 19.4 7.6)'/><ellipse cx='25.5' cy='13.5' rx='2.9' ry='3.6' transform='rotate(22 25.5 13.5)'/><path d='M16 15 C11 15 7 19.6 7 23.8 C7 27.4 10 28.6 12.6 27.6 C14.6 26.8 17.4 26.8 19.4 27.6 C22 28.6 25 27.4 25 23.8 C25 19.6 21 15 16 15 Z'/></g></svg>") 16 16, auto;
+  --paw-go: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 32 32'><g fill='%23e0795c' stroke='%23fffaf0' stroke-width='1.6' stroke-linejoin='round'><ellipse cx='6.5' cy='13.5' rx='2.9' ry='3.6' transform='rotate(-22 6.5 13.5)'/><ellipse cx='12.6' cy='7.6' rx='3.1' ry='3.9' transform='rotate(-7 12.6 7.6)'/><ellipse cx='19.4' cy='7.6' rx='3.1' ry='3.9' transform='rotate(7 19.4 7.6)'/><ellipse cx='25.5' cy='13.5' rx='2.9' ry='3.6' transform='rotate(22 25.5 13.5)'/><path d='M16 15 C11 15 7 19.6 7 23.8 C7 27.4 10 28.6 12.6 27.6 C14.6 26.8 17.4 26.8 19.4 27.6 C22 28.6 25 27.4 25 23.8 C25 19.6 21 15 16 15 Z'/></g></svg>") 18 18, pointer;
+}
+html, body, body * { cursor: var(--paw) !important; }
+a, a *, button, button *, summary, label, select, [role="button"], .btn, .btn *, .zoomable, .bt, .bt *, .big5, .big5 *, .sb-cover, .sb-cover *, .site-nav__toggle, .story-nav a, .s-car__slide, .s-fig img, .s-pair img, .proto__dots, .proto__dots * { cursor: var(--paw-go) !important; }
+@media (hover: none), (pointer: coarse) { html, body, body * { cursor: auto !important; } }
+
+/* phones and tablets: the floating header and the chapter chips stack as one solid bar, so nothing scrolls into view between or above them */
+@media (max-width: 900px) {
+  .site-nav::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; top: -10px; bottom: 0; transform: translateX(-50%); background: var(--paper); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .site-nav.is-stuck::before { opacity: 1; }
+  .story-nav { top: 68px; z-index: 40; padding: .55rem 0; background: var(--card); }
+  .story-nav ol { padding: 0 1.2rem; scroll-padding: 0 1.2rem; }
+}

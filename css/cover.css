@@ -91,6 +91,11 @@
   .sb-skyline { left: 14vw; width: 96vw; height: 13vh; }
   .sb-tree--a { left: 8vw !important; --hv: 24 !important; }
   .sb-tree--c { left: 90vw !important; --hv: 34 !important; }
+  /* phones: a calmer scene, fewer things and more room between them */
+  .sb-tree--b, .sb-tree--f, .an--giraffe ~ .an--giraffe, .sb-pond .an--zebra-graze ~ .an--zebra-graze, .jp ~ .jp { display: none; }
+  .sb-tuft:not(:nth-child(5n)) { display: none; }
+  .sb-bird, .sb-fl, .sb-cl.k4 { display: none; }
+  .an-svg { height: calc(var(--h) * 1vh); }
 }
 @media (prefers-reduced-motion: reduce) { .an .lg { animation-duration: calc(var(--st) * 1.4s); } }
 .sb-open:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 0 0 5px rgba(230, 150, 125, .55); }

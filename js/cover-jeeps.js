@@ -91,7 +91,7 @@
       if (s.u > 1.02) s.u = -0.02; else if (s.u < -0.02) s.u = 1.02;
       var u = Math.max(0, Math.min(1, s.u)), p = at(u), q = at(Math.min(1, u + 0.01));
       var persp = (p.vy - 16) / 404;                       /* 1 near the viewer, 0 at the horizon */
-      var width = box.w * 0.15 * (0.1 + 0.9 * persp);
+      var width = box.w * (box.w < 700 ? 0.26 : 0.15) * (0.1 + 0.9 * persp);
       var ahead = (s.dir > 0 ? p.x - q.x : q.x - p.x);       /* screen direction of travel, positive = heading left (the jeep drawing faces left) */
       var heading = Math.max(-1, Math.min(1, ahead / 14));
       var want = heading >= 0 ? Math.max(0.45, heading) : Math.min(-0.45, heading);

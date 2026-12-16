@@ -3,7 +3,7 @@
 .wh-intro-wrap > .wh-intro { position: relative; z-index: 1; margin: 0; max-width: none; }
 
 .big5 { position: absolute; z-index: 0; left: calc(100% - 2px); bottom: 2.6rem; width: 250px; height: 168px; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
-.big5, .big5 * { cursor: pointer !important; }
+/* the paw cursor comes from whimsy.css */
 .big5:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6px; border-radius: 12px; }
 .big5__stage { position: absolute; inset: 0; display: block; }
 
