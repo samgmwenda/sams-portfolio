@@ -119,11 +119,14 @@
 @media (max-width: 700px) { .sb-fl:nth-of-type(n+7) { display: none; } .sb-tree { width: calc(var(--hv) * 1.1vh * .9); } }
 
 /* leaving: the cover clears through red-earth dust kicked up by the jeeps */
-.sb-cover.is-leaving { pointer-events: none; -webkit-mask-image: none; mask-image: none; animation: sbDustOut .5s ease-out 2.35s forwards; }
+.sb-cover.is-leaving { pointer-events: none; -webkit-mask-image: none; mask-image: none; animation: sbDustOut .4s ease-out 1.55s forwards; }
 @keyframes sbDustOut { from { opacity: 1; } to { opacity: 0; } }
-body.sb-reveal > main, body.sb-reveal > .site-nav { animation: sbRise 1.2s cubic-bezier(.22, .7, .25, 1) 1.5s both; }
+body.sb-reveal > main, body.sb-reveal > .site-nav { animation: sbRise .95s cubic-bezier(.22, .7, .25, 1) 1s both; }
 /* small trail puffs behind the jeeps while they drive */
 .sb-trail { position: absolute; z-index: 26; pointer-events: none; width: var(--s); aspect-ratio: 1.3; margin: calc(var(--s) * -.35) 0 0 calc(var(--s) * -.5); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(250, 230, 198, .9) 0, rgba(246, 218, 182, .5) 45%, rgba(244, 214, 176, 0) 72%); filter: blur(2.5px); opacity: 0; animation: sbTrail 2.6s ease-out forwards; }
+/* light dust thrown up while the camera drives off */
+.sb-dust { position: absolute; z-index: 90; pointer-events: none; width: var(--s); aspect-ratio: 1.5; margin: calc(var(--s) * -.33) 0 0 calc(var(--s) * -.5); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(250, 232, 204, .62) 0, rgba(246, 222, 188, .3) 48%, rgba(244, 216, 180, 0) 72%); filter: blur(5px); opacity: 0; animation: sbDust 1.05s ease-out both; }
+@keyframes sbDust { 0% { opacity: 0; transform: translate(0, 0) scale(.35); } 30% { opacity: .75; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.7); } }
 @keyframes sbTrail { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 20% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--dx), -18px) scale(1.5); } }
 @media (prefers-reduced-motion: reduce) { .sb-cover.is-leaving { animation-duration: 1s; animation-delay: .1s; } }
 
@@ -144,7 +147,7 @@ html.sb-lock, html.sb-lock body { overflow: hidden; overscroll-behavior: none; }
 
 /* the landscape melts into the warm cream of the homepage as the camera nears the horizon */
 .sb-cover::after { display: block; content: ""; position: absolute; inset: 0; z-index: 95; background: var(--paper, #fbf5ea); opacity: 0; pointer-events: none; }
-.sb-cover.is-running::after { animation: sbWash 1.2s ease-in-out 1.3s forwards; }
+.sb-cover.is-running::after { animation: sbWash .8s ease-in-out .85s forwards; }
 @keyframes sbWash { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sbRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 .sb-tree.is-flip { scale: none; }
