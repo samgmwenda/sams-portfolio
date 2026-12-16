@@ -173,3 +173,29 @@ html.fs-lock, html.fs-lock body { overflow: hidden; }
   .proto.is-fs { --fs-bar: 8.5rem; --fw: min(100dvh - 2rem, calc((100vw - var(--fs-bar)) * var(--arn, 1.7778))); inset: auto; top: 0; left: 100%; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: rotate(90deg); }
   .proto.is-fs .proto__bar { width: calc(100dvh - 2rem); max-width: 100%; }
 }
+
+/* the filmstrip floats over the bottom of the video, and only shows on hover, on keyboard focus, or whenever the walkthrough is paused */
+.proto__bar { position: relative; }
+.proto__film { position: absolute; order: 0; flex: none; left: .6rem; right: .6rem; bottom: calc(100% + clamp(.6rem, 1.4vw, .9rem) + .6rem); z-index: 8; padding: .45rem .3rem 0; border-radius: 16px; background: color-mix(in srgb, var(--frame, #cfe6f5) 86%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 8px 24px -12px rgba(29, 26, 36, .35); transition: opacity .25s ease, transform .25s ease; }
+.proto__film::before, .proto__film::after { display: none; }
+.proto.is-playing .proto__film { opacity: 0; transform: translateY(10px); pointer-events: none; }
+@media (hover: hover) { .proto.is-playing:hover .proto__film { opacity: 1; transform: none; pointer-events: auto; } }
+.proto.is-playing:has(:focus-visible) .proto__film { opacity: 1; transform: none; pointer-events: auto; }
+.proto.is-fs .proto__film, .proto:fullscreen .proto__film { left: .4rem; right: .4rem; }
+
+/* phones: a bigger player, one tidy controls row, and a filmstrip that opens below the video only while it's paused */
+@media (max-width: 700px) {
+  .proto:not(.is-fs) { margin-inline: -.9rem; padding: .5rem; border-radius: 26px; }
+  .proto:not(.is-fs) .s-hero__in { border-radius: 18px; }
+  .proto:not(.is-fs) .proto__bar { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center; gap: .4rem .7rem; margin-top: .65rem; padding: 0 .15rem .2rem; }
+  .proto:not(.is-fs) .proto__btn, .proto:not(.is-fs) .proto__fs { width: 46px; height: 46px; }
+  .proto:not(.is-fs) .proto__btn { grid-column: 1; grid-row: 1; }
+  .proto:not(.is-fs) .proto__cap { grid-column: 1 / -1; grid-row: 2; flex: none; min-height: 2.5em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .95rem; line-height: 1.25; }
+  .proto:not(.is-fs) .proto__cap::before { margin-right: .5rem; padding: 0 .5rem; font-size: .75rem; }
+  .proto:not(.is-fs) .proto__fs { grid-column: 3; grid-row: 1; }
+  .proto:not(.is-fs) .proto__line { grid-column: 2; grid-row: 1; height: 6px; }
+  .proto:not(.is-fs) .proto__film { grid-column: 1 / -1; grid-row: 3; position: static; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: hidden; max-height: 110px; transition: max-height .3s ease, opacity .25s ease, transform .25s ease; }
+  .proto:not(.is-fs).is-playing .proto__film, .proto:not(.is-fs).is-playing:hover .proto__film { max-height: 0; opacity: 0; transform: none; pointer-events: none; }
+  .proto:not(.is-fs) .proto__dots button { width: 92px; }
+  .proto:not(.is-fs) .proto__film-btn { display: none; }
+}
