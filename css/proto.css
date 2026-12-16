@@ -159,3 +159,17 @@
 .wk-scr { container-type: inline-size; }
 .wk-scr > .wk-typ { position: absolute; z-index: 1; display: flex; align-items: center; white-space: nowrap; font: 500 calc(14 / 360 * 100cqw)/1 "Instrument Sans", system-ui, sans-serif; color: #1d1a24; }
 .wk-scr > .wk-typ.is-live::after { content: ""; width: calc(1.6 / 360 * 100cqw); height: 1.15em; margin-left: calc(1 / 360 * 100cqw); background: #1d1a24; }
+
+/* full screen where the browser can't do it (iPhones): the player fills the screen itself, and turns sideways when the phone is held upright */
+html.fs-lock, html.fs-lock body { overflow: hidden; }
+.proto.is-fs .proto__fs .i-enter { display: none; }
+.proto.is-fs .proto__fs .i-exit { display: block; }
+.proto.is-fs { --fs-bar: 12.5rem; --fw: min(100vw - 2rem, calc((100dvh - var(--fs-bar)) * var(--arn, 1.7778))); position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 1rem; border: 0; border-radius: 0; box-shadow: none; background: var(--frame, #cfe6f5); overflow: hidden; }
+.proto.is-fs::before, .proto.is-fs::after { display: none; }
+.proto.is-fs .s-hero__in { flex: none; width: var(--fw); }
+.proto.is-fs .proto__bar { flex: none; width: var(--fw); }
+.proto.is-fs .proto__dots button { width: 84px; }
+@media (orientation: portrait) {
+  .proto.is-fs { --fs-bar: 8.5rem; --fw: min(100dvh - 2rem, calc((100vw - var(--fs-bar)) * var(--arn, 1.7778))); inset: auto; top: 0; left: 100%; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: rotate(90deg); }
+  .proto.is-fs .proto__bar { width: calc(100dvh - 2rem); max-width: 100%; }
+}

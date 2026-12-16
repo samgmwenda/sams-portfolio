@@ -28,25 +28,25 @@
   const shim = (x, y, w, h, extra = {}) => Object.assign({ type: 'shimmer', rect: [x, y, w, h], t0: 0 }, extra);
   const rvl = (x, y, w, h, t0, dur, extra = {}) => Object.assign({ type: 'reveal', rect: [x, y, w, h], t0, dur, bg: BG }, extra);
   const STEPS = [
-    { n: '01', cap: 'It starts on Auto. Let\'s open the model picker', go: [{ x: 1735, y: 85 }] },
-    { n: '02', cap: 'Critique is on, so GPT writes and Claude refines. Now for the prompt', go: [{ x: 1390, y: 394 }], dwell: 200 },
-    { n: 'T', cap: 'Ask for the report you need, just like you normally would', type: true, go: [], dwell: TYPE_MS + 500 },
-    { n: '03', cap: 'Then hit send', go: [{ x: 1458, y: 433 }] },
-    { n: '04', cap: 'And Researcher gets going', go: [], dwell: 1700, fx: [dotFx(701, 360), shim(714, 348, 170, 26)] },
+    { n: '01', cap: 'Starts on Auto. Open the model picker', go: [{ x: 1735, y: 85 }] },
+    { n: '02', cap: 'Critique is on: GPT writes, Claude refines', go: [{ x: 1390, y: 394 }], dwell: 200 },
+    { n: 'T', cap: 'Ask for a report like you normally would', type: true, go: [], dwell: TYPE_MS + 500 },
+    { n: '03', cap: 'Hit send', go: [{ x: 1458, y: 433 }] },
+    { n: '04', cap: 'Researcher gets to work', go: [], dwell: 1700, fx: [dotFx(701, 360), shim(714, 348, 170, 26)] },
     { n: '05', cap: 'GPT writes the first draft', go: [], dwell: 2400, fx: [dotFx(701, 364), shim(714, 352, 270, 26), rvl(714, 378, 520, 56, 500, 1100)] },
-    { n: '06', cap: 'You can watch it search and reason along the way', go: [], dwell: 2460, settleTo: 2300, tl: { rows: [['r1', 200], ['r2', 900], ['r3', 1600]] }, fx: [dotFx(701, 352), shim(714, 340, 150, 26)] },
-    { n: '06', cap: 'Then Claude steps in to review the draft', go: [], dwell: 2860, settleTo: 2500, tl: { rows: [['r4', 700], ['r5', 1700]], done: [['r3', 150]], status: 1700 }, fx: [dotFx(701, 352), shim(714, 340, 150, 26, { b: 1700 }), shim(714, 340, 210, 26, { a: 1700 })] },
-    { n: 'PG', cap: 'That\'s 82 steps of reasoning done. Let\'s collapse it and read the report', go: [{ x: 943, y: 352 }], dwell: 2300, settleTo: 1500, tl: { rows: [['r6', 300]], done: [['r5', 0]], end: true }, pg: { collapse: [140, 1100], fadeA: [900, 500] } },
-    { n: 'PG', cap: 'The report is ready: written by GPT o3, then reviewed by Claude and Grok', go: [], dwell: 2000, pg: { scroll: [100, 1000, 397] } },
-    { n: 'PG', cap: 'Hover the header to see why more than one model is involved', frameAt: 'arrive', go: [{ x: 1345, y: 268, click: false }], dwell: 2400, pg: { hv: 'd', ev: 'why', bv: 'd', eh: 88 } },
-    { n: 'PG', cap: 'Hover GPT o3 to see what it did, and which text is its own', frameAt: 'arrive', go: [{ x: 736, y: 291, click: false }], dwell: 2600, pg: { hv: 'g', ev: 'gpt', bv: 'g', eh: 86 } },
-    { n: 'PG', cap: 'Same for Claude Sonnet 4.5, with the parts it refined', frameAt: 'arrive', go: [{ x: 757, y: 291, click: false }], dwell: 2400, pg: { hv: 'c', ev: 'cl', bv: 'c', eh: 88 } },
-    { n: 'PG', cap: 'Open up the header for the full picture of who did what', go: [{ x: 1488, y: 278 }], dwell: 2800, pg: { hv: 'e', ev: 'exp', bv: 'd', eh: 578, dur: 800, after: true } },
-    { n: 'PG', cap: 'At the end of the report, turn it into a PowerPoint', go: [{ x: 1400, y: 560, click: false }, { at: 'scroll', dur: 2600 }, { x: 891, y: 749 }], dwell: 200 },
-    { n: 'N0', cap: 'Researcher puts the slides together', go: [], dwell: 1500, fx: [dotFx(695, 184), shim(708, 172, 170, 26)] },
-    { n: 'N1', cap: 'The deck is ready, and this one was made by Claude. Let\'s open it', go: [{ x: 1040, y: 470 }], dwell: 300 },
-    { n: 'N2', cap: 'It opens right beside the chat', go: [], dwell: 1100 },
-    { n: 'N3', cap: 'And there it is, ready to read and credited to Claude', go: [], dwell: 2200, deck: 'a05' },
+    { n: '06', cap: 'Watch it search and reason', go: [], dwell: 2460, settleTo: 2300, tl: { rows: [['r1', 200], ['r2', 900], ['r3', 1600]] }, fx: [dotFx(701, 352), shim(714, 340, 150, 26)] },
+    { n: '06', cap: 'Then Claude reviews the draft', go: [], dwell: 2860, settleTo: 2500, tl: { rows: [['r4', 700], ['r5', 1700]], done: [['r3', 150]], status: 1700 }, fx: [dotFx(701, 352), shim(714, 340, 150, 26, { b: 1700 }), shim(714, 340, 210, 26, { a: 1700 })] },
+    { n: 'PG', cap: '82 steps done. Collapse them and read the report', go: [{ x: 943, y: 352 }], dwell: 2300, settleTo: 1500, tl: { rows: [['r6', 300]], done: [['r5', 0]], end: true }, pg: { collapse: [140, 1100], fadeA: [900, 500] } },
+    { n: 'PG', cap: 'Written by GPT o3, reviewed by Claude and Grok', go: [], dwell: 2000, pg: { scroll: [100, 1000, 397] } },
+    { n: 'PG', cap: 'Hover the header to see why there\'s more than one model', frameAt: 'arrive', go: [{ x: 1345, y: 268, click: false }], dwell: 2400, pg: { hv: 'd', ev: 'why', bv: 'd', eh: 88 } },
+    { n: 'PG', cap: 'Hover GPT o3 to see what it wrote', frameAt: 'arrive', go: [{ x: 736, y: 291, click: false }], dwell: 2600, pg: { hv: 'g', ev: 'gpt', bv: 'g', eh: 86 } },
+    { n: 'PG', cap: 'Same for Claude, and what it refined', frameAt: 'arrive', go: [{ x: 757, y: 291, click: false }], dwell: 2400, pg: { hv: 'c', ev: 'cl', bv: 'c', eh: 88 } },
+    { n: 'PG', cap: 'Expand the header to see who did what', go: [{ x: 1488, y: 278 }], dwell: 2800, pg: { hv: 'e', ev: 'exp', bv: 'd', eh: 578, dur: 800, after: true } },
+    { n: 'PG', cap: 'Turn the report into a PowerPoint', go: [{ x: 1400, y: 560, click: false }, { at: 'scroll', dur: 2600 }, { x: 891, y: 749 }], dwell: 200 },
+    { n: 'N0', cap: 'Researcher builds the slides', go: [], dwell: 1500, fx: [dotFx(695, 184), shim(708, 172, 170, 26)] },
+    { n: 'N1', cap: 'The deck\'s ready, made by Claude. Open it', go: [{ x: 1040, y: 470 }], dwell: 300 },
+    { n: 'N2', cap: 'It opens beside the chat', go: [], dwell: 1100 },
+    { n: 'N3', cap: 'Ready to read, credited to Claude', go: [], dwell: 2200, deck: 'a05' },
   ];
   const POSTER = 11; /* before the first play, rest on the finished report with GPT o3 hovered (step 12) */
 
@@ -470,16 +470,24 @@
   stage.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? pause(true) : play(); } });
   window.addEventListener('resize', render);
   const fsBtn = root.querySelector('.proto__fs');
-  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root;
-  if (fsBtn && (root.requestFullscreen || root.webkitRequestFullscreen)) {
+  const nativeFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root || root.classList.contains('is-fs');
+  if (fsBtn) {
     fsBtn.hidden = false;
+    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    /* iPhones can't full-screen a page element, so there the player fills the screen itself (and turns sideways when held upright) */
+    const setPseudo = (on) => { root.classList.toggle('is-fs', on); document.documentElement.classList.toggle('fs-lock', on); onFs(); };
     const toggleFs = () => {
-      if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (!nativeFs) { setPseudo(!root.classList.contains('is-fs')); return; }
+      if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); try { screen.orientation.unlock(); } catch (e) {} }
+      else {
+        const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+        if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => setPseudo(true));
+      }
     };
     fsBtn.addEventListener('click', toggleFs);
     stage.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') toggleFs(); });
-    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-fs')) setPseudo(false); });
     document.addEventListener('fullscreenchange', onFs);
     document.addEventListener('webkitfullscreenchange', onFs);
   }

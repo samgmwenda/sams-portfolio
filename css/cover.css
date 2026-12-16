@@ -30,7 +30,7 @@
 .sb-tuft { position: absolute; bottom: calc(var(--b) * calc(1 * var(--u))); width: calc(var(--h) * calc(1.3 * var(--u))); height: calc(var(--h) * calc(1 * var(--u))); overflow: visible; }
 
 /* the Nairobi skyline, hazy on the horizon behind the park */
-.sb-skyline { position: absolute; z-index: 2; left: 40vw; bottom: calc(var(--hz) + calc(0.6 * var(--u))); width: 56vw; height: calc(21 * var(--u)); opacity: .55; }
+.sb-skyline { position: absolute; z-index: 2; left: 40vw; bottom: calc(var(--hz) + calc(0.6 * var(--u))); width: 56vw; height: calc(21 * var(--u)); opacity: .72; }
 
 /* watering hole: a container, so the animals at its shore scale with it */
 .sb-pond { position: absolute; left: 4vw; bottom: calc(10 * var(--u)); width: 26vw; aspect-ratio: 520 / 150; container-type: inline-size; }
@@ -89,6 +89,7 @@
   .an--leopard, .sb-tree--e, .sb-scene > .an--still { display: none; }
   .sb-pond { left: 2vw; width: 50vw; bottom: calc(8 * var(--u)); }
   .sb-skyline { left: 14vw; width: 96vw; height: calc(13 * var(--u)); }
+  .sb-hills { height: calc(7 * var(--u)); }
   .sb-tree--a { left: 8vw !important; --hv: 24 !important; }
   .sb-tree--c { left: 90vw !important; --hv: 34 !important; }
   /* phones: a calmer scene, fewer things and more room between them */

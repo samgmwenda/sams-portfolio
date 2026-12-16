@@ -35,24 +35,24 @@
   /* go: where the cursor goes (click:false only moves, wait pauses on the spot); at: where it starts if it has to jump to a new screen.
      dlg: a dialog on the phone; mk: a mark that appears in the screen after click number c, in dp of the phone screen */
   const STEPS = [
-    { f: 's1', sc: 'm', cap: 'Agents open on a short intro: sell more policies, automate the process, earn higher commissions', at: M(300, 700), go: [M(264, 625)], hold: 1500 },
+    { f: 's1', sc: 'm', cap: 'Agents start with a short intro: sell more, automate, earn more', at: M(300, 700), go: [M(264, 625)], hold: 1500 },
     { f: 's2', sc: 'm', go: [M(264, 625)], hold: 1300 },
     { f: 's3', sc: 'm', go: [M(180, 625)], hold: 700 },
-    { f: 'clients', sc: 'm', cap: 'View Clients keeps every active client and prospect in one list', poster: true, go: [M(180, 120)], hold: 1700 },
-    { f: 'form', sc: 'm', cap: 'Onboarding a client takes a few details and a choice of product',
+    { f: 'clients', sc: 'm', cap: 'View Clients: every client and prospect in one list', poster: true, go: [M(180, 120)], hold: 1700 },
+    { f: 'form', sc: 'm', cap: 'Onboarding a client takes a few details and a product',
       go: [M(180, 159, { pre: 300, typ: 'Jane Gatimu', tb: [24, 159] }), M(180, 251, { pre: 200, typ: '712 345 678', tb: [76, 251] }), M(180, 343, { pre: 200, typ: 'jane.gatimu@gmail.com', tb: [24, 343] }), M(41, 436, { pre: 400 }), M(180, 641, { pre: 700 })],
       mk: [{ k: 'tick', r: [31, 426, 20, 20], c: 3 }], jump: 'end', hold: 200 },
     { f: 'form', sc: 'm', dlg: true, keep: true, hold: 2000 },
-    { f: 'qa', sc: 'm', cap: 'Quotations from several insurers are generated and compared side by side', go: [M(180, 272, { pre: 900 })], hold: 200 },
+    { f: 'qa', sc: 'm', cap: 'Quotes from several insurers, compared side by side', go: [M(180, 272, { pre: 900 })], hold: 200 },
     { f: 'qb', sc: 'm', hold: 1900 },
-    { f: 'pay', sc: 'm', cap: 'The agent picks how the client pays: lump sum or installments, by M-pesa or cash',
+    { f: 'pay', sc: 'm', cap: 'Pay by lump sum or installments, M-Pesa or cash',
       go: [M(94, 466, { pre: 700 })], mk: [{ k: 'box', r: [20, 433, 148, 65], c: 0 }], hold: 1900 },
-    { f: 'docs', sc: 'm', cap: 'Each client shows the documents still needed to onboard them', go: [M(181, 653, { pre: 1100 })], hold: 900 },
-    { f: 'dash', sc: 'p', cap: 'On the insurer portal, a dashboard tracks policies sold, premiums, conversion and active agents', at: P(1500, 900),
+    { f: 'docs', sc: 'm', cap: 'Each client shows the documents still needed', go: [M(181, 653, { pre: 1100 })], hold: 900 },
+    { f: 'dash', sc: 'p', cap: 'On the portal, insurers track sales, premiums and active agents', at: P(1500, 900),
       go: [P(560, 400, { click: false, wait: 700 }), P(1240, 400, { click: false, wait: 900 }), P(58, 270, { pre: 300 })], hold: 200 },
-    { f: 'claims', sc: 'p', cap: 'Claims Overview: track open and closed claims in one place',
+    { f: 'claims', sc: 'p', cap: 'Claims: open and closed in one place',
       go: [P(790, 320, { click: false, wait: 700 }), P(1730, 618, { click: false, wait: 1000 }), P(58, 364, { pre: 300 })], hold: 200 },
-    { f: 'policies', sc: 'p', cap: 'Policies Overview: track and issue policy documents', go: [P(1730, 426, { click: false, wait: 1100 }), P(212, 428, { click: false, wait: 1300 })], hold: 1200 },
+    { f: 'policies', sc: 'p', cap: 'Policies: track and issue documents', go: [P(1730, 426, { click: false, wait: 1100 }), P(212, 428, { click: false, wait: 1300 })], hold: 1200 },
   ];
   const POSTER = Math.max(0, STEPS.findIndex((s) => s.poster));
 
@@ -230,16 +230,24 @@
   stage.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? pause(true) : play(); } });
   window.addEventListener('resize', render);
   const fsBtn = root.querySelector('.proto__fs');
-  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root;
-  if (fsBtn && (root.requestFullscreen || root.webkitRequestFullscreen)) {
+  const nativeFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root || root.classList.contains('is-fs');
+  if (fsBtn) {
     fsBtn.hidden = false;
+    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    /* iPhones can't full-screen a page element, so there the player fills the screen itself (and turns sideways when held upright) */
+    const setPseudo = (on) => { root.classList.toggle('is-fs', on); document.documentElement.classList.toggle('fs-lock', on); onFs(); };
     const toggleFs = () => {
-      if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (!nativeFs) { setPseudo(!root.classList.contains('is-fs')); return; }
+      if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); try { screen.orientation.unlock(); } catch (e) {} }
+      else {
+        const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+        if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => setPseudo(true));
+      }
     };
     fsBtn.addEventListener('click', toggleFs);
     stage.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') toggleFs(); });
-    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-fs')) setPseudo(false); });
     document.addEventListener('fullscreenchange', onFs);
     document.addEventListener('webkitfullscreenchange', onFs);
   }

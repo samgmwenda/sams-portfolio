@@ -133,23 +133,23 @@
      'b' body (scrolls), 'n' header and nav, 'f' footer buttons, 'p' a plain frame.
      `scroll` moves the dialog body (a number or 'max'); `click: false` is a hover only. */
   const STEPS = [
-    { n: '01', cap: 'Start from your avatar card', go: [{ x: 1343, y: 185 }] },
-    { n: '02', cap: 'Select your picture to edit it', go: [{ x: 634, y: 256 }] },
-    { n: '11', cap: 'No photo? Pick initials and a colour', go: [{ x: 783, y: 597 }] },
-    { n: '17', cap: 'Preview it, then add it to your profile', go: [{ x: 1002, y: 696 }] },
-    { n: '19', cap: 'Upload a picture instead', go: [{ x: 338, y: 690 }] },
-    { n: '13', cap: 'Choose a file from your device', go: [{ x: 1163, y: 655 }] },
+    { n: '01', cap: 'Start at your avatar', go: [{ x: 1343, y: 185 }] },
+    { n: '02', cap: 'Click your picture to edit it', go: [{ x: 634, y: 256 }] },
+    { n: '11', cap: 'No photo? Use your initials and a colour', go: [{ x: 783, y: 597 }] },
+    { n: '17', cap: 'Preview it, then add it', go: [{ x: 1002, y: 696 }] },
+    { n: '19', cap: 'Or upload a picture', go: [{ x: 338, y: 690 }] },
+    { n: '13', cap: 'Choose a file', go: [{ x: 1163, y: 655 }] },
     { n: '14', cap: 'Crop and zoom, then add it', go: [{ x: 1002, y: 696 }] },
-    { n: '03', cap: 'Add your pronouns, or pick an example', go: [{ x: 716, y: 520, z: 'b', swap: '03b' }], dwell: 700 },
-    { n: '04', cap: 'Add pronunciation to your profile: record it in one click', pre: { scroll: 'max', dur: 1500 }, go: [{ x: 581, y: 699, z: 'b', swap: '05r' }, { at: 'recEnd' }] },
-    { n: '05', cap: 'Say your name, up to 10 seconds. Stop when you are done', scroll0: 'max', go: [], dwell: 700 },
-    { n: '06', cap: 'Saved. Play it back, retake it or delete it any time', scroll0: 'max', go: [{ x: 364, y: 194, z: 's' }] },
-    { n: '09', cap: 'About: bio, skills, interests and more', go: [{ x: 800, y: 246, z: 's' }], dwell: 300 },
-    { n: '09', cap: 'Fill in as much or as little as you like', pre: { dur: 8600, pans: [[3500, 4500, 460], [5600, 6500, 'max']], fill: true }, go: [{ x: 397, y: 227, z: 's' }] },
-    { n: '10', cap: 'Data and privacy, in plain language', go: [{ x: 620, y: 520, z: 'b', click: false }, { x: 370, y: 162, z: 's', swap: 'c1' }] },
-    { n: 'c1', cap: 'Contact: email, phone, assistants and work info', go: [], dwell: 1600 },
-    { n: 'c1', cap: 'Pick an assistant from your directory', pre: { scroll: 480, dur: 1500 }, go: [{ x: 760, y: 780, z: 'b', swap: 'c1b' }, { x: 640, y: 911, z: 'b', swap: 'c1c' }, { x: 1031, y: 696, z: 's' }] },
-    { n: '21', cap: 'Saved. Your profile is updated everywhere', go: [], dwell: 2600 },
+    { n: '03', cap: 'Add your pronouns', go: [{ x: 716, y: 520, z: 'b', swap: '03b' }], dwell: 700 },
+    { n: '04', cap: 'Record how to say your name in one click', pre: { scroll: 'max', dur: 1500 }, go: [{ x: 581, y: 699, z: 'b', swap: '05r' }, { at: 'recEnd' }] },
+    { n: '05', cap: 'Say your name (up to 10 seconds)', scroll0: 'max', go: [], dwell: 700 },
+    { n: '06', cap: 'Saved. Play it back or redo it anytime', scroll0: 'max', go: [{ x: 364, y: 194, z: 's' }] },
+    { n: '09', cap: 'Tell people about you: bio, skills, interests', go: [{ x: 800, y: 246, z: 's' }], dwell: 300 },
+    { n: '09', cap: 'Share as much or as little as you like', pre: { dur: 8600, pans: [[3500, 4500, 460], [5600, 6500, 'max']], fill: true }, go: [{ x: 397, y: 227, z: 's' }] },
+    { n: '10', cap: 'Privacy, in plain language', go: [{ x: 620, y: 520, z: 'b', click: false }, { x: 370, y: 162, z: 's', swap: 'c1' }] },
+    { n: 'c1', cap: 'Contact details and work info', go: [], dwell: 1600 },
+    { n: 'c1', cap: 'Pick an assistant from the directory', pre: { scroll: 480, dur: 1500 }, go: [{ x: 760, y: 780, z: 'b', swap: 'c1b' }, { x: 640, y: 911, z: 'b', swap: 'c1c' }, { x: 1031, y: 696, z: 's' }] },
+    { n: '21', cap: 'Saved, and updated everywhere', go: [], dwell: 2600 },
   ];
 
   /* original frame coordinates -> screen coordinates (1366 x 768) */
@@ -383,16 +383,24 @@
   stage.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? pause(true) : play(); } });
   window.addEventListener('resize', render);
   const fsBtn = root.querySelector('.proto__fs');
-  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root;
-  if (fsBtn && (root.requestFullscreen || root.webkitRequestFullscreen)) {
+  const nativeFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root || root.classList.contains('is-fs');
+  if (fsBtn) {
     fsBtn.hidden = false;
+    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    /* iPhones can't full-screen a page element, so there the player fills the screen itself (and turns sideways when held upright) */
+    const setPseudo = (on) => { root.classList.toggle('is-fs', on); document.documentElement.classList.toggle('fs-lock', on); onFs(); };
     const toggleFs = () => {
-      if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (!nativeFs) { setPseudo(!root.classList.contains('is-fs')); return; }
+      if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); try { screen.orientation.unlock(); } catch (e) {} }
+      else {
+        const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+        if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => setPseudo(true));
+      }
     };
     fsBtn.addEventListener('click', toggleFs);
     stage.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') toggleFs(); });
-    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-fs')) setPseudo(false); });
     document.addEventListener('fullscreenchange', onFs);
     document.addEventListener('webkitfullscreenchange', onFs);
   }

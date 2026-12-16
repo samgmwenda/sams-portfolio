@@ -38,33 +38,33 @@
   /* tr: how the screen arrives: a real scroll (with dy) or, by default, a straight cut.
      go: where the cursor goes; pre waits on the spot before the click, click:false only moves. */
   const STEPS = [
-    { f: 'metab', cap: 'Start from the Me tab, right beside Home and Organization', go: [C(1330, 160)], hold: 200 },
-    { f: 'landA', cap: 'Me opens on a weekly spotlight of suggestions shaped around Alice and her goals', poster: true,
+    { f: 'metab', cap: 'Start on the Me tab', go: [C(1330, 160)], hold: 200 },
+    { f: 'landA', cap: 'Me opens with a weekly spotlight shaped around Alice\'s goals', poster: true,
       go: [C(1332, 583), C(533, 583)], car: [{ c: 0, d: 650, dir: 1 }, { c: 1, d: 650, dir: -1 }], hold: 700 },
-    { f: 'landA', cap: 'Curate your goals to steer what Copilot recommends',
+    { f: 'landA', cap: 'Curate your goals to steer Copilot\'s suggestions',
       go: [C(1255, 866), C(771, 600, { pre: 800 }), C(1071, 702)],
       ov: { x: 427, y: 117, w: 734, dim: true, st: [['goals_a', 'c', 0], ['goals_h', 'a', 1], ['goals', 'c', 1]], off: ['c', 2] }, hold: 1800 },
-    { f: 'landC', cap: 'Each goal tracks its progress, with a next step to match', tr: 'scroll', dy: 544, trd: 1000, go: [C(1225, 682, { click: false, wait: 900 })], hold: 200 },
-    { f: 'landC', cap: 'Back on Me, switch to Strengthen profile', go: [C(728, 310)], hold: 120 },
-    { f: 'landD', cap: 'A tracker keeps profile completion in view', hold: 1800 },
-    { f: 'strength', cap: 'Suggested steps, with quick wins one click away', tr: 'scroll', dy: -200, trd: 800, go: [C(1064, 375)], hold: 120 },
-    { f: 'coach1', cap: 'One click adds her photo from LinkedIn', tr: 'scroll', dy: -344, trd: 900,
+    { f: 'landC', cap: 'Each goal tracks progress and suggests a next step', tr: 'scroll', dy: 544, trd: 1000, go: [C(1225, 682, { click: false, wait: 900 })], hold: 200 },
+    { f: 'landC', cap: 'Switch to Strengthen profile', go: [C(728, 310)], hold: 120 },
+    { f: 'landD', cap: 'A tracker shows how complete your profile is', hold: 1800 },
+    { f: 'strength', cap: 'Suggested steps, with quick wins', tr: 'scroll', dy: -200, trd: 800, go: [C(1064, 375)], hold: 120 },
+    { f: 'coach1', cap: 'One click adds her LinkedIn photo', tr: 'scroll', dy: -344, trd: 900,
       fx: [{ k: 'coach2', r: [519, 126, 122, 115], t0: 800 }, { k: 'coach2', r: [880, 370, 490, 400], t0: 1000 }, { k: 'coach2', r: [684, 898, 96, 32], t0: 1300 }], hold: 2500 },
-    { f: 'coach2', cap: 'Her tracker moves on, and the next recommendation takes its place', hold: 1800 },
-    { f: 'strengthU', cap: 'Want to adjust it? Edit the photo from the suggestion', tr: 'scroll', dy: 344, trd: 800, go: [C(1283, 650)], hold: 140 },
-    { f: 'chatB', cap: 'Copilot opens a chat beside the profile to edit the photo', th: { L: ['a'], S: [0, 0] }, go: [C(335, 770)], hold: 120 },
-    { f: 'photo', cap: 'Smart edit tools refine the photo right in chat', th: { L: ['a', 'b'], S: [0, 384], d: 800 }, go: [C(456, 345, { click: false, wait: 1100 }), C(335, 770)], hold: 120 },
+    { f: 'coach2', cap: 'Her tracker updates and the next step appears', hold: 1800 },
+    { f: 'strengthU', cap: 'Want to tweak it? Edit the photo right there', tr: 'scroll', dy: 344, trd: 800, go: [C(1283, 650)], hold: 140 },
+    { f: 'chatB', cap: 'Copilot opens a chat to edit the photo', th: { L: ['a'], S: [0, 0] }, go: [C(335, 770)], hold: 120 },
+    { f: 'photo', cap: 'Smart edit tools refine it in chat', th: { L: ['a', 'b'], S: [0, 384], d: 800 }, go: [C(456, 345, { click: false, wait: 1100 }), C(335, 770)], hold: 120 },
     { f: 'chatC', cap: 'Or ask for different styles', th: { L: BASE, S: [384, 644.7], d: 650 }, hold: 800 },
     { f: 'chatA', th: { L: [...BASE, 'd'], S: [644.7, 650], d: 300 }, hold: 1100 },
-    { f: 'rt1', cap: 'Three styles to choose from: studio, professional or artistic', th: { L: [...BASE, 'e'], S: [650, 815.3], d: 750 }, go: [C(513, 585)], hold: 120 },
-    { f: 'rt2', cap: 'She picks artistic and adds it to her profile', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, go: [C(540, 697)], hold: 120 },
+    { f: 'rt1', cap: 'Pick a style: studio, professional or artistic', th: { L: [...BASE, 'e'], S: [650, 815.3], d: 750 }, go: [C(513, 585)], hold: 120 },
+    { f: 'rt2', cap: 'She picks artistic and adds it', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, go: [C(540, 697)], hold: 120 },
     { f: 'rt3', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, fx: [{ k: 'rt4', r: [671, 94, 122, 123], t0: 900 }], hold: 1800 },
-    { f: 'rt4', cap: 'The photo updates in real time. Next, the bio', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, go: [C(320, 826)], type: { c: 0, delay: 350 }, hold: 3100 },
-    { f: 'rt5', cap: 'Copilot drafts a new bio, and one click adds it', th: { L: [...BASE, 'e', 'f', 'g2'], S: [815.3, 1360], d: 800 }, go: [C(140, 603)], hold: 120 },
+    { f: 'rt4', cap: 'Her photo updates instantly. Now the bio', th: { L: [...BASE, 'e', 'f'], S: [815.3, 815.3] }, go: [C(320, 826)], type: { c: 0, delay: 350 }, hold: 3100 },
+    { f: 'rt5', cap: 'Copilot drafts a bio, one click adds it', th: { L: [...BASE, 'e', 'f', 'g2'], S: [815.3, 1360], d: 800 }, go: [C(140, 603)], hold: 120 },
     { f: 'rt6', th: { L: [...BASE, 'e', 'f', 'g1'], S: [1360, 1360] }, hold: 1100 },
-    { f: 'rt7', cap: 'The bio updates alongside the chat', th: { L: [...BASE, 'e', 'f', 'g2'], S: [1360, 1360] }, go: [C(326, 772)], hold: 120 },
-    { f: 'rt8', cap: 'Then it suggests what to showcase next, like her recent promotion', th: { L: [...BASE, 'e', 'f', 'g2'], S: [1360, 1360] }, go: [C(199, 74)], hold: 120 },
-    { f: 'coach3', cap: 'Back on Me, her profile is at 80%. View profile shows what colleagues see', go: [C(1289, 222)],
+    { f: 'rt7', cap: 'The bio updates beside the chat', th: { L: [...BASE, 'e', 'f', 'g2'], S: [1360, 1360] }, go: [C(326, 772)], hold: 120 },
+    { f: 'rt8', cap: 'Next, it suggests what to showcase, like her promotion', th: { L: [...BASE, 'e', 'f', 'g2'], S: [1360, 1360] }, go: [C(199, 74)], hold: 120 },
+    { f: 'coach3', cap: 'Her profile is at 80%. View profile shows what colleagues see', go: [C(1289, 222)],
       ov: { x: 324, y: 28, w: 952, dim: true, st: [['updated', 'c', 0]], off: 'end' }, hold: 3400 },
   ];
   const POSTER = Math.max(0, STEPS.findIndex((s) => s.poster));
@@ -337,16 +337,24 @@
   stage.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? pause(true) : play(); } });
   window.addEventListener('resize', render);
   const fsBtn = root.querySelector('.proto__fs');
-  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root;
-  if (fsBtn && (root.requestFullscreen || root.webkitRequestFullscreen)) {
+  const nativeFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  const fsOn = () => document.fullscreenElement === root || document.webkitFullscreenElement === root || root.classList.contains('is-fs');
+  if (fsBtn) {
     fsBtn.hidden = false;
+    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    /* iPhones can't full-screen a page element, so there the player fills the screen itself (and turns sideways when held upright) */
+    const setPseudo = (on) => { root.classList.toggle('is-fs', on); document.documentElement.classList.toggle('fs-lock', on); onFs(); };
     const toggleFs = () => {
-      if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (!nativeFs) { setPseudo(!root.classList.contains('is-fs')); return; }
+      if (fsOn()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); try { screen.orientation.unlock(); } catch (e) {} }
+      else {
+        const p = (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+        if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => setPseudo(true));
+      }
     };
     fsBtn.addEventListener('click', toggleFs);
     stage.addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') toggleFs(); });
-    const onFs = () => { fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'View the walkthrough full screen'); requestAnimationFrame(render); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('is-fs')) setPseudo(false); });
     document.addEventListener('fullscreenchange', onFs);
     document.addEventListener('webkitfullscreenchange', onFs);
   }

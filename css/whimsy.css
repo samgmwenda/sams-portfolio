@@ -562,3 +562,7 @@ a, a *, button, button *, summary, label, select, [role="button"], .btn, .btn *,
 
 /* footer sign-off: small, sentence case */
 .rd-foot__row { font-size: .8rem; letter-spacing: 0; text-transform: none; }
+
+/* phones: the case-study tag shrinks to just the project status */
+.eb-status { display: none; }
+@media (max-width: 700px) { .eb-full { display: none; } .eb-status { display: inline; } }
