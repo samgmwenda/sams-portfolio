@@ -21,8 +21,8 @@
 .big5__tag { position: absolute; left: 9rem; bottom: 2.7rem; display: flex; flex-direction: row; align-items: center; gap: 0; white-space: nowrap; width: max-content; transform: rotate(-3deg); opacity: 0; transition: opacity .5s ease .5s; }
 .big5.is-ready .big5__tag { opacity: 1; }
 .big5__txt { display: block; text-align: left; font-family: var(--note, var(--hand)); font-size: 1.45rem; line-height: 1; color: var(--ink-2); }
-.big5__txt i { display: block; margin-top: .28rem; font-style: normal; font-family: var(--body); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #cf8f7c; }
-.big5__arrow { flex: none; order: -1; width: 82px; height: 41px; margin: 0 .4rem 0 0; fill: none; stroke: #d98f78; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.big5__txt i { display: block; margin-top: .28rem; font-style: normal; font-family: var(--body); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #6a9254; }
+.big5__arrow { flex: none; order: -1; width: 82px; height: 41px; margin: 0 .4rem 0 0; fill: none; stroke: #8fb078; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .big5__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* narrow screens have no white space beside the card, so the animal and its label sit just below it */

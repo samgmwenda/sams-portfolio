@@ -12,7 +12,7 @@
   --espresso: #493a36;       /* text and headings */
 
   /* supporting colours: cream stays dominant, these are used selectively */
-  --terracotta: #e77b5d;     /* highlights, emphasis, the name */
+  --terracotta: #6a9254;     /* highlights, emphasis, the name: a deepened savannah sage that reads on cream */
   --powder: #d9eaf0;         /* tags, accents, the footer */
   --sage: #a8c58e;           /* illustration and decorative detail */
   --gold: #e9b65f;           /* small highlights */
@@ -20,16 +20,16 @@
   --lavender: #cdbbd8;       /* the occasional accent */
 
   /* buttons */
-  --btn-primary: #efa58f;
-  --btn-primary-hi: #e8917a;
-  --btn-primary-edge: #d98569;
-  --btn-primary-edge-hi: #cc7358;
+  --btn-primary: #a8c58e;
+  --btn-primary-hi: #97b97b;
+  --btn-primary-edge: #84a76a;
+  --btn-primary-edge-hi: #6f9459;
   --btn-second-edge: #cbbbaa;
   --btn-second-edge-hi: #b5a493;
   --btn-pale-blue: #e4f0f5;
   --btn-radius: 12px;
-  --btn-shadow: 0 3px 10px -6px rgba(150, 80, 55, .55);
-  --btn-shadow-hi: 0 8px 16px -10px rgba(150, 80, 55, .6);
+  --btn-shadow: 0 3px 10px -6px rgba(70, 105, 55, .5);
+  --btn-shadow-hi: 0 8px 16px -10px rgba(70, 105, 55, .55);
 
   /* the older tokens now read from the palette above */
   --paper: var(--cream);
@@ -43,7 +43,7 @@
   --shade: rgba(110, 82, 70, .3);
   --name: var(--terracotta);
   --accent: var(--terracotta);
-  --accent-deep: #c4573b;
+  --accent-deep: #4f7340;
   --coral: var(--btn-primary);
   --cobalt: var(--powder);
   --pink: var(--blush);
@@ -74,7 +74,7 @@ html, body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.
   transform: translateY(-2px); box-shadow: var(--btn-shadow-hi);
 }
 :is(.btn--solid, .rd-more, .s-pill--solid, .sb-open):not(#sys):active {
-  transform: translateY(0) scale(.985); box-shadow: 0 1px 3px -2px rgba(150, 80, 55, .6); transition-duration: .08s;
+  transform: translateY(0) scale(.985); box-shadow: 0 1px 3px -2px rgba(70, 105, 55, .6); transition-duration: .08s;
 }
 
 /* ── 2. Secondary: supporting actions ──────────────────────────────────── */
@@ -188,3 +188,6 @@ html, body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.
   .bt__cap .bt__meta > span:nth-child(2)::after { content: none; }
   .bt__cap .bt__meta > .bt__st { flex-basis: 100%; }
 }
+
+/* the key phrases in the home bio */
+.wh-intro b { font-weight: 700; color: var(--espresso); }
