@@ -125,16 +125,15 @@
 @media (max-width: 700px) { .sb-fl:nth-of-type(n+7) { display: none; } .sb-tree { width: calc(var(--hv) * 1.1vh * .9); } }
 
 /* leaving: the cover clears through red-earth dust kicked up by the jeeps */
-.sb-cover.is-leaving { pointer-events: none; -webkit-mask-image: none; mask-image: none; animation: sbDustOut .4s ease-out 1.55s forwards; }
+.sb-cover.is-leaving { pointer-events: none; -webkit-mask-image: none; mask-image: none; animation: none; will-change: transform, clip-path; }
 @keyframes sbDustOut { from { opacity: 1; } to { opacity: 0; } }
-body.sb-reveal > main, body.sb-reveal > .site-nav { animation: sbRise .95s cubic-bezier(.22, .7, .25, 1) 1s both; }
+body.sb-reveal > main, body.sb-reveal > .site-nav { animation: none; }
 /* small trail puffs behind the jeeps while they drive */
 .sb-trail { position: absolute; z-index: 26; pointer-events: none; width: var(--s); aspect-ratio: 1.3; margin: calc(var(--s) * -.35) 0 0 calc(var(--s) * -.5); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(250, 230, 198, .9) 0, rgba(246, 218, 182, .5) 45%, rgba(244, 214, 176, 0) 72%); filter: blur(2.5px); opacity: 0; animation: sbTrail 2.6s ease-out forwards; }
 /* light dust thrown up while the camera drives off */
 .sb-dust { position: absolute; z-index: 90; pointer-events: none; width: var(--s); aspect-ratio: 1.5; margin: calc(var(--s) * -.33) 0 0 calc(var(--s) * -.5); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(250, 232, 204, .62) 0, rgba(246, 222, 188, .3) 48%, rgba(244, 216, 180, 0) 72%); filter: blur(5px); opacity: 0; animation: sbDust 1.05s ease-out both; }
 @keyframes sbDust { 0% { opacity: 0; transform: translate(0, 0) scale(.35); } 30% { opacity: .75; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.7); } }
 @keyframes sbTrail { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 20% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--dx), -18px) scale(1.5); } }
-@media (prefers-reduced-motion: reduce) { .sb-cover.is-leaving { animation-duration: 1s; animation-delay: .1s; } }
 
 .sb-cover.is-running .sb-title, .sb-cover.is-running .sb-open, .sb-cover.is-running .sb-hint { opacity: 0; transition: opacity .3s ease; }
 
@@ -153,16 +152,13 @@ html.sb-lock, html.sb-lock body { overflow: hidden; overscroll-behavior: none; }
 
 /* the landscape melts into the warm cream of the homepage as the camera nears the horizon */
 .sb-cover::after { display: block; content: ""; position: absolute; inset: 0; z-index: 95; background: var(--paper, #fbf5ea); opacity: 0; pointer-events: none; }
-.sb-cover.is-running::after { animation: sbWash .8s ease-in-out .85s forwards; }
 @keyframes sbWash { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sbRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 .sb-tree.is-flip { scale: none; }
 .sb-tree.is-flip use { transform: translateX(300px) scaleX(-1); }
 .sb-cover.is-running .sb-title, .sb-cover.is-running .sb-sub, .sb-cover.is-running .sb-open, .sb-cover.is-running .sb-hint { opacity: 0; transition: opacity .35s ease; }
 @media (prefers-reduced-motion: reduce) {
-  .sb-cover.is-running::after { animation-duration: 1s; animation-delay: .2s; }
-  .sb-cover.is-leaving { animation: sbDustOut .5s ease-out 1.15s forwards; }
-  body.sb-reveal > main, body.sb-reveal > .site-nav { animation: sbFade .8s ease .55s both; }
+  body.sb-reveal > main, body.sb-reveal > .site-nav { animation: sbFade .8s ease .2s both; }
   @keyframes sbFade { from { opacity: 0; } to { opacity: 1; } }
 }
 
@@ -176,3 +172,15 @@ html.sb-on .site-nav__links a[aria-current] { background: transparent; border-co
 html.sb-on .site-nav__links a:hover { background: rgba(255, 255, 255, .28); }
 html.sb-on .site-nav__cta { background: transparent; color: rgba(74, 58, 54, .8); border: 1.5px solid rgba(98, 68, 60, .22); box-shadow: none; text-shadow: 0 0 10px rgba(255, 246, 228, .9); }
 html.sb-on .site-nav__toggle { background: rgba(74, 58, 54, .55); }
+
+/* the nudge at the bottom of the opening screen: a small, blinking "Selected work" over a double chevron */
+.sb-cue { position: absolute; z-index: 92; left: 50%; bottom: clamp(.9rem, 4vh, 2rem); margin: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: .25rem; color: rgba(73, 58, 54, .92); font-family: var(--body); font-size: .88rem; font-weight: 600; letter-spacing: .02em; line-height: 1; text-shadow: 0 0 8px rgba(255, 246, 228, .95), 0 0 16px rgba(255, 246, 228, .8); pointer-events: none; animation: sbTwinkle 3.8s ease-in-out infinite; transition: opacity .3s ease; }
+.sb-cue svg { width: 22px; height: 17px; filter: drop-shadow(0 0 4px rgba(255, 246, 228, .9)); }
+@keyframes sbTwinkle { 0%, 100% { opacity: .72; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 5px rgba(255, 226, 150, .95)); } }
+.sb-cover.is-running .sb-cue { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .sb-cue { animation-duration: 6s; } }
+
+/* the binocular window the intro looks through while it zooms to and from the binoculars: two circles that grow, merge and open out to the full screen */
+.sb-iris { display: contents; }
+.sb-iris.is-iris { display: block; position: fixed; inset: 0; z-index: 400; will-change: clip-path; pointer-events: none; }
+.sb-iris.is-iris > .sb-cover { will-change: transform, filter; }

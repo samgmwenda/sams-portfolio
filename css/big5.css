@@ -39,3 +39,12 @@
 }
 @media (max-width: 360px) { .big5__tag { left: 8.8rem; } .big5__txt { font-size: 1.15rem; } .big5__arrow { width: 46px; height: 23px; } }
 @media (prefers-reduced-motion: reduce) { .big5__a, .big5__a.is-on { transition-duration: .01s; transition-delay: 0s; } .big5__a.is-on svg { animation: none; } }
+
+/* in the footer the animals pop in from the left edge of their own spot, with the label beside them */
+.big5--foot .big5__stage { clip-path: inset(-60px -600px -60px 0); }
+.big5.big5--foot { margin-top: 1.8rem; }
+@media (min-width: 1001px) {
+  .rd-foot { position: relative; }
+  .big5.big5--foot { position: absolute; z-index: 3; left: auto; right: clamp(1.5rem, 9vw, 9rem); bottom: 4.2rem; margin: 0; }
+  .big5--foot .big5__a.is-on, .big5--foot:not(.is-ready) .big5__a.is-on { transform: translateX(0); }
+}

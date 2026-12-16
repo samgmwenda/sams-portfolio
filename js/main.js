@@ -335,25 +335,82 @@
   frame();
 })();
 
-/* sketchbook cover: scroll, swipe, click or Enter turns the page and unlocks the site */
+/* sketchbook cover: scroll, swipe, click or Enter pulls the intro into the binoculars; scrolling back up at the very top zooms out of them again */
 (function () {
   var cover = document.querySelector('[data-cover]');
   if (!cover) return;
   var root = document.documentElement;
-  if (!root.classList.contains('sb-on')) { cover.remove(); return; }
+  var shown = root.classList.contains('sb-on');          /* the intro is up */
   var btn = cover.querySelector('[data-cover-open]');
-  var done = false, y0 = null, pendingHash = '';
+  var busy = false, y0 = null, fromTop = false, pendingHash = '', readyAt = 0, lastWheel = 0, token = 0;
+  var reduceNow = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  var top = function () { root.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); root.style.scrollBehavior = ''; };
+  var iris = cover.parentNode && cover.parentNode.classList && cover.parentNode.classList.contains('sb-iris') ? cover.parentNode : null;
+  var clearAnims = function () {
+    cover.getAnimations().forEach(function (a) { a.cancel(); });
+    if (iris) { iris.getAnimations().forEach(function (a) { a.cancel(); }); iris.classList.remove('is-iris'); cover.style.transformOrigin = ''; }
+  };
+  /* One camera move drives everything. The intro is what you see through BOTH lenses of the binoculars, like a real pair: one continuous scene, framed by two circles.
+     Pulling back, the two circles first close in on the full-screen intro (an iris), then the whole picture and the page behind it pull back together until the circles sit on the lenses. Pushing in is the same move reversed.
+     The circles never grow past the intro's own edges while it is shrinking, so no straight edge or corner is ever cut into view. The openings are a clip-path on the outer layer (in screen space); the camera is a transform on the intro. */
+  var DUR = 2300, T1 = .3;
+  function plan() {
+    var L = document.querySelector('.bino__lens--l'), R = document.querySelector('.bino__lens--r'), page = document.querySelector('body > main');
+    if (!L || !R || !page || !cover.animate || !iris) return null;
+    var a = L.getBoundingClientRect(), b = R.getBoundingClientRect(), pr = page.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    if (a.width < 4) return null;
+    var r0 = (a.width + b.width) / 4, Lx = a.left + a.width / 2, Ly = a.top + a.height / 2, Rx = b.left + b.width / 2, Ry = b.top + b.height / 2;
+    var Cx = (Lx + Rx) / 2, Cy = (Ly + Ry) / 2, span = Math.hypot(Rx - Lx, Ry - Ly) + 2 * r0;
+    var K = Math.max(W / (1.4 * span), 2.2);                /* how big the intro is relative to the lenses when it fills the screen */
+    var Ux = W * .43, Uy = H * .6;                          /* the part of the intro that lands in the middle of the lenses: waterhole on the left, skyline on the right */
+    var uL = { x: Ux + K * (Lx - Cx), y: Uy + K * (Ly - Cy) }, uR = { x: Ux + K * (Rx - Cx), y: Uy + K * (Ry - Cy) };
+    var ru = K * r0, Rf = ru, R1 = Infinity;
+    [uL, uR].forEach(function (c) { R1 = Math.min(R1, c.x, c.y, W - c.x, H - c.y); });
+    R1 = Math.max(ru * 1.05, R1 - 3);                       /* the biggest pair of circles that still sit inside the intro */
+    var mx = (uL.x + uR.x) / 2;
+    [[0, 0], [W, 0], [0, H], [W, H], [mx, 0], [mx, H]].forEach(function (q) { Rf = Math.max(Rf, Math.min(Math.hypot(q[0] - uL.x, q[1] - uL.y), Math.hypot(q[0] - uR.x, q[1] - uR.y))); });
+    return { page: page, W: W, H: H, K: K, Cx: Cx, Cy: Cy, Ux: Ux, Uy: Uy, ru: ru, R1: R1, Rf: Rf * 1.03, uL: uL, uR: uR, ox: Cx - pr.left, oy: Cy - pr.top };
+  }
+  function sm(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
+  function ease(q) { return q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; }
+  function circ(x, y, r) { return 'M' + (x - r).toFixed(1) + ' ' + y.toFixed(1) + 'a' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 0 ' + (2 * r).toFixed(1) + ' 0a' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 0 ' + (-2 * r).toFixed(1) + ' 0Z'; }
+  /* tt runs 0 (intro fills the screen) to 1 (intro in the two lenses): first the iris closes, then the camera pulls back */
+  function flight(P, reverse) {
+    var N = 72, ik = [], ck = [], pk = [];
+    for (var i = 0; i <= N; i++) {
+      var o = +(i / N).toFixed(4), tt = reverse ? 1 - i / N : i / N;
+      var pp = ease(Math.max(0, (tt - T1) / (1 - T1))), g = sm((pp - .3) / .65), sc = Math.pow(P.K, -pp), ps = Math.pow(P.K, 1 - pp);
+      var Ru = tt < T1 ? P.Rf + (P.R1 - P.Rf) * sm(tt / T1) : P.R1 * Math.pow(P.ru / P.R1, pp);
+      var ox = (P.Cx - P.Ux) * pp, oy = (P.Cy - P.Uy) * pp;
+      var lx = P.Ux + sc * (P.uL.x - P.Ux) + ox, ly = P.Uy + sc * (P.uL.y - P.Uy) + oy, rx = P.Ux + sc * (P.uR.x - P.Ux) + ox, ry = P.Uy + sc * (P.uR.y - P.Uy) + oy, rr = sc * Ru;
+      ik.push({ offset: o, clipPath: 'path("' + circ(lx, ly, rr) + circ(rx, ry, rr) + '")' });
+      ck.push({ offset: o, transform: 'translate3d(' + ox.toFixed(2) + 'px, ' + oy.toFixed(2) + 'px, 0) scale(' + sc.toFixed(5) + ')', filter: 'grayscale(' + g.toFixed(3) + ')' });
+      pk.push({ offset: o, transform: 'translate3d(' + ((P.Ux - P.Cx) * (1 - pp)).toFixed(2) + 'px, ' + ((P.Uy - P.Cy) * (1 - pp)).toFixed(2) + 'px, 0) scale(' + ps.toFixed(5) + ')' });
+    }
+    cover.style.transformOrigin = P.Ux.toFixed(1) + 'px ' + P.Uy.toFixed(1) + 'px';
+    iris.classList.add('is-iris');
+    P.page.style.transformOrigin = P.ox.toFixed(1) + 'px ' + P.oy.toFixed(1) + 'px';
+    P.page.style.willChange = 'transform';
+    var opt = { duration: DUR, easing: 'linear', fill: 'forwards' };
+    iris.animate(ik, opt);
+    var c = cover.animate(ck, opt);
+    var pa = P.page.animate(pk, { duration: DUR, easing: 'linear' });
+    var done = function () { P.page.style.transformOrigin = ''; P.page.style.willChange = ''; };
+    pa.finished.then(done, done);
+    return c.finished;
+  }
+  var clearPage = function () { var p = document.querySelector('body > main'); if (p) { p.getAnimations().forEach(function (a) { a.cancel(); }); p.style.transformOrigin = ''; } };
   function open() {
-    if (done) return;
-    done = true;
+    if (!shown || busy) return;
+    shown = false; busy = true;
+    var my = ++token;
     try { cover.dispatchEvent(new CustomEvent('sb:open')); } catch (e) {}
-    cover.classList.add('is-leaving');
+    cover.classList.add('is-running', 'is-leaving');
     document.body.classList.add('sb-reveal');
-    setTimeout(function () { document.body.classList.remove('sb-reveal'); }, 2400);
+    setTimeout(function () { document.body.classList.remove('sb-reveal'); }, 2700);
     cover.setAttribute('aria-hidden', 'true');
     root.classList.remove('sb-on');
     /* park the page at the top of the bio while the cover clears, so leftover wheel or swipe momentum can't carry it down to the case studies */
-    var top = function () { root.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); root.style.scrollBehavior = ''; };
     top();
     root.classList.add('sb-lock');
     var lastW = performance.now(), swallow = function (e) { lastW = performance.now(); e.preventDefault(); };
@@ -361,32 +418,76 @@
     var release = function () {
       if (performance.now() - lastW < 250) { setTimeout(release, 100); return; }   /* the flick is still going: keep holding */
       top(); root.classList.remove('sb-lock'); removeEventListener('wheel', swallow);
-      if (pendingHash) { var tg = document.querySelector(pendingHash); if (tg) tg.scrollIntoView(); }
+      if (pendingHash) { var tg = document.querySelector(pendingHash); if (tg) tg.scrollIntoView(); pendingHash = ''; }
     };
-    setTimeout(release, 2300);
-    removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey); removeEventListener('touchstart', onTs); removeEventListener('touchmove', onTm);
-    var gone = function () { cover.remove(); };
-    cover.addEventListener('animationend', function (e) { if (e.target === cover) gone(); });
-    setTimeout(gone, 2400);
+    setTimeout(release, 2700);
+    var finish = function () {
+      if (my !== token || shown) return;
+      clearAnims(); clearPage(); cover.classList.remove('is-leaving', 'is-running'); busy = false; readyAt = performance.now() + 150;
+    };
+    setTimeout(finish, 3200);
+    /* pull back: the intro becomes the view through the left lens, and the page around it settles to normal */
+    var P = reduceNow() ? null : plan();
+    if (cover.animate) {
+      var fade = function () { cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduceNow() ? 700 : 220, easing: 'ease-out', fill: 'forwards' }).finished.then(finish, finish); };
+      if (P) flight(P, false).then(fade, fade); else fade();
+    } else finish();
     var h1 = document.querySelector('.wh-hero h1'); if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
   }
-  function onWheel(e) { if (Math.abs(e.deltaY) > 4) open(); }
-  function onKey(e) { if (e.target.closest && e.target.closest('[data-cover-sound]')) return; if (['Enter', ' ', 'ArrowDown', 'PageDown', 'Escape'].indexOf(e.key) > -1) { e.preventDefault(); open(); } }
-  function onTs(e) { y0 = e.touches[0].clientY; }
-  function onTm(e) { if (y0 !== null && Math.abs(e.touches[0].clientY - y0) > 14) open(); }
-  addEventListener('wheel', onWheel, { passive: true });
-  addEventListener('keydown', onKey);
-  addEventListener('touchstart', onTs, { passive: true });
-  addEventListener('touchmove', onTm, { passive: true });
+  /* scrolling up from the very top: the lens opens back out into the intro */
+  function reenter() {
+    if (shown || busy || performance.now() < readyAt || window.scrollY > 2) return;
+    shown = true; busy = true;
+    var my = ++token;
+    clearAnims(); clearPage();
+    cover.classList.remove('is-running', 'is-leaving');
+    document.body.classList.remove('sb-reveal');
+    root.classList.add('sb-on');
+    cover.setAttribute('aria-hidden', 'false');
+    try { cover.dispatchEvent(new CustomEvent('sb:show')); } catch (e) {}
+    var end = function () {
+      if (my !== token) return;
+      clearAnims(); clearPage(); busy = false;
+      if (btn) btn.focus({ preventScroll: true }); else { cover.setAttribute('tabindex', '-1'); cover.focus({ preventScroll: true }); }
+    };
+    setTimeout(end, 2500);
+    var P = reduceNow() ? null : plan();
+    if (cover.animate && P) { cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); flight(P, true).then(end, end); }
+    else if (cover.animate) cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' }).finished.then(end, end);
+    else end();
+  }
+  var pull = 0, pullAt = 0;
+  addEventListener('wheel', function (e) {
+    var now = performance.now(), fresh = now - lastWheel > 180;     /* a fresh gesture, not momentum still rolling in from further down */
+    lastWheel = now;
+    if (shown) { if (Math.abs(e.deltaY) > 4) open(); return; }
+    if (e.deltaY >= 0 || window.scrollY > 2) { if (e.deltaY > 0 || now - pullAt > 500) pull = 0; return; }
+    /* at the very top and still scrolling up: either a fresh nudge, or enough upward travel to say "take me back" */
+    if (now - pullAt > 500) pull = 0;
+    pullAt = now; pull += -e.deltaY;
+    if ((fresh && -e.deltaY > 4) || pull >= 130) { pull = 0; reenter(); }
+  }, { passive: true });
+  addEventListener('keydown', function (e) {
+    if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable], [data-cover-sound]')) return;
+    if (shown) { if (['Enter', ' ', 'ArrowDown', 'PageDown', 'Escape'].indexOf(e.key) > -1) { e.preventDefault(); open(); } }
+    else if ((e.key === 'ArrowUp' || e.key === 'PageUp') && window.scrollY <= 2) reenter();
+  });
+  addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; fromTop = window.scrollY <= 2; }, { passive: true });
+  addEventListener('touchmove', function (e) {
+    if (y0 === null) return;
+    var d = e.touches[0].clientY - y0;
+    if (shown) { if (Math.abs(d) > 14) open(); }
+    else if (fromTop && d > 56) { y0 = null; reenter(); }
+  }, { passive: true });
   cover.addEventListener('click', function (e) { if (e.target.closest('[data-cover-sound]')) return; open(); });
   /* the nav sits above the intro: a link to this page's own sections turns the page first, then goes there */
   document.querySelectorAll('.site-nav a[href]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      if (done || !a.hash || a.pathname !== location.pathname) return;
+      if (!shown || !a.hash || a.pathname !== location.pathname) return;
       e.preventDefault(); e.stopPropagation(); pendingHash = a.hash; open();
     });
   });
-  if (btn) btn.focus({ preventScroll: true }); else { cover.setAttribute('tabindex', '-1'); cover.focus({ preventScroll: true }); }
+  if (shown) { if (btn) btn.focus({ preventScroll: true }); else { cover.setAttribute('tabindex', '-1'); cover.focus({ preventScroll: true }); } }
 })();
 
 /* video filmstrips: arrows, wheel, drag and keys, and the current frame always kept in view */
