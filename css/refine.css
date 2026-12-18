@@ -242,3 +242,13 @@ body.story .s-sec:not(#rf):last-child { padding-bottom: 0; margin-bottom: 0; }
   .bt .bt__cap em:not(#rf) { margin-top: .55rem; line-height: 1.5; }
   .bt .bt__cap .bt__meta:not(#rf) { margin-top: 1.3rem; padding-top: 1.2rem; gap: 1rem 1.2rem; }
 }
+
+/* footers: no grass, just a double wavy edge (pale wave behind a deeper one) over a plain green meadow */
+.rd-foot:not(#rf), .s-end:not(#rf) {
+  background-image: var(--grain), linear-gradient(#d3e8bd 0%, #c4e0a6 55%, #b3d494 100%);
+  background-size: 300px 300px, 100% 100%;
+}
+.rd-foot:not(#rf)::before, .s-end:not(#rf)::before {
+  top: -47px; height: 48px;
+  background: url("../assets/shapes/meadow-wave.svg") repeat-x left bottom / 800px 48px;
+}
