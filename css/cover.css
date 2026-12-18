@@ -190,3 +190,16 @@ html.sb-on .site-nav__toggle { background: rgba(74, 58, 54, .55); }
 .sb-iris { display: contents; }
 .sb-iris.is-iris { display: block; position: fixed; inset: 0; z-index: 400; will-change: clip-path; pointer-events: none; }
 .sb-iris.is-iris > .sb-cover { will-change: transform, filter; }
+
+/* phones: a minimal opening scene. One cropped, close-up watering hole with a single elephant, one big jeep on the track, a single tree and a few tufts; the rest is quiet sky and ground */
+@media (max-width: 700px) {
+  .sb-pond { left: -118vw; width: 165vw; bottom: calc(17 * var(--u)); }
+  .sb-pond .an--elephant { left: 88%; bottom: 5%; --h: 34 !important; }
+  .sb-pond .an--lion, .sb-pond .an--zebra-graze { display: none; }
+  .sb-scene > .an--elephant, .sb-scene > .an--giraffe + .an--giraffe, .sb-scene > .an--zebra-graze { display: none; }
+  .sb-tree--a, .sb-tree--d, .sb-sil { display: none; }
+  .sb-tree--c { left: 84vw !important; --hv: 30 !important; }
+  .sb-cl.k2, .sb-cl.k3 { display: none; }
+  .sb-tuft:not(:nth-child(9n)) { display: none; }
+  .sb-skyline { opacity: .55; }
+}

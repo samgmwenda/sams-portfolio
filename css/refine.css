@@ -207,10 +207,24 @@ body.story .s-sec:not(#rf):last-child { padding-bottom: 0; margin-bottom: 0; }
 .bt .bt__org .pula-mark { width: .72em; height: 1.1em; margin-right: .45em; }
 .bt .bt__dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: var(--sage); vertical-align: .08em; }
 .bt .bt__st--inc .bt__dot { background: var(--gold); }
-.bt:is(:hover, :focus-visible, .is-live) .bt__cap b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; text-decoration-color: var(--blush-deep); }
 @media (max-width: 700px) {
   .bt .bt__cap .bt__meta:not(#rf) { grid-template-columns: 1fr 1fr; }
   .bt .bt__meta > .bt__org { grid-column: 1; grid-row: 1; }
   .bt .bt__meta > .bt__st { grid-column: 2; grid-row: 1; }
   .bt .bt__meta > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* hover doodles: elephant, giraffe, lion and rhino peeking over the top edge of each thumbnail */
+.bt__ill { right: 8%; width: auto; }
+.bt-1 .bt__ill img { width: clamp(64px, 7vw, 100px); }
+.bt-2 .bt__ill img { width: clamp(44px, 4.6vw, 66px); }
+.bt-3 .bt__ill img { width: clamp(58px, 6.2vw, 88px); }
+.bt-4 .bt__ill img { width: clamp(66px, 7.2vw, 102px); }
+.bt .bt__ill { z-index: 0; }
+.bt:is(:hover, :focus-visible, .is-live) .bt__ill { transform: translateY(-97%) scale(1); }
+@media (max-width: 700px) { .bt__ill { display: block; right: 6%; } .bt:not(.is-live):not(:hover) .bt__ill { opacity: 0; } }
+
+/* "More about me" in the bio: a little apart from the text, medium weight, with a short arrow */
+.wh-intro .wh-more:not(#rf) { margin-left: .5em; font-weight: 500; font-size: .9em; white-space: nowrap; }
+.wh-intro .wh-more:not(#rf)::after { content: "\2192"; display: inline-block; margin-left: .3em; text-decoration: none; transition: transform .25s ease; }
+.wh-intro .wh-more:not(#rf):hover::after { transform: translateX(3px); }
