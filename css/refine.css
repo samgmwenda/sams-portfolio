@@ -228,3 +228,17 @@ body.story .s-sec:not(#rf):last-child { padding-bottom: 0; margin-bottom: 0; }
 .wh-intro .wh-more:not(#rf) { margin-left: .5em; font-weight: 500; font-size: .9em; white-space: nowrap; }
 .wh-intro .wh-more:not(#rf)::after { content: "\2192"; display: inline-block; margin-left: .3em; text-decoration: none; transition: transform .25s ease; }
 .wh-intro .wh-more:not(#rf):hover::after { transform: translateX(3px); }
+
+/* Bio sits free on the page; the project cards take the container treatment instead */
+.wh-intro:not(#rf) { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+
+/* Project cards sit in a contained panel; more breathing room on mobile */
+.bt:not(#rf) { padding: clamp(.9rem, 1.6vw, 1.25rem); background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; box-shadow: 0 10px 26px -16px var(--shade); }
+.bt .bt__cap:not(#rf) { margin-top: 1.1rem; }
+@media (max-width: 900px) {
+  .rd-bento { gap: 2.6rem; }
+  .bt:not(#rf) { padding: 1.1rem 1.1rem 1.4rem; }
+  .bt .bt__cap:not(#rf) { margin-top: 1.4rem; }
+  .bt .bt__cap em:not(#rf) { margin-top: .55rem; line-height: 1.5; }
+  .bt .bt__cap .bt__meta:not(#rf) { margin-top: 1.3rem; padding-top: 1.2rem; gap: 1rem 1.2rem; }
+}
