@@ -199,7 +199,7 @@
     const map = navLinks.map((a) => ({ a, s: $(a.getAttribute('href')) })).filter((o) => o.s);
     const mark = () => {
       let cur = null;
-      map.forEach((o) => { if (o.s.getBoundingClientRect().top <= 170) cur = o; });
+      map.forEach((o) => { if (o.s.getBoundingClientRect().top <= 300) cur = o; });
       navLinks.forEach((a) => a.classList.toggle('is-on', !!cur && a === cur.a));
     };
     addEventListener('scroll', mark, { passive: true });
@@ -347,8 +347,10 @@
   var top = function () { root.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); root.style.scrollBehavior = ''; };
   var iris = cover.parentNode && cover.parentNode.classList && cover.parentNode.classList.contains('sb-iris') ? cover.parentNode : null;
   var clearAnims = function () {
+    cancelAnimationFrame(rafId);
     cover.getAnimations().forEach(function (a) { a.cancel(); });
-    if (iris) { iris.getAnimations().forEach(function (a) { a.cancel(); }); iris.classList.remove('is-iris'); cover.style.transformOrigin = ''; }
+    cover.style.transform = ''; cover.style.filter = ''; cover.style.transformOrigin = '';
+    if (iris) { iris.getAnimations().forEach(function (a) { a.cancel(); }); iris.classList.remove('is-iris'); iris.style.clipPath = ''; }
   };
   /* One camera move drives everything. The intro is what you see through BOTH lenses of the binoculars, like a real pair: one continuous scene, framed by two circles.
      Pulling back, the two circles first close in on the full-screen intro (an iris), then the whole picture and the page behind it pull back together until the circles sit on the lenses. Pushing in is the same move reversed.
@@ -375,31 +377,38 @@
   function ease(q) { return q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; }
   function circ(x, y, r) { return 'M' + (x - r).toFixed(1) + ' ' + y.toFixed(1) + 'a' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 0 ' + (2 * r).toFixed(1) + ' 0a' + r.toFixed(1) + ' ' + r.toFixed(1) + ' 0 1 0 ' + (-2 * r).toFixed(1) + ' 0Z'; }
   /* tt runs 0 (intro fills the screen) to 1 (intro in the two lenses): first the iris closes, then the camera pulls back */
+  /* one loop sets the iris mask, the intro's camera and the page's camera in the same frame, so the circle edge and the scene can never drift apart */
+  var rafId = 0;
+  function frameAt(P, tt) {
+    var pp = ease(Math.max(0, (tt - T1) / (1 - T1))), g = sm((pp - .3) / .65), sc = Math.pow(P.K, -pp), ps = Math.pow(P.K, 1 - pp);
+    var Ru = tt < T1 ? P.Rf + (P.R1 - P.Rf) * sm(tt / T1) : P.R1 * Math.pow(P.ru / P.R1, pp);
+    var ox = (P.Cx - P.Ux) * pp, oy = (P.Cy - P.Uy) * pp;
+    var lx = P.Ux + sc * (P.uL.x - P.Ux) + ox, ly = P.Uy + sc * (P.uL.y - P.Uy) + oy, rx = P.Ux + sc * (P.uR.x - P.Ux) + ox, ry = P.Uy + sc * (P.uR.y - P.Uy) + oy, rr = sc * Ru;
+    iris.style.clipPath = 'path("' + circ(lx, ly, rr) + circ(rx, ry, rr) + '")';
+    cover.style.transform = 'translate3d(' + ox.toFixed(2) + 'px, ' + oy.toFixed(2) + 'px, 0) scale(' + sc.toFixed(5) + ')';
+    cover.style.filter = 'grayscale(' + g.toFixed(3) + ')';
+    P.page.style.transform = 'translate3d(' + ((P.Ux - P.Cx) * (1 - pp)).toFixed(2) + 'px, ' + ((P.Uy - P.Cy) * (1 - pp)).toFixed(2) + 'px, 0) scale(' + ps.toFixed(5) + ')';
+  }
   function flight(P, reverse) {
-    var N = 72, ik = [], ck = [], pk = [];
-    for (var i = 0; i <= N; i++) {
-      var o = +(i / N).toFixed(4), tt = reverse ? 1 - i / N : i / N;
-      var pp = ease(Math.max(0, (tt - T1) / (1 - T1))), g = sm((pp - .3) / .65), sc = Math.pow(P.K, -pp), ps = Math.pow(P.K, 1 - pp);
-      var Ru = tt < T1 ? P.Rf + (P.R1 - P.Rf) * sm(tt / T1) : P.R1 * Math.pow(P.ru / P.R1, pp);
-      var ox = (P.Cx - P.Ux) * pp, oy = (P.Cy - P.Uy) * pp;
-      var lx = P.Ux + sc * (P.uL.x - P.Ux) + ox, ly = P.Uy + sc * (P.uL.y - P.Uy) + oy, rx = P.Ux + sc * (P.uR.x - P.Ux) + ox, ry = P.Uy + sc * (P.uR.y - P.Uy) + oy, rr = sc * Ru;
-      ik.push({ offset: o, clipPath: 'path("' + circ(lx, ly, rr) + circ(rx, ry, rr) + '")' });
-      ck.push({ offset: o, transform: 'translate3d(' + ox.toFixed(2) + 'px, ' + oy.toFixed(2) + 'px, 0) scale(' + sc.toFixed(5) + ')', filter: 'grayscale(' + g.toFixed(3) + ')' });
-      pk.push({ offset: o, transform: 'translate3d(' + ((P.Ux - P.Cx) * (1 - pp)).toFixed(2) + 'px, ' + ((P.Uy - P.Cy) * (1 - pp)).toFixed(2) + 'px, 0) scale(' + ps.toFixed(5) + ')' });
-    }
     cover.style.transformOrigin = P.Ux.toFixed(1) + 'px ' + P.Uy.toFixed(1) + 'px';
     iris.classList.add('is-iris');
     P.page.style.transformOrigin = P.ox.toFixed(1) + 'px ' + P.oy.toFixed(1) + 'px';
     P.page.style.willChange = 'transform';
-    var opt = { duration: DUR, easing: 'linear', fill: 'forwards' };
-    iris.animate(ik, opt);
-    var c = cover.animate(ck, opt);
-    var pa = P.page.animate(pk, { duration: DUR, easing: 'linear' });
-    var done = function () { P.page.style.transformOrigin = ''; P.page.style.willChange = ''; };
-    pa.finished.then(done, done);
-    return c.finished;
+    cancelAnimationFrame(rafId);
+    return new Promise(function (resolve) {
+      var t0 = 0;
+      frameAt(P, reverse ? 1 : 0);
+      var step = function (now) {
+        if (!t0) t0 = now;
+        var q = Math.min(1, (now - t0) / DUR), tt = reverse ? 1 - q : q;
+        frameAt(P, tt);
+        if (q < 1) rafId = requestAnimationFrame(step);
+        else { P.page.style.willChange = ''; resolve(); }
+      };
+      rafId = requestAnimationFrame(step);
+    });
   }
-  var clearPage = function () { var p = document.querySelector('body > main'); if (p) { p.getAnimations().forEach(function (a) { a.cancel(); }); p.style.transformOrigin = ''; } };
+  var clearPage = function () { var p = document.querySelector('body > main'); if (p) { p.getAnimations().forEach(function (a) { a.cancel(); }); p.style.transformOrigin = ''; p.style.transform = ''; p.style.willChange = ''; } };
   function open() {
     if (!shown || busy) return;
     shown = false; busy = true;
@@ -566,17 +575,72 @@
   var touch = !(window.matchMedia && matchMedia('(hover: hover)').matches);
   var blocked = [];                                                   /* clips the phone refused to autoplay (Low Power Mode, data saver): retried on the next touch */
   Array.prototype.forEach.call(document.querySelectorAll('.bt'), function (tile) {
+    var seq = tile.querySelector('.bt__seq');
+    if (seq) {                                                       /* card 02: cross-fade through full-layout screens, so the left nav never collapses */
+      var frames = Array.prototype.slice.call(seq.querySelectorAll('img')), sOn = false, timers = [], STEP = 1700, HOLD2 = 700, loaded = false;
+      var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+      var clear = function () { timers.forEach(clearTimeout); timers = []; };
+      var litS = function () { return tile.matches(':hover') || tile.matches(':focus-visible') || (touch && tile.classList.contains('is-live')); };
+      var cycle = function () {
+        frames.forEach(function (f, i) { later(function () { f.classList.add('is-on'); if (frames[i - 1]) later(function () { frames[i - 1].classList.remove('is-on'); }, 700); }, i * STEP); });
+        later(function () { frames.forEach(function (f) { f.classList.remove('is-on'); }); later(cycle, HOLD2 + 500); }, frames.length * STEP);
+      };
+      var syncS = function () {
+        var want = litS();
+        if (want === sOn) return;
+        sOn = want; clear();
+        if (sOn) {
+          if (!loaded) { frames.forEach(function (f) { f.src = f.getAttribute('data-src'); }); loaded = true; }
+          later(cycle, HOLD2);
+        } else frames.forEach(function (f) { f.classList.remove('is-on'); });
+      };
+      ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(function (ev) { tile.addEventListener(ev, function () { setTimeout(syncS, 0); }); });
+      new MutationObserver(syncS).observe(tile, { attributes: true, attributeFilter: ['class'] });
+      if (touch && 'IntersectionObserver' in window) {
+        var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!loaded) { frames.forEach(function (f) { f.src = f.getAttribute('data-src'); }); loaded = true; } io2.disconnect(); } }); }, { rootMargin: '700px 0px' });
+        io2.observe(tile);
+      }
+      syncS();
+      return;
+    }
     var v = tile.querySelector('.bt__vid');
     if (!v) return;
-    var on = false, off = 0;
+    var on = false, off = 0, hold = 0, token = 0;
+    var HOLD = 700;                                                  /* how long the colour thumbnail stays put before the flow begins */
+    var start = parseFloat(v.getAttribute('data-start')) || 0;      /* the screen the flow starts from */
+    v.loop = false;
     function load() { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = v.getAttribute('data-src'); } }
     function lit() { return tile.matches(':hover') || tile.matches(':focus-visible') || (touch && tile.classList.contains('is-live')); }
+    function seekStart(cb) {
+      var done = function () { v.removeEventListener('seeked', done); cb(); };
+      if (v.readyState < 1) { v.addEventListener('loadedmetadata', function f() { v.removeEventListener('loadedmetadata', f); seekStart(cb); }); return; }
+      if (Math.abs(v.currentTime - start) < .04) { cb(); return; }
+      v.addEventListener('seeked', done); try { v.currentTime = start; } catch (e) { done(); }
+    }
+    /* freeze on the colour thumbnail for a beat, then fade into the clip from its start screen */
+    function go(my) {
+      if (!on || my !== token) return;
+      seekStart(function () {
+        if (!on || my !== token) return;
+        var p = v.play();
+        var show = function () { if (on && my === token) v.classList.add('is-on'); };
+        if (p && p.then) p.then(show).catch(function () { if (blocked.indexOf(play) < 0) blocked.push(play); });
+        else show();
+      });
+    }
     function play() {
       load();
-      var p = v.play();
-      if (p && p.then) p.then(function () { if (on) v.classList.add('is-on'); }).catch(function () { if (blocked.indexOf(play) < 0) blocked.push(play); });
-      else v.classList.add('is-on');
+      var my = ++token;
+      clearTimeout(hold);
+      hold = setTimeout(function () { go(my); }, HOLD);
     }
+    v.addEventListener('ended', function () {                        /* at the end, ease back to the thumbnail and go round again */
+      if (!on) return;
+      v.classList.remove('is-on');
+      var my = ++token;
+      clearTimeout(hold);
+      hold = setTimeout(function () { go(my); }, HOLD + 400);
+    });
     function sync() {
       var want = lit();
       if (want === on) return;
@@ -584,8 +648,9 @@
       clearTimeout(off);
       if (on) play();
       else {
+        token++; clearTimeout(hold);
         v.classList.remove('is-on');
-        off = setTimeout(function () { v.pause(); try { v.currentTime = 0; } catch (e) {} }, 400);
+        off = setTimeout(function () { v.pause(); try { v.currentTime = start; } catch (e) {} }, 500);
       }
     }
     ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(function (ev) { tile.addEventListener(ev, function () { setTimeout(sync, 0); }); });

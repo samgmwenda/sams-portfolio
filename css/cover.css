@@ -174,11 +174,17 @@ html.sb-on .site-nav__cta { background: transparent; color: rgba(74, 58, 54, .8)
 html.sb-on .site-nav__toggle { background: rgba(74, 58, 54, .55); }
 
 /* the nudge at the bottom of the opening screen: a small, blinking "Selected work" over a double chevron */
-.sb-cue { position: absolute; z-index: 92; left: 50%; bottom: clamp(.9rem, 4vh, 2rem); margin: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: .25rem; color: rgba(73, 58, 54, .92); font-family: var(--body); font-size: .88rem; font-weight: 600; letter-spacing: .02em; line-height: 1; text-shadow: 0 0 8px rgba(255, 246, 228, .95), 0 0 16px rgba(255, 246, 228, .8); pointer-events: none; animation: sbTwinkle 3.8s ease-in-out infinite; transition: opacity .3s ease; }
-.sb-cue svg { width: 22px; height: 17px; filter: drop-shadow(0 0 4px rgba(255, 246, 228, .9)); }
-@keyframes sbTwinkle { 0%, 100% { opacity: .72; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 5px rgba(255, 226, 150, .95)); } }
-.sb-cover.is-running .sb-cue { animation: none; opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .sb-cue { animation-duration: 6s; } }
+.sb-cue { position: absolute; z-index: 92; left: 50%; bottom: clamp(.9rem, 4vh, 2rem); margin: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: .3rem; color: #fff; font-family: var(--body); font-size: .88rem; font-weight: 600; letter-spacing: .02em; line-height: 1; pointer-events: none; transition: opacity .3s ease; }
+/* white, with a soft band of light that keeps sliding from top to bottom */
+.sb-cue__t { filter: drop-shadow(0 1px 3px rgba(73, 58, 54, .4)); background: linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .62) 36%, #fff 50%, rgba(255, 255, 255, .62) 64%, rgba(255, 255, 255, .62) 100%) 50% 100% / 100% 300% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: sbShimmer 1.8s linear infinite; }
+.sb-cue svg { width: 22px; height: 17px; filter: drop-shadow(0 1px 3px rgba(73, 58, 54, .4)); }
+.sb-cue svg path { opacity: .55; animation: sbChev 1.8s ease-in-out infinite; }
+.sb-cue svg path:nth-child(2) { animation-delay: .3s; }
+@keyframes sbShimmer { from { background-position: 50% 100%; } to { background-position: 50% 0%; } }
+@keyframes sbChev { 0%, 100% { opacity: .5; } 30% { opacity: 1; } 60% { opacity: .5; } }
+.sb-cover.is-running .sb-cue { opacity: 0; }
+.sb-cover.is-running .sb-cue__t, .sb-cover.is-running .sb-cue svg path { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sb-cue__t, .sb-cue svg path { animation-duration: 3.6s; } }
 
 /* the binocular window the intro looks through while it zooms to and from the binoculars: two circles that grow, merge and open out to the full screen */
 .sb-iris { display: contents; }

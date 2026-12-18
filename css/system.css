@@ -189,5 +189,6 @@ html, body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.
   .bt__cap .bt__meta > .bt__st { flex-basis: 100%; }
 }
 
-/* the key phrases in the home bio */
-.wh-intro b { font-weight: 700; color: var(--espresso); }
+/* the inline link at the end of the home bio */
+.wh-intro .wh-more { color: var(--espresso); font-weight: 400; font-size: .86em; text-decoration: underline; text-decoration-color: var(--terracotta); text-decoration-thickness: 2px; text-underline-offset: .22em; white-space: nowrap; transition: text-decoration-color .2s ease, color .2s ease; }
+.wh-intro .wh-more:hover { color: var(--accent-deep); text-decoration-color: var(--accent-deep); }
